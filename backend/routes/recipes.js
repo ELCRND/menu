@@ -4,97 +4,115 @@ import db from "../db.js";
 const router = Router();
 
 // Получить все рецепты -> GET /api/recipes
-router.get("/", async (req, res) => {
+router.get("/", (req, res) => {
   try {
     const query = `
       SELECT 
         r.*,
-        (f.recipe_id IS NOT NULL) AS is_favorite,
+        CASE WHEN f.recipe_id IS NOT NULL THEN 1 ELSE 0 END AS is_favorite,
         COALESCE(
           (
-            SELECT json_agg(
-              json_build_object(
+            SELECT json_group_array(
+              json_object(
                 'id', v.id,
                 'recipe_id', v.recipe_id,
                 'category', v.category,
-                'output_weight', v.output_weight::float,
+                'output_weight', v.output_weight,
                 'ingredients', COALESCE(
                   (
-                    SELECT json_agg(
-                      json_build_object(
+                    SELECT json_group_array(
+                      json_object(
                         'id', i.id,
                         'variant_id', i.variant_id,
                         'order', i.item_order,
                         'name', i.name,
                         'gross_weight', i.gross_weight,
-                        'net_weight', i.net_weight::float
-                      ) ORDER BY i.item_order
+                        'net_weight', i.net_weight
+                      )
                     )
-                    FROM ingredients i
-                    WHERE i.variant_id = v.id
+                    FROM (SELECT * FROM ingredients WHERE variant_id = v.id ORDER BY item_order) i
                   ),
-                  '[]'::json
+                  json('[]')
                 )
-              ) ORDER BY v.id
+              )
             )
-            FROM recipe_variants v
-            WHERE v.recipe_id = r.id
+            FROM (SELECT * FROM recipe_variants WHERE recipe_id = r.id ORDER BY id) v
           ),
-          '[]'::json
+          json('[]')
         ) AS variants,
         COALESCE(
           (
-            SELECT json_agg(
-              json_build_object(
+            SELECT json_group_array(
+              json_object(
                 'id', n.id,
                 'recipe_id', n.recipe_id,
                 'variant_id', n.variant_id,
                 'var_cat', nv.category,
                 'dish_name', n.dish_name,
                 'variant_note', n.variant_note,
-                'output_weight', n.output_weight::float,
-                'proteins_total', n.proteins_total::float,
-                'proteins_animal', n.proteins_animal::float,
-                'fats_total', n.fats_total::float,
-                'fats_vegetable', n.fats_vegetable::float,
-                'saturated_fatty_acids', n.saturated_fatty_acids::float,
-                'cholesterol', n.cholesterol::float,
-                'mono_disaccharides', n.mono_disaccharides::float,
-                'starch', n.starch::float,
-                'carbs_total', n.carbs_total::float,
-                'dietary_fiber', n.dietary_fiber::float,
-                'na', n.na::float,
-                'k', n.k::float,
-                'ca', n.ca::float,
-                'mg', n.mg::float,
-                'p', n.p::float,
-                'fe', n.fe::float,
-                'vit_a', n.vit_a::float,
-                'carotene', n.carotene::float,
-                'retinol_equiv', n.retinol_equiv::float,
-                'tocopherol_equiv', n.tocopherol_equiv::float,
-                'vit_b1', n.vit_b1::float,
-                'vit_b2', n.vit_b2::float,
-                'vit_pp', n.vit_pp::float,
-                'niacin_equiv', n.niacin_equiv::float,
-                'vit_c', n.vit_c::float,
-                'calories', n.calories::float
+                'output_weight', n.output_weight,
+                'proteins_total', n.proteins_total,
+                'proteins_animal', n.proteins_animal,
+                'fats_total', n.fats_total,
+                'fats_vegetable', n.fats_vegetable,
+                'saturated_fatty_acids', n.saturated_fatty_acids,
+                'cholesterol', n.cholesterol,
+                'mono_disaccharides', n.mono_disaccharides,
+                'starch', n.starch,
+                'carbs_total', n.carbs_total,
+                'dietary_fiber', n.dietary_fiber,
+                'na', n.na,
+                'k', n.k,
+                'ca', n.ca,
+                'mg', n.mg,
+                'p', n.p,
+                'fe', n.fe,
+                'vit_a', n.vit_a,
+                'carotene', n.carotene,
+                'retinol_equiv', n.retinol_equiv,
+                'tocopherol_equiv', n.tocopherol_equiv,
+                'vit_b1', n.vit_b1,
+                'vit_b2', n.vit_b2,
+                'vit_pp', n.vit_pp,
+                'niacin_equiv', n.niacin_equiv,
+                'vit_c', n.vit_c,
+                'calories', n.calories
               )
             )
             FROM nutrition n
             LEFT JOIN recipe_variants nv ON n.variant_id = nv.id
             WHERE n.recipe_id = r.id
           ),
-          '[]'::json
+          json('[]')
         ) AS nutrition
       FROM recipes r
       LEFT JOIN favorites f ON f.recipe_id = r.id
       ORDER BY 
-        r.base_recipe_number ASC, 
-        NULLIF(split_part(r.ttk_code, '.', 2), '')::int ASC NULLS FIRST;
+        r.base_recipe_number ASC,
+        CASE WHEN INSTR(r.ttk_code, '.') > 0 THEN 1 ELSE 0 END ASC,
+        CAST(SUBSTR(r.ttk_code, INSTR(r.ttk_code, '.') + 1) AS INTEGER) ASC;
     `;
 
-    const { rows } = await db.query(query);
+    const rawRows = db.query(query).all();
+
+    const rows = rawRows.map((row) => {
+      const parsedVariants = JSON.parse(row.variants).map((variant) => ({
+        ...variant,
+        // Парсим вложенную строку ингредиентов в настоящий массив
+        ingredients:
+          typeof variant.ingredients === "string"
+            ? JSON.parse(variant.ingredients)
+            : variant.ingredients || [],
+      }));
+
+      return {
+        ...row,
+        is_favorite: Boolean(row.is_favorite),
+        variants: parsedVariants,
+        nutrition: JSON.parse(row.nutrition),
+      };
+    });
+
     res.json(rows);
   } catch (err) {
     console.error("Ошибка при получении списка ТТК:", err);
@@ -103,7 +121,7 @@ router.get("/", async (req, res) => {
 });
 
 // Переключить избранное -> POST /api/recipes/favorites/:id
-router.post("/favorites/:id", async (req, res) => {
+router.post("/favorites/:id", (req, res) => {
   const recipeId = Number(req.params.id);
 
   if (!Number.isInteger(recipeId)) {
@@ -111,16 +129,15 @@ router.post("/favorites/:id", async (req, res) => {
   }
 
   try {
-    const { rowCount } = await db.query(
-      "DELETE FROM favorites WHERE recipe_id = $1",
-      [recipeId],
-    );
+    const info = db.run("DELETE FROM favorites WHERE recipe_id = ?", [
+      recipeId,
+    ]);
 
-    if (rowCount > 0) {
+    if (info.changes > 0) {
       return res.json({ is_favorite: false });
     }
 
-    await db.query("INSERT INTO favorites (recipe_id) VALUES ($1)", [recipeId]);
+    db.run("INSERT INTO favorites (recipe_id) VALUES (?)", [recipeId]);
     res.json({ is_favorite: true });
   } catch (err) {
     console.error("Ошибка при обновлении избранного:", err);

@@ -1,22 +1,15 @@
 import glob
 import json
 import re
-import psycopg2
-from psycopg2.extras import execute_values
+import sqlite3
 
-DB_CONFIG = {
-    "dbname": "ttk_db",
-    "user": "ttk_user",
-    "password": "0042",
-    "host": "localhost",
-    "port": 5432,
-}
+DB_PATH = "ttk.sqlite"
+SCHEMA_PATH = "schema.sql"
 
 
 def get_word_tokens(text: str) -> set:
     if not text:
         return set()
-    # Удаляем пояснения в скобках, например "(лопаточная, боковая)"
     text = re.sub(r"\(.*?\)", "", text)
     text = text.lower().replace("ё", "е")
     words = re.findall(r"[а-яa-z0-9]+", text)
@@ -31,9 +24,8 @@ def get_word_tokens(text: str) -> set:
 
 
 def seed_dictionaries(cur):
-    """Заполняет базовые справочники приемов пищи и диет, если таблицы пустые."""
     cur.execute("SELECT COUNT(*) FROM meal_times;")
-    if cur.fetchone() == 0:
+    if cur.fetchone()[0] == 0:
         meal_times = [
             ("Завтрак", 1),
             ("Второй завтрак", 2),
@@ -42,14 +34,10 @@ def seed_dictionaries(cur):
             ("Ужин", 5),
             ("На ночь", 6),
         ]
-        execute_values(
-            cur,
-            "INSERT INTO meal_times (name, sort_order) VALUES %s;",
-            meal_times,
-        )
+        cur.executemany("INSERT INTO meal_times (name, sort_order) VALUES (?, ?);", meal_times)
 
     cur.execute("SELECT COUNT(*) FROM diets;")
-    if cur.fetchone() == 0:
+    if cur.fetchone()[0] == 0:
         diets = [
             ("ОВД", "Основной вариант стандартной диеты", "I, II", 2200, 85.0, 75.0, 300.0),
             ("ЩД", "Щадящая диета", "II", 2100, 80.0, 70.0, 280.0),
@@ -57,20 +45,18 @@ def seed_dictionaries(cur):
             ("НБД", "Низкобелковая диета", "III", 2000, 45.0, 75.0, 290.0),
             ("НКД", "Низкокалорийная диета", "III", 1500, 75.0, 55.0, 170.0),
         ]
-        execute_values(
-            cur,
+        cur.executemany(
             """
             INSERT INTO diets (
                 code, name, default_category, target_calories,
                 target_proteins, target_fats, target_carbs
-            ) VALUES %s;
+            ) VALUES (?, ?, ?, ?, ?, ?, ?);
             """,
             diets,
         )
 
 
 def load_json_files(paths_pattern: str) -> list:
-    """Читает все JSON-файлы по маске и объединяет их в единый список."""
     records = []
     files = sorted(glob.glob(paths_pattern))
     if not files:
@@ -90,7 +76,6 @@ def load_json_files(paths_pattern: str) -> list:
 
 
 def find_best_nutrition(ttk_title: str, candidates: list):
-    """Подбирает наиболее подходящую запись КБЖУ для ТТК из кандидатов с тем же номером."""
     if not candidates:
         return None
     if len(candidates) == 1:
@@ -114,7 +99,6 @@ def find_best_nutrition(ttk_title: str, candidates: list):
             best_score = score
             best_cand = cand
 
-    # Порог отсечения случайных совпадений
     return best_cand if best_score >= 0.25 else None
 
 
@@ -126,7 +110,6 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
         print("Импорт прерван: список рецептов пуст.")
         return
 
-    # Группируем все варианты КБЖУ по номеру рецепта и заранее считаем токены названий
     nutrition_by_recipe = {}
     for item in nutrition_list:
         r_num = int(item["recipe_number"])
@@ -135,13 +118,13 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
         item["_full_name"] = full_name
         nutrition_by_recipe.setdefault(r_num, []).append(item)
 
-    try:
-        conn = psycopg2.connect(**DB_CONFIG)
-    except UnicodeDecodeError as e:
-        print("Ошибка подключения к PostgreSQL:", e.object.decode("cp1251", errors="replace"))
-        raise
-
+    conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
+    cur.execute("PRAGMA foreign_keys = ON;")
+
+    # Создаем таблицы из schema.sql
+    with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
+        cur.executescript(f.read())
 
     total_recipes = 0
     matched_nutrition = 0
@@ -149,8 +132,9 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
 
     try:
         if reset_recipes:
-            # Очищаем таблицы рецептов, вариантов, ингредиентов и КБЖУ перед перезаливкой
-            cur.execute("TRUNCATE TABLE recipes RESTART IDENTITY CASCADE;")
+            # В SQLite нет TRUNCATE, удаляем данные и сбрасываем счетчики автоинкремента
+            cur.execute("DELETE FROM recipes;")
+            cur.execute("DELETE FROM sqlite_sequence WHERE name IN ('recipes', 'recipe_variants', 'ingredients', 'nutrition');")
 
         seed_dictionaries(cur)
 
@@ -161,15 +145,13 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
             base_num = int(base_num)
             ttk_code = str(ttk.get("ttk_code") or base_num)
 
-            # 1. Вставляем карточку ТТК в recipes
             cur.execute(
                 """
                 INSERT INTO recipes (
                     base_recipe_number, ttk_code, section, title,
                     technology, quality_requirements, footnotes
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
-                RETURNING id;
+                VALUES (?, ?, ?, ?, ?, ?, ?);
                 """,
                 (
                     base_num,
@@ -181,30 +163,27 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
                     ttk.get("footnotes"),
                 ),
             )
-            recipe_id = cur.fetchone()[0]
+            recipe_id = cur.lastrowid
             total_recipes += 1
 
             variants_by_weight = {}
             first_variant_id = None
 
-            # 2. Вставляем варианты (колонки I, II, III) в recipe_variants
             for idx, var in enumerate(ttk.get("variants", [])):
                 out_weight = float(var["output_weight"])
                 cur.execute(
                     """
                     INSERT INTO recipe_variants (recipe_id, category, output_weight)
-                    VALUES (%s, %s, %s)
-                    RETURNING id;
+                    VALUES (?, ?, ?);
                     """,
                     (recipe_id, var["category"], out_weight),
                 )
-                variant_id = cur.fetchone()[0]
+                variant_id = cur.lastrowid
 
                 if idx == 0:
                     first_variant_id = variant_id
                 variants_by_weight[out_weight] = variant_id
 
-                # 3. Пакетно вставляем ингредиенты в ingredients
                 ingredients_rows = [
                     (
                         variant_id,
@@ -216,17 +195,15 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
                     for ing in var.get("ingredients", [])
                 ]
                 if ingredients_rows:
-                    execute_values(
-                        cur,
+                    cur.executemany(
                         """
                         INSERT INTO ingredients (
                             variant_id, item_order, name, gross_weight, net_weight
-                        ) VALUES %s;
+                        ) VALUES (?, ?, ?, ?, ?);
                         """,
                         ingredients_rows,
                     )
 
-                 # 4. Ищем и привязываем КБЖУ в nutrition
             candidates = nutrition_by_recipe.get(base_num, [])
             nut = find_best_nutrition(ttk["title"], candidates)
 
@@ -244,12 +221,12 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
                         vit_a, carotene, retinol_equiv, tocopherol_equiv,
                         vit_b1, vit_b2, vit_pp, niacin_equiv, vit_c, calories
                     ) VALUES (
-                        %s, %s, %s, %s, %s,
-                        %s, %s, %s, %s,
-                        %s, %s, %s, %s,
-                        %s, %s, %s, %s, %s, %s, %s, %s,
-                        %s, %s, %s, %s,
-                        %s, %s, %s, %s, %s, %s
+                        ?, ?, ?, ?, ?,
+                        ?, ?, ?, ?,
+                        ?, ?, ?, ?,
+                        ?, ?, ?, ?, ?, ?, ?, ?,
+                        ?, ?, ?, ?,
+                        ?, ?, ?, ?, ?, ?
                     );
                     """,
                     (
@@ -314,4 +291,3 @@ if __name__ == "__main__":
         nutrition_pattern="./data/nutrition/*.json",
         reset_recipes=True,
     )
-

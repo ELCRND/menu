@@ -1,23 +1,20 @@
-import pg from "pg";
+import { Database } from "bun:sqlite";
+import fs from "fs";
+import path from "path";
 
-const { Pool } = pg;
+// Файл базы будет лежать рядом с app.exe
+const dbPath = path.join(process.cwd(), "ttk.sqlite");
+const db = new Database(dbPath, { create: true });
 
-const pool = new Pool({
-  user: process.env.DB_USER || "ttk_user",
-  host: process.env.DB_HOST || "localhost",
-  database: process.env.DB_NAME || "ttk_db",
-  password: process.env.DB_PASSWORD || "0042",
-  port: Number(process.env.DB_PORT) || 5432,
-  // Настройки пула для стабильной работы
-  max: 20, // Максимум одновременных подключений
-  idleTimeoutMillis: 30000, // Закрывать неактивные соединения через 30 сек
-  connectionTimeoutMillis: 2000, // Таймаут ожидания подключения 2 сек
-});
+// Включаем внешние ключи и быстрый режим работы
+db.exec("PRAGMA foreign_keys = ON;");
+db.exec("PRAGMA journal_mode = WAL;");
 
-// Проверка подключения при старте сервера
-pool.on("error", (err) => {
-  console.error("Неожиданная ошибка на неактивном клиенте PostgreSQL:", err);
-  process.exit(-1);
-});
+// Автоматически создаем таблицы при первом запуске, если файла базы еще нет
+const schemaPath = path.join(process.cwd(), "schema.sql");
+if (fs.existsSync(schemaPath)) {
+  const schema = fs.readFileSync(schemaPath, "utf-8");
+  db.exec(schema);
+}
 
-export default pool;
+export default db;

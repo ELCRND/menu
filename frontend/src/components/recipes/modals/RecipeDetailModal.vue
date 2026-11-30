@@ -30,7 +30,7 @@ const rows = computed(() => {
     const mapped = allRows.map(row => ({
         name: row.name,
         cells: variants.map(v => {
-            const item = (v.ingredients || []).find(ing => ing.name === row.name)
+            const item = (v.ingredients || [])?.find(ing => ing.name === row.name)
             return {
                 gross: item?.gross_weight ?? '—',
                 net: item?.net_weight ?? '—'
@@ -38,16 +38,26 @@ const rows = computed(() => {
         })
     }))
 
-    // Помечаем строки-альтернативы (если совпадает вес нетто во всех колонках, как у сыров 25/20/15)
+    // Извлекаем первое слово (родовое название продукта) в нижнем регистре
+    const getBaseWord = (name) => {
+        return name.toLowerCase().trim().split(/[\s,(]+/)[0]
+    }
+
     return mapped.map((row, idx) => {
         if (idx === 0) return { ...row, isAlternative: false }
         const prev = mapped[idx - 1]
+
+        // 1. Должен совпадать вес нетто во всех колонках
         const sameNet = row.cells.every((cell, cIdx) =>
             cell.net !== '—' && cell.net === prev.cells[cIdx]?.net
         )
+
+        // 2. Должно совпадать первое слово названия (например, "сыр" == "сыр", "лук" == "лук")
+        const sameCategory = getBaseWord(row.name) === getBaseWord(prev.name)
+
         return {
             ...row,
-            isAlternative: sameNet
+            isAlternative: sameNet && sameCategory
         }
     })
 })
