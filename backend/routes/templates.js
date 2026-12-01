@@ -5,13 +5,17 @@ const router = Router();
 
 // Получить справочники (столы, приемы пищи, шаблоны) -> GET /api/menu/dictionaries
 router.get("/dictionaries", (req, res) => {
-  const diets = db.prepare("SELECT * FROM diets ORDER BY id").all();
+  const diets = db.query("SELECT * FROM diets ORDER BY id").all();
   const mealTimes = db
-    .prepare("SELECT * FROM meal_times ORDER BY sort_order")
+    .query("SELECT * FROM meal_times ORDER BY sort_order")
     .all();
   const templates = db
-    .prepare("SELECT * FROM menu_templates ORDER BY id")
-    .all();
+    .query("SELECT * FROM menu_templates ORDER BY id")
+    .all()
+    .map((t) => ({
+      ...t,
+      is_active: Boolean(t.is_active),
+    }));
 
   res.json({ diets, mealTimes, templates });
 });
@@ -25,7 +29,8 @@ router.get("/templates/:id", (req, res) => {
     SELECT 
       mti.*,
       r.title AS recipe_title,
-      r.recipe_number,
+      r.base_recipe_number,
+      r.ttk_code,
       rv.category AS variant_category,
       rv.output_weight,
       ROUND(n.calories * COALESCE(rv.output_weight / NULLIF(n.output_weight, 0), 1.0), 1) AS calories,
@@ -35,17 +40,7 @@ router.get("/templates/:id", (req, res) => {
     FROM menu_template_items mti
     JOIN recipes r ON r.id = mti.recipe_id
     JOIN recipe_variants rv ON rv.id = mti.variant_id
-    LEFT JOIN (
-      SELECT 
-        recipe_id, 
-        output_weight, 
-        calories, 
-        proteins_total, 
-        fats_total, 
-        carbs_total
-      FROM nutrition
-      GROUP BY recipe_id
-    ) n ON n.recipe_id = mti.recipe_id
+    LEFT JOIN nutrition n ON n.recipe_id = mti.recipe_id
     WHERE mti.template_id = ?
   `;
   const params = [templateId];
@@ -56,7 +51,7 @@ router.get("/templates/:id", (req, res) => {
   }
 
   query += " ORDER BY mti.day_number, mti.meal_time_id, mti.sort_order, mti.id";
-  const items = db.prepare(query).all(...params);
+  const items = db.query(query).all(...params);
 
   res.json(items);
 });
@@ -73,23 +68,22 @@ router.post("/templates/:id/items", (req, res) => {
     portion_multiplier = 1.0,
   } = req.body;
 
-  const info = db
-    .prepare(
-      `
-      INSERT INTO menu_template_items 
-      (template_id, day_number, diet_id, meal_time_id, recipe_id, variant_id, portion_multiplier)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
+  const info = db.run(
+    `
+    INSERT INTO menu_template_items 
+    (template_id, day_number, diet_id, meal_time_id, recipe_id, variant_id, portion_multiplier)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
     `,
-    )
-    .run(
+    [
       templateId,
-      day_number,
-      diet_id,
-      meal_time_id,
-      recipe_id,
-      variant_id,
-      portion_multiplier,
-    );
+      Number(day_number),
+      Number(diet_id),
+      Number(meal_time_id),
+      Number(recipe_id),
+      Number(variant_id),
+      Number(portion_multiplier),
+    ],
+  );
 
   res.json({ id: Number(info.lastInsertRowid) });
 });
@@ -97,7 +91,7 @@ router.post("/templates/:id/items", (req, res) => {
 // Удалить блюдо из шаблона -> DELETE /api/menu/templates/items/:itemId
 router.delete("/templates/items/:itemId", (req, res) => {
   const itemId = Number(req.params.itemId);
-  db.prepare("DELETE FROM menu_template_items WHERE id = ?").run(itemId);
+  db.run("DELETE FROM menu_template_items WHERE id = ?", [itemId]);
   res.json({ deleted: true });
 });
 
@@ -107,18 +101,19 @@ router.put("/diets/:id/targets", (req, res) => {
   const { target_calories, target_proteins, target_fats, target_carbs } =
     req.body;
 
-  db.prepare(
+  db.run(
     `
     UPDATE diets
     SET target_calories = ?, target_proteins = ?, target_fats = ?, target_carbs = ?
     WHERE id = ?
-  `,
-  ).run(
-    Number(target_calories) || 0,
-    Number(target_proteins) || 0,
-    Number(target_fats) || 0,
-    Number(target_carbs) || 0,
-    dietId,
+    `,
+    [
+      Number(target_calories) || 0,
+      Number(target_proteins) || 0,
+      Number(target_fats) || 0,
+      Number(target_carbs) || 0,
+      dietId,
+    ],
   );
 
   res.json({ updated: true });
@@ -129,33 +124,36 @@ router.patch("/templates/items/:itemId", (req, res) => {
   const itemId = Number(req.params.itemId);
   const { variant_id, portion_multiplier } = req.body;
 
-  db.prepare(
+  db.run(
     `
     UPDATE menu_template_items
     SET variant_id = ?, portion_multiplier = ?
     WHERE id = ?
-  `,
-  ).run(Number(variant_id), Number(portion_multiplier), itemId);
+    `,
+    [Number(variant_id), Number(portion_multiplier), itemId],
+  );
 
   res.json({ updated: true });
 });
 
 // Изменить порядок блюд в приеме пищи -> PUT /api/menu/templates/items/reorder
 router.put("/templates/items/reorder", (req, res) => {
-  const { orderedIds } = req.body; // массив ID блюд в новом порядке: [14, 12, 15]
+  const { orderedIds } = req.body;
 
   const updateStmt = db.prepare(
     "UPDATE menu_template_items SET sort_order = ? WHERE id = ?",
   );
-  db.exec("BEGIN TRANSACTION;");
-  try {
-    orderedIds.forEach((id, index) => {
+
+  const reorderTx = db.transaction((ids) => {
+    ids.forEach((id, index) => {
       updateStmt.run((index + 1) * 10, Number(id));
     });
-    db.exec("COMMIT;");
+  });
+
+  try {
+    reorderTx(orderedIds || []);
     res.json({ reordered: true });
   } catch (err) {
-    db.exec("ROLLBACK;");
     res.status(500).json({ error: err.message });
   }
 });
@@ -168,17 +166,16 @@ router.post("/templates", (req, res) => {
     return res.status(400).json({ error: "Укажите название шаблона" });
   }
 
-  db.exec("BEGIN TRANSACTION;");
-  try {
-    const info = db
-      .prepare("INSERT INTO menu_templates (name, days_count) VALUES (?, ?)")
-      .run(name.trim(), Number(days_count));
+  const createTx = db.transaction(() => {
+    const info = db.run(
+      "INSERT INTO menu_templates (name, days_count) VALUES (?, ?)",
+      [name.trim(), Number(days_count)],
+    );
     const newTemplateId = Number(info.lastInsertRowid);
 
-    // Если выбрано копирование из другого шаблона — переносим его блюда
     if (copy_from_id) {
       const sourceItems = db
-        .prepare("SELECT * FROM menu_template_items WHERE template_id = ?")
+        .query("SELECT * FROM menu_template_items WHERE template_id = ?")
         .all(Number(copy_from_id));
 
       const insertItem = db.prepare(`
@@ -203,23 +200,20 @@ router.post("/templates", (req, res) => {
       }
     }
 
-    db.exec("COMMIT;");
+    return newTemplateId;
+  });
+
+  try {
+    const newTemplateId = createTx();
     res.json({
       id: newTemplateId,
       name: name.trim(),
       days_count: Number(days_count),
+      is_active: true,
     });
   } catch (err) {
-    db.exec("ROLLBACK;");
     res.status(500).json({ error: err.message });
   }
-});
-
-// Удалить шаблон меню -> DELETE /api/menu/templates/:id
-router.delete("/templates/:id", (req, res) => {
-  const templateId = Number(req.params.id);
-  db.prepare("DELETE FROM menu_templates WHERE id = ?").run(templateId);
-  res.json({ deleted: true });
 });
 
 // Переименовать шаблон меню -> PATCH /api/menu/templates/:id
@@ -231,10 +225,10 @@ router.patch("/templates/:id", (req, res) => {
     return res.status(400).json({ error: "Название не может быть пустым" });
   }
 
-  db.prepare("UPDATE menu_templates SET name = ? WHERE id = ?").run(
+  db.run("UPDATE menu_templates SET name = ? WHERE id = ?", [
     name.trim(),
     templateId,
-  );
+  ]);
   res.json({ id: templateId, name: name.trim() });
 });
 
@@ -242,19 +236,19 @@ router.patch("/templates/:id", (req, res) => {
 router.delete("/templates/:id", (req, res) => {
   const templateId = Number(req.params.id);
 
-  db.exec("BEGIN TRANSACTION;");
-  try {
-    // Отвязываем шаблон от архивных ежедневных меню, чтобы не сработал запрет внешнего ключа
-    db.prepare(
-      "UPDATE daily_menus SET template_id = NULL WHERE template_id = ?",
-    ).run(templateId);
-    // Удаляем сам шаблон (его позиции удалятся автоматически по ON DELETE CASCADE)
-    db.prepare("DELETE FROM menu_templates WHERE id = ?").run(templateId);
+  const deleteTx = db.transaction(() => {
+    // Отвязываем шаблон от архивных ежедневных меню
+    db.run("UPDATE daily_menus SET template_id = NULL WHERE template_id = ?", [
+      templateId,
+    ]);
+    // Удаляем сам шаблон (позиции удалятся по ON DELETE CASCADE)
+    db.run("DELETE FROM menu_templates WHERE id = ?", [templateId]);
+  });
 
-    db.exec("COMMIT;");
+  try {
+    deleteTx();
     res.json({ deleted: true });
   } catch (err) {
-    db.exec("ROLLBACK;");
     res.status(500).json({ error: err.message });
   }
 });
@@ -265,9 +259,9 @@ router.post("/templates/:id/copy-day", (req, res) => {
   const {
     source_day,
     source_diet_id,
-    target_days, // массив номеров дней, например: [8] или [2, 3, 4]
+    target_days,
     target_diet_id,
-    replace_existing = true, // перезаписывать ли блюда в целевом дне
+    replace_existing = true,
   } = req.body;
 
   if (!target_days || !target_days.length) {
@@ -276,25 +270,20 @@ router.post("/templates/:id/copy-day", (req, res) => {
       .json({ error: "Выберите хотя бы один целевой день" });
   }
 
-  db.exec("BEGIN TRANSACTION;");
-  try {
-    // 1. Берем все блюда исходного дня и стола с сохранением порядка сортировки
+  const copyTx = db.transaction(() => {
     const sourceItems = db
-      .prepare(
+      .query(
         `
         SELECT meal_time_id, recipe_id, variant_id, portion_multiplier, sort_order
         FROM menu_template_items
         WHERE template_id = ? AND day_number = ? AND diet_id = ?
         ORDER BY sort_order, id
-      `,
+        `,
       )
       .all(templateId, Number(source_day), Number(source_diet_id));
 
     if (!sourceItems.length) {
-      db.exec("ROLLBACK;");
-      return res
-        .status(400)
-        .json({ error: "В исходном дне нет блюд для копирования" });
+      throw new Error("EMPTY_SOURCE");
     }
 
     const deleteTarget = db.prepare(`
@@ -312,7 +301,6 @@ router.post("/templates/:id/copy-day", (req, res) => {
 
     for (const day of target_days) {
       const destDay = Number(day);
-      // Пропускаем копирование самого в себя
       if (
         destDay === Number(source_day) &&
         destDietId === Number(source_diet_id)
@@ -338,10 +326,18 @@ router.post("/templates/:id/copy-day", (req, res) => {
       }
     }
 
-    db.exec("COMMIT;");
-    res.json({ copied: true, count: sourceItems.length });
+    return sourceItems.length;
+  });
+
+  try {
+    const count = copyTx();
+    res.json({ copied: true, count });
   } catch (err) {
-    db.exec("ROLLBACK;");
+    if (err.message === "EMPTY_SOURCE") {
+      return res
+        .status(400)
+        .json({ error: "В исходном дне нет блюд для копирования" });
+    }
     res.status(500).json({ error: err.message });
   }
 });
@@ -353,16 +349,16 @@ router.post("/meal-times", (req, res) => {
     return res.status(400).json({ error: "Укажите название приема пищи" });
   }
 
-  // Находим максимальный sort_order, чтобы новый прием добавился в конец списка
   const maxRow = db
-    .prepare("SELECT COALESCE(MAX(sort_order), 0) AS max_order FROM meal_times")
+    .query("SELECT COALESCE(MAX(sort_order), 0) AS max_order FROM meal_times")
     .get();
   const nextOrder = Number(maxRow.max_order) + 10;
 
   try {
-    const info = db
-      .prepare("INSERT INTO meal_times (name, sort_order) VALUES (?, ?)")
-      .run(name.trim(), nextOrder);
+    const info = db.run(
+      "INSERT INTO meal_times (name, sort_order) VALUES (?, ?)",
+      [name.trim(), nextOrder],
+    );
 
     res.json({
       id: Number(info.lastInsertRowid),
@@ -384,10 +380,7 @@ router.patch("/meal-times/:id", (req, res) => {
   }
 
   try {
-    db.prepare("UPDATE meal_times SET name = ? WHERE id = ?").run(
-      name.trim(),
-      id,
-    );
+    db.run("UPDATE meal_times SET name = ? WHERE id = ?", [name.trim(), id]);
     res.json({ id, name: name.trim() });
   } catch (err) {
     res
@@ -398,31 +391,32 @@ router.patch("/meal-times/:id", (req, res) => {
 
 // 3. Изменить порядок приемов пищи -> PUT /api/menu/meal-times/reorder
 router.put("/meal-times/reorder", (req, res) => {
-  const { orderedIds } = req.body; // массив ID в новом порядке
+  const { orderedIds } = req.body;
 
   const updateStmt = db.prepare(
     "UPDATE meal_times SET sort_order = ? WHERE id = ?",
   );
-  db.exec("BEGIN TRANSACTION;");
-  try {
-    orderedIds.forEach((id, idx) => {
+
+  const reorderTx = db.transaction((ids) => {
+    ids.forEach((id, idx) => {
       updateStmt.run((idx + 1) * 10, Number(id));
     });
-    db.exec("COMMIT;");
+  });
+
+  try {
+    reorderTx(orderedIds || []);
     res.json({ reordered: true });
   } catch (err) {
-    db.exec("ROLLBACK;");
     res.status(500).json({ error: err.message });
   }
 });
 
-// 4. Удалить прием пищи (с подробным списком, где он используется) -> DELETE /api/menu/meal-times/:id
+// 4. Удалить прием пищи -> DELETE /api/menu/meal-times/:id
 router.delete("/meal-times/:id", (req, res) => {
   const id = Number(req.params.id);
 
-  // Ищем привязки в шаблонах
   const tplRows = db
-    .prepare(
+    .query(
       `
       SELECT mt.name AS tpl_name, mti.day_number, d.code AS diet_code, COUNT(*) AS cnt
       FROM menu_template_items mti
@@ -430,20 +424,19 @@ router.delete("/meal-times/:id", (req, res) => {
       JOIN diets d ON d.id = mti.diet_id
       WHERE mti.meal_time_id = ?
       GROUP BY mt.id, mti.day_number, d.id
-    `,
+      `,
     )
     .all(id);
 
-  // Ищем привязки в ежедневных меню
   const dailyRows = db
-    .prepare(
+    .query(
       `
       SELECT dm.menu_date, COUNT(*) AS cnt
       FROM daily_menu_items dmi
       JOIN daily_menus dm ON dm.id = dmi.daily_menu_id
       WHERE dmi.meal_time_id = ?
       GROUP BY dm.menu_date
-    `,
+      `,
     )
     .all(id);
 
@@ -470,7 +463,7 @@ router.delete("/meal-times/:id", (req, res) => {
     });
   }
 
-  db.prepare("DELETE FROM meal_times WHERE id = ?").run(id);
+  db.run("DELETE FROM meal_times WHERE id = ?", [id]);
   res.json({ deleted: true });
 });
 
@@ -478,22 +471,24 @@ router.delete("/meal-times/:id", (req, res) => {
 router.delete("/templates/:id/days/:day", (req, res) => {
   const templateId = Number(req.params.id);
   const dayNumber = Number(req.params.day);
-  const { diet_id } = req.query; // необязательно: если передан diet_id, чистим только этот стол
+  const { diet_id } = req.query;
 
   if (diet_id) {
-    db.prepare(
+    db.run(
       `
       DELETE FROM menu_template_items
       WHERE template_id = ? AND day_number = ? AND diet_id = ?
-    `,
-    ).run(templateId, dayNumber, Number(diet_id));
+      `,
+      [templateId, dayNumber, Number(diet_id)],
+    );
   } else {
-    db.prepare(
+    db.run(
       `
       DELETE FROM menu_template_items
       WHERE template_id = ? AND day_number = ?
-    `,
-    ).run(templateId, dayNumber);
+      `,
+      [templateId, dayNumber],
+    );
   }
 
   res.json({ cleared: true });

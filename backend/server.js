@@ -12,8 +12,8 @@ app.use(express.json());
 
 // Подключаем модули маршрутов
 app.use("/api/recipes", recipesRouter);
-// app.use("/api/menu", templatesRouter);
-// app.use("/api/daily-menus", dailyMenusRouter);
+app.use("/api/menu", templatesRouter);
+app.use("/api/daily-menus", dailyMenusRouter);
 
 app.listen(PORT, () => {
   console.log(`Сервер запущен: http://127.0.0.1:${PORT}`);

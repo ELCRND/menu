@@ -15,13 +15,14 @@ const emit = defineEmits(['update-alternative'])
         >
             <div>
                 <div class="flex items-center gap-2 mb-1">
-                    <span class="px-2 py-0.5 rounded bg-[#6366f1]/15 text-[#a5b4fc] text-[11px] font-medium">
+                    <span class="px-2 py-0.5 rounded bg-[#f59e0b]/20 text-[#fbbf24]  text-[11px] font-medium">
                         {{ item.meal_name }}
                     </span>
-                    <span class="px-2 py-0.5 rounded bg-[#10a37f]/15 text-[#13b890] font-mono text-[11px] font-bold">
+                    <span class="px-2 py-0.5 rounded bg-[#6366f1]/25 text-[#a5b4fc] font-mono text-[11px] font-bold">
                         {{ item.diet_code }}
                     </span>
-                    <span class="font-mono text-xs text-[#8a99ad]">№{{ item.recipe_number }}</span>
+                    <span class="px-2 py-0.5 rounded bg-[#10a37f]/15 text-[#13b890] font-mono text-xs">№{{ item.ttk_code
+                    }}</span>
                     <span class="text-xs font-semibold text-white">{{ item.recipe_title }}</span>
                 </div>
                 <div class="text-[11px] text-[#8a99ad] font-mono">

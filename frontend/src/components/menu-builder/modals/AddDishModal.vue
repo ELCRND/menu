@@ -33,7 +33,7 @@ const filteredRecipes = computed(() => {
     const q = search.value.toLowerCase().trim()
     if (!q) return props.recipes.slice(0, 30)
     return props.recipes.filter(
-        r => r.title.toLowerCase().includes(q) || String(r.recipe_number) === q
+        r => r.title.toLowerCase().includes(q) || r.ttk_code.startsWith(q)
     )
 })
 
@@ -87,7 +87,7 @@ function submit() {
             />
 
             <!-- Список найденных рецептов -->
-            <div class="max-h-56 overflow-y-auto space-y-1.5 pr-1">
+            <div class="max-h-66 overflow-y-auto space-y-1.5 pr-1">
                 <div
                     v-for="rec in filteredRecipes"
                     :key="rec.id"
@@ -98,7 +98,7 @@ function submit() {
                         : 'bg-[#151e29] border-[#2b394e] text-[#cbd5e1] hover:border-[#364761]'"
                 >
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="font-mono text-xs text-[#13b890] font-semibold">№{{ rec.recipe_number }}</span>
+                        <span class="font-mono text-xs text-[#13b890] font-semibold">№{{ rec.ttk_code }}</span>
                         <span class="text-xs truncate">{{ rec.title }}</span>
                     </div>
                     <span class="text-[11px] text-[#8a99ad] shrink-0">{{ rec.section }}</span>
