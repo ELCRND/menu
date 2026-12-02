@@ -117,14 +117,7 @@ router.get("/:date", (req, res) => {
     )
     .all(menu.id);
 
-  // Оставляем пустые поля совместимости для фронтенда
-  const enrichedItems = items.map((item) => ({
-    ...item,
-    selected_alternatives: {},
-    alternatives: [],
-  }));
-
-  res.json({ menu, headcounts, items: enrichedItems });
+  res.json({ menu, headcounts, items });
 });
 
 // 2. Раздаточная ведомость (порционник для кухни и отделений) -> GET /api/daily-menus/:date/distribution
@@ -306,7 +299,7 @@ function calculateDailyProducts(menuId) {
     const allIngs = getIngredients.all(item.variant_id);
 
     for (const activeIng of allIngs) {
-      const cleanName = activeIng.name.replace(/^>\s*/, "").trim();
+      const cleanName = activeIng.name.trim();
       const net =
         parseFloat(String(activeIng.net_weight ?? 0).replace(",", ".")) || 0;
       const parsedGross = parseGrossField(

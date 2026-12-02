@@ -60,7 +60,7 @@ function getMealRowspan(index) {
                         {{ row.meal_name }}
                     </td>
                     <td class="border border-[#2b394e] px-3 py-2 font-medium print-border">
-                        №{{ row.recipe_number }} {{ row.recipe_title }}
+                        №{{ row.ttk_code || row.base_recipe_number }} {{ row.recipe_title }}
                     </td>
                     <td
                         class="border border-[#2b394e] px-3 py-2 text-center font-mono font-bold text-[#13b890] print-border print-text">

@@ -24,7 +24,7 @@ const hasActiveFilters = computed(() =>
 <template>
     <!-- Верхний статус-бар со статистикой -->
     <div
-        class="bg-[#1c2636] border border-[#2b394e] rounded-xl px-5 py-4 mb-5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+        class="bg-[#1c2636] border border-[#2b394e] rounded-xl px-3 py-2 mb-4 flex flex-wrap items-center justify-between gap-4 shadow-lg">
         <div class="flex items-center gap-3.5">
             <div
                 class="w-10 h-10 rounded-lg bg-[#10a37f] text-white flex items-center justify-center shadow-md shadow-[#10a37f]/20">
@@ -53,7 +53,7 @@ const hasActiveFilters = computed(() =>
         </div>
 
         <!-- Плашки сводной статистики -->
-        <div class="flex flex-wrap items-center gap-2.5 text-[16px]">
+        <div class="flex flex-wrap items-center gap-2.5 text-[14px]">
             <div class="flex items-center gap-2 bg-[#151e29] border border-[#2b394e] rounded-lg px-3 py-1.5">
                 <span class="text-[#8a99ad]">Всего карт:</span>
                 <span
@@ -82,8 +82,8 @@ const hasActiveFilters = computed(() =>
     </div>
 
     <!-- Панель поиска и фильтров -->
-    <div class="bg-[#1c2636] border border-[#2b394e] rounded-xl p-4 mb-6 shadow-md">
-        <div class="h-10 flex flex-wrap items-center gap-3">
+    <div class="bg-[#1c2636] border border-[#2b394e] rounded-xl px-3 py-2 mb-3 shadow-md">
+        <div class="h-8 flex flex-wrap items-center gap-3">
             <Button
                 :label="onlyFavorites ? 'Избранное: Вкл' : 'Избранное: Выкл'"
                 :icon="onlyFavorites ? 'pi pi-star-fill' : 'pi pi-star'"
@@ -97,8 +97,8 @@ const hasActiveFilters = computed(() =>
                 :options="sections"
                 placeholder="Все разделы"
                 showClear
-                class="w-full h-full sm:w-56 xui-select"
-                labelClass="flex items-center"
+                class="w-full h-full sm:w-56 xui-select "
+                labelClass="flex items-center !py-1 "
             />
 
             <div class="relative flex-1 min-w-60 h-full">

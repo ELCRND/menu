@@ -6018,7 +6018,7 @@
         },
         {
             "recipe_number": 78,
-            "dish_name": "Салат «Рассольс»",
+            "dish_name": "Салат «Рассолс»",
             "variant_note": null,
             "output_weight": 125,
             "proteins_total": 9.31,
@@ -6467,7 +6467,7 @@
         {
             "recipe_number": 84,
             "dish_name": "Салат",
-            "variant_note": "с креветками",
+            "variant_note": "с креветками неразделанными",
             "output_weight": 145,
             "proteins_total": 18.10,
             "proteins_animal": 15.67,
@@ -6499,7 +6499,7 @@
         {
             "recipe_number": 84,
             "dish_name": "Салат",
-            "variant_note": "с креветками",
+            "variant_note": "с креветками, консервы",
             "output_weight": 145,
             "proteins_total": 18.24,
             "proteins_animal": 15.79,

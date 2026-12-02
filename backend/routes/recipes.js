@@ -108,6 +108,7 @@ router.get("/", (req, res) => {
       return {
         ...row,
         is_favorite: Boolean(row.is_favorite),
+        is_checked: Boolean(row.is_checked),
         variants: parsedVariants,
         nutrition: JSON.parse(row.nutrition),
       };
@@ -142,6 +143,33 @@ router.post("/favorites/:id", (req, res) => {
   } catch (err) {
     console.error("Ошибка при обновлении избранного:", err);
     res.status(500).json({ error: "Ошибка сервера при работе с избранным" });
+  }
+});
+
+// Подтвердить проверку рецепта -> PATCH /api/recipes/:id/verify
+router.patch("/:id/verify", (req, res) => {
+  const recipeId = Number(req.params.id);
+
+  if (!Number.isInteger(recipeId)) {
+    return res.status(400).json({ error: "Некорректный ID рецепта" });
+  }
+
+  try {
+    // Проверяем, существует ли рецепт с таким ID
+    const existing = db
+      .query("SELECT id FROM recipes WHERE id = ?")
+      .get(recipeId);
+    if (!existing) {
+      return res.status(404).json({ error: "Рецепт не найден" });
+    }
+
+    // Обновляем статус проверки в БД
+    db.run("UPDATE recipes SET is_checked = 1 WHERE id = ?", [recipeId]);
+
+    res.json({ id: recipeId, is_checked: true });
+  } catch (err) {
+    console.error("Ошибка при подтверждении рецепта:", err);
+    res.status(500).json({ error: "Ошибка сервера при обновлении статуса" });
   }
 });
 

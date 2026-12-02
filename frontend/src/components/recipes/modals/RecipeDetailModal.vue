@@ -1,9 +1,12 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import Dialog from 'primevue/dialog'
 import Button from 'primevue/button'
 
 const recipe = defineModel('recipe', { default: null })
+const emit = defineEmits(['verified'])
+
+const isConfirming = ref(false)
 
 // Сбор строк таблицы закладки сырья без альтернатив и подытогов
 const rows = computed(() => {
@@ -62,7 +65,6 @@ const rows = computed(() => {
     })
 })
 
-
 // Расчет КБЖУ для каждой колонки (I, II, III) на основе базового КБЖУ
 const nutritionRows = computed(() => {
     const baseNut = recipe.value?.nutrition?.[0]
@@ -93,6 +95,37 @@ const nutritionRows = computed(() => {
         }
     })
 })
+
+// Подтверждение проверки рецепта на бэкенде
+async function confirmRecipe() {
+    if (!recipe.value || isConfirming.value) return
+    isConfirming.value = true
+
+    try {
+        // Замените URL на ваш реальный эндпоинт бэкенда
+        const response = await fetch(`/api/recipes/${recipe.value.id}/verify`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ is_checked: 1 })
+        })
+
+        if (!response.ok) {
+            throw new Error(`Ошибка сервера: ${response.status}`)
+        }
+
+        // Обновляем состояние локально в открытой модалке
+        recipe.value.is_checked = true
+        // Уведомляем родительский компонент (например, таблицу), чтобы обновить статус там
+        emit('verified', recipe.value.id)
+    } catch (error) {
+        console.error('Не удалось подтвердить рецепт:', error)
+        alert('Ошибка при сохранении статуса проверки. Попробуйте еще раз.')
+    } finally {
+        isConfirming.value = false
+    }
+}
 
 function close() {
     recipe.value = null
@@ -138,13 +171,29 @@ function printCard() {
                         >
                             Колонок: {{ recipe.variants?.length || 0 }}
                         </span>
+
+                        <!-- Бейдж статуса проверки -->
+                        <span
+                            v-if="!recipe.is_checked"
+                            class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#ef4444]/20 text-[#f87171] border border-[#ef4444]/35 flex items-center gap-1.5 no-print"
+                        >
+                            <i class="pi pi-exclamation-triangle text-[11px]"></i>
+                            Не проверено
+                        </span>
+                        <span
+                            v-else
+                            class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#10a37f]/15 text-[#13b890] border border-[#10a37f]/35 flex items-center gap-1.5 no-print"
+                        >
+                            <i class="pi pi-check-circle text-[11px]"></i>
+                            Проверено
+                        </span>
                     </div>
                     <h2 class="text-base sm:text-lg font-semibold text-white print-title">
                         {{ recipe.title }}
                     </h2>
                 </div>
 
-                <div class="h-10 flex items-center gap-4 no-print shrink-0">
+                <div class="h-10 flex items-center gap-3 no-print shrink-0">
                     <Button
                         label="Печать ТТК"
                         icon="pi pi-print"
@@ -160,6 +209,35 @@ function printCard() {
                         <span>Закрыть</span>
                     </button>
                 </div>
+            </div>
+
+            <!-- Предупреждающий баннер для непроверенной ТТК -->
+            <div
+                v-if="!recipe.is_checked"
+                class="bg-[#ef4444]/10  border border-[#ef4444]/35 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 no-print"
+            >
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-[#ef4444]/20 border border-[#ef4444]/35 flex items-center justify-center shrink-0 text-[#f87171]">
+                        <i class="pi pi-exclamation-circle text-sm"></i>
+                    </div>
+                    <div class="text-xs">
+                        <p class="font-semibold   text-[#f87171]  ">
+                            Данные этой ТТК еще не проверены
+                        </p>
+                        <p class="text-[#cbd5e1] mt-0.5">
+                            Сверьте закладку сырья, технологию и КБЖУ с оригиналом перед использованием в работе.
+                        </p>
+                    </div>
+                </div>
+
+                <Button
+                    label="Подтвердить"
+                    icon="pi pi-check"
+                    :loading="isConfirming"
+                    @click="confirmRecipe"
+                    class="!bg-[#10a37f] hover:!bg-[#0e906f] !border-[#10a37f] !text-white !text-xs !font-medium !px-3.5 !py-2 shrink-0"
+                />
             </div>
 
             <div class="p-6">

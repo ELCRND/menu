@@ -1,0 +1,243 @@
+{
+    "id": 2,
+    "base_recipe_number": 2,
+    "ttk_code": "2",
+    "section": "Бутерброды",
+    "title": "Бутерброды с сыром",
+    "technology": "Хлеб нарезают ломтиками толщиной 1–1,5 см, смазывают маслом, а сверху кладут 1–2 кусочка сыра. Сыр режут на большие куски прямоугольной или треугольной формы, очищают от покрытия и нарезают на порционные кусочки толщиной не более 1,5–2 мм.",
+    "quality_requirements": "Внешний вид – бутерброды овальной или прямоугольной формы, покрытые сыром; можно оформить веточкой петрушки. Цвет, вкус и запах – свойственные данному виду сыра и масла. Консистенция – сыр нежный, однородный, пластичный.",
+    "footnotes": null,
+    "is_checked": false,
+    "is_favorite": false,
+    "variants": [
+        {
+            "id": 4,
+            "recipe_id": 2,
+            "category": "I",
+            "output_weight": 65,
+            "ingredients": [
+                {
+                    "id": 128175,
+                    "variant_id": 4,
+                    "order": 1,
+                    "name": "Сыр украинский, или российский, или эстонский",
+                    "gross_weight": "27",
+                    "net_weight": 25
+                },
+                {
+                    "id": 128176,
+                    "variant_id": 4,
+                    "order": 2,
+                    "name": "Сыр голландский, или швейцарский, или чеддер",
+                    "gross_weight": "27",
+                    "net_weight": 25
+                },
+                {
+                    "id": 128177,
+                    "variant_id": 4,
+                    "order": 3,
+                    "name": "Сыр латвийский",
+                    "gross_weight": "28",
+                    "net_weight": 25
+                },
+                {
+                    "id": 128178,
+                    "variant_id": 4,
+                    "order": 4,
+                    "name": "Сыр московский, или ярославский, или степной",
+                    "gross_weight": "27",
+                    "net_weight": 25
+                },
+                {
+                    "id": 128179,
+                    "variant_id": 4,
+                    "order": 5,
+                    "name": "Сыр костромской",
+                    "gross_weight": "26",
+                    "net_weight": 25
+                },
+                {
+                    "id": 128180,
+                    "variant_id": 4,
+                    "order": 6,
+                    "name": "Масло сливочное",
+                    "gross_weight": "10",
+                    "net_weight": 10
+                },
+                {
+                    "id": 128181,
+                    "variant_id": 4,
+                    "order": 7,
+                    "name": "Хлеб",
+                    "gross_weight": "30",
+                    "net_weight": 30
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "recipe_id": 2,
+            "category": "II",
+            "output_weight": 55,
+            "ingredients": [
+                {
+                    "id": 128182,
+                    "variant_id": 5,
+                    "order": 1,
+                    "name": "Сыр украинский, или российский, или эстонский",
+                    "gross_weight": "21",
+                    "net_weight": 20
+                },
+                {
+                    "id": 128183,
+                    "variant_id": 5,
+                    "order": 2,
+                    "name": "Сыр голландский, или швейцарский, или чеддер",
+                    "gross_weight": "22",
+                    "net_weight": 20
+                },
+                {
+                    "id": 128184,
+                    "variant_id": 5,
+                    "order": 3,
+                    "name": "Сыр латвийский",
+                    "gross_weight": "23",
+                    "net_weight": 20
+                },
+                {
+                    "id": 128185,
+                    "variant_id": 5,
+                    "order": 4,
+                    "name": "Сыр московский, или ярославский, или степной",
+                    "gross_weight": "21.5",
+                    "net_weight": 20
+                },
+                {
+                    "id": 128186,
+                    "variant_id": 5,
+                    "order": 5,
+                    "name": "Сыр костромской",
+                    "gross_weight": "21",
+                    "net_weight": 20
+                },
+                {
+                    "id": 128187,
+                    "variant_id": 5,
+                    "order": 6,
+                    "name": "Масло сливочное",
+                    "gross_weight": "5",
+                    "net_weight": 5
+                },
+                {
+                    "id": 128188,
+                    "variant_id": 5,
+                    "order": 7,
+                    "name": "Хлеб",
+                    "gross_weight": "30",
+                    "net_weight": 30
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "recipe_id": 2,
+            "category": "III",
+            "output_weight": 50,
+            "ingredients": [
+                {
+                    "id": 128189,
+                    "variant_id": 6,
+                    "order": 1,
+                    "name": "Сыр украинский, или российский, или эстонский",
+                    "gross_weight": "16",
+                    "net_weight": 15
+                },
+                {
+                    "id": 128190,
+                    "variant_id": 6,
+                    "order": 2,
+                    "name": "Сыр голландский, или швейцарский, или чеддер",
+                    "gross_weight": "16.5",
+                    "net_weight": 15
+                },
+                {
+                    "id": 128191,
+                    "variant_id": 6,
+                    "order": 3,
+                    "name": "Сыр латвийский",
+                    "gross_weight": "17",
+                    "net_weight": 15
+                },
+                {
+                    "id": 128192,
+                    "variant_id": 6,
+                    "order": 4,
+                    "name": "Сыр московский, или ярославский, или степной",
+                    "gross_weight": "16",
+                    "net_weight": 15
+                },
+                {
+                    "id": 128193,
+                    "variant_id": 6,
+                    "order": 5,
+                    "name": "Сыр костромской",
+                    "gross_weight": "15.5",
+                    "net_weight": 15
+                },
+                {
+                    "id": 128194,
+                    "variant_id": 6,
+                    "order": 6,
+                    "name": "Масло сливочное",
+                    "gross_weight": "5",
+                    "net_weight": 5
+                },
+                {
+                    "id": 128195,
+                    "variant_id": 6,
+                    "order": 7,
+                    "name": "Хлеб",
+                    "gross_weight": "30",
+                    "net_weight": 30
+                }
+            ]
+        }
+    ],
+    "nutrition": [
+        {
+            "id": 13315,
+            "recipe_id": 2,
+            "variant_id": 6,
+            "var_cat": "III",
+            "dish_name": "Бутерброды с сыром",
+            "variant_note": null,
+            "output_weight": 50,
+            "proteins_total": 5.89,
+            "proteins_animal": 3.52,
+            "fats_total": 8.35,
+            "fats_vegetable": 0.3,
+            "saturated_fatty_acids": 4.8,
+            "cholesterol": 21.7,
+            "mono_disaccharides": 0.7,
+            "starch": 13.86,
+            "carbs_total": 14.56,
+            "dietary_fiber": 0.99,
+            "na": 235.65,
+            "k": 54.6,
+            "ca": 140.1,
+            "mg": 15.15,
+            "p": 102.6,
+            "fe": 0.76,
+            "vit_a": 59,
+            "carotene": 40.5,
+            "retinol_equiv": 65.7,
+            "tocopherol_equiv": 0.515,
+            "vit_b1": 0.055,
+            "vit_b2": 0.069,
+            "vit_pp": 0.515,
+            "niacin_equiv": 1.855,
+            "vit_c": 0.11,
+            "calories": 157
+        }
+    ]
+}

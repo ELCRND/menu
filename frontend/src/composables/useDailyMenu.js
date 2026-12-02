@@ -13,18 +13,15 @@ async function request(url, options = {}) {
 }
 
 export function useDailyMenu() {
-  // Справочники
   const templates = ref([]);
   const diets = ref([]);
   const mealTimes = ref([]);
 
-  // Параметры генерации
   const selectedDate = ref(new Date().toISOString().slice(0, 10));
   const selectedTemplateId = ref(null);
   const selectedDay = ref(1);
   const headcountForm = ref([]);
 
-  // Данные сформированного меню
   const dailyData = ref(null);
   const productsSummary = ref([]);
   const distributionList = ref([]);
@@ -32,7 +29,8 @@ export function useDailyMenu() {
 
   const totalPeople = computed(() =>
     headcountForm.value.reduce(
-      (sum, row) => sum + (row.regular || 0) + (row.pureed || 0),
+      (sum, row) =>
+        sum + (Number(row.regular) || 0) + (Number(row.pureed) || 0),
       0,
     ),
   );
@@ -42,15 +40,15 @@ export function useDailyMenu() {
       templates.value.find((t) => t.id === selectedTemplateId.value) || null,
   );
 
-  // Вспомогательная сборка формы контингента из списка записей БД
   function mapHeadcountsToForm(savedHeadcounts = []) {
     headcountForm.value = diets.value.map((d) => {
       const reg = savedHeadcounts.find(
-        (h) => h.diet_id === d.id && h.is_pureed === 0,
+        (h) => h.diet_id === d.id && !h.is_pureed,
       );
       const pur = savedHeadcounts.find(
-        (h) => h.diet_id === d.id && h.is_pureed === 1,
+        (h) => h.diet_id === d.id && Boolean(h.is_pureed),
       );
+
       return {
         diet_id: d.id,
         code: d.code,
@@ -61,21 +59,20 @@ export function useDailyMenu() {
     });
   }
 
-  // Упаковка формы в payload для отправки на сервер
   function buildHeadcountsPayload() {
     const payload = [];
     for (const row of headcountForm.value) {
       if (row.regular > 0) {
         payload.push({
           diet_id: row.diet_id,
-          people_count: row.regular,
+          people_count: Number(row.regular),
           is_pureed: 0,
         });
       }
       if (row.pureed > 0) {
         payload.push({
           diet_id: row.diet_id,
-          people_count: row.pureed,
+          people_count: Number(row.pureed),
           is_pureed: 1,
         });
       }
@@ -85,11 +82,14 @@ export function useDailyMenu() {
 
   async function init() {
     const dict = await request("/api/menu/dictionaries");
-    templates.value = dict.templates;
-    diets.value = dict.diets;
-    mealTimes.value = dict.mealTimes;
+    templates.value = dict.templates || [];
+    diets.value = dict.diets || [];
+    mealTimes.value = dict.mealTimes || [];
 
-    if (templates.value.length) selectedTemplateId.value = templates.value.id;
+    if (templates.value.length > 0) {
+      selectedTemplateId.value = templates.value[0].id;
+    }
+
     mapHeadcountsToForm();
     await loadDailyMenu();
   }
@@ -110,9 +110,12 @@ export function useDailyMenu() {
       dailyData.value = data;
 
       if (data) {
-        if (data.menu.template_id)
+        if (data.menu.template_id) {
           selectedTemplateId.value = data.menu.template_id;
-        if (data.menu.day_number) selectedDay.value = data.menu.day_number;
+        }
+        if (data.menu.day_number) {
+          selectedDay.value = data.menu.day_number;
+        }
         mapHeadcountsToForm(data.headcounts);
         await loadReports();
       } else {
@@ -150,20 +153,6 @@ export function useDailyMenu() {
     await loadReports();
   }
 
-  async function updateAlternative(item, groupId, ingredientId) {
-    const updatedAlts = {
-      ...item.selected_alternatives,
-      [groupId]: ingredientId,
-    };
-    item.selected_alternatives = updatedAlts;
-
-    await request(`/api/daily-menus/items/${item.id}/alternatives`, {
-      method: "PATCH",
-      body: JSON.stringify({ selected_alternatives: updatedAlts }),
-    });
-    await loadReports();
-  }
-
   async function copyHeadcountFromYesterday() {
     const current = new Date(selectedDate.value);
     current.setDate(current.getDate() - 1);
@@ -195,7 +184,6 @@ export function useDailyMenu() {
     init,
     generateMenu,
     saveOnlyHeadcount,
-    updateAlternative,
     copyHeadcountFromYesterday,
   };
 }

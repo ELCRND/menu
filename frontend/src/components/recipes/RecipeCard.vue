@@ -9,23 +9,25 @@ const emit = defineEmits(['select', 'toggle-favorite'])
 <template>
     <div
         @click="emit('select')"
-        class="group cursor-pointer flex flex-col justify-between rounded-xl border border-[#2b394e] bg-[#1c2636] overflow-hidden hover:border-[#10a37f] hover:shadow-lg hover:shadow-[#10a37f]/10 transition-all duration-200"
+        class="group cursor-pointer flex flex-col justify-between rounded-2xl border border-[#3f4752] bg-linear-to-bl from-[#263449]/75 via-[#1e293a]/50 to-[#17202e]/30 pt-2 pb-3 px-4 hover:border-[#10a37f]  transition-colors duration-150"
     >
-        <div>
-            <!-- Верхний блок с изображением -->
-            <div class="relative h-32 bg-[#151e29] border-b border-[#2b394e] overflow-hidden">
-                <img
-                    :src="recipe.image_url || 'placeholder-600x400.webp'"
-                    :alt="recipe.title"
-                    class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#1c2636] via-[#1c2636]/20 to-transparent"></div>
-
-                <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+        <div class="flex flex-col">
+            <!-- Верхняя строка: Номер ТТК, статус проверки и избранное -->
+            <div class="pb-2 flex items-center justify-between gap-2 mb-3 border-b border-[#2b394e]/80">
+                <div class="flex items-center gap-1.5 min-w-0">
                     <span
-                        class="px-2.5 py-0.5 rounded-full bg-[#151e29]/90 backdrop-blur-sm border border-[#13b890]/45 text-[#13b890] font-mono text-[14px] font-semibold"
+                        class="h-7 px-3 rounded-full bg-[#10a37f]/15 border border-[#13b890]/35 text-[#13b890] font-mono text-[13px] font-semibold inline-flex items-center shrink-0"
                     >
                         № {{ recipe.ttk_code }}
+                    </span>
+
+                    <!-- Зеленая галочка проверки -->
+                    <span
+                        v-if="recipe.is_checked"
+                        title="ТТК проверена"
+                        class="w-7 h-7 rounded-full bg-[#10a37f]/15 border border-[#13b890]/35 text-[#13b890] inline-flex items-center justify-center shrink-0"
+                    >
+                        <i class="pi pi-check text-xs font-bold"></i>
                     </span>
                 </div>
 
@@ -33,10 +35,10 @@ const emit = defineEmits(['select', 'toggle-favorite'])
                     type="button"
                     @click.stop="emit('toggle-favorite')"
                     aria-label="Добавить в избранное"
-                    class="absolute top-2.5 right-2.5 w-7 h-7 rounded-lg border flex items-center justify-center transition-all shadow-sm cursor-pointer"
+                    class="w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0"
                     :class="recipe.is_favorite
-                        ? 'bg-[#f59e0b]/40 border-[#f59e0b]/50 text-[#fbbf24]'
-                        : 'bg-[#222e42]/90 border-[#364761] text-[#8a99ad] hover:text-white hover:border-[#10a37f]'"
+                        ? 'bg-[#f59e0b]/20 border-[#f59e0b]/45 text-[#fbbf24]'
+                        : 'bg-[#182130] border-[#364761] text-[#8a99ad] hover:text-white hover:border-[#10a37f]'"
                 >
                     <i
                         :class="recipe.is_favorite ? 'pi pi-star-fill' : 'pi pi-star'"
@@ -45,53 +47,60 @@ const emit = defineEmits(['select', 'toggle-favorite'])
                 </button>
             </div>
 
-            <!-- Контент и теги карточки -->
-            <div class="p-4">
-                <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
-                    <span
-                        v-if="recipe.section"
-                        class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#10a37f]/15 text-[#13b890] border border-[#10a37f]/35 truncate max-w-full"
-                    >
-                        {{ recipe.section }}
-                    </span>
-                    <span
-                        v-if="recipe.variants?.length"
-                        class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-[#6366f1]/10 text-[#6366f1] border border-[#6366f1]/40"
-                    >
-                        Выход: {{ recipe.variants[recipe.variants.length - 1]?.output_weight }} г
-                    </span>
-                    <span
-                        v-if="recipe.nutrition?.[0]?.calories"
-                        class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-[#f59e0b]/10 text-[#fbbf24] border border-[#f59e0b]/35"
-                    >
-                        {{ recipe.nutrition[0].calories }} ккал
-                    </span>
-                </div>
+            <!-- Название блюда -->
+            <h3
+                class="text-[15px] font-semibold text-white leading-snug mb-1.5 group-hover:text-[#13b890] transition-colors">
+                {{ recipe.title }}
+            </h3>
 
-                <h3
-                    class="text-sm font-semibold text-white leading-snug mb-2 group-hover:text-[#13b890] transition-colors">
-                    {{ recipe.title }}
-                </h3>
-
-                <p class="text-xs text-[#8a99ad] line-clamp-3 leading-relaxed">
-                    {{ recipe.technology || 'Описание технологии не указано.' }}
-                </p>
-            </div>
+            <!-- Краткая технология -->
+            <p class="text-[12px]   mt-auto text-[#8a99ad] line-clamp-2 leading-relaxed mb-4">
+                {{ recipe.technology || 'Описание технологии не указано.' }}
+            </p>
         </div>
 
-        <!-- Нижний футер карточки -->
-        <div class="px-4 py-2.5 bg-[#182130] border-t border-[#2b394e] flex justify-between items-center">
-            <span
-                class="px-2.5 py-1 rounded-md bg-[#222e42] group-hover:bg-[#10a37f] text-[#cbd5e1] group-hover:text-white border border-[#364761] group-hover:border-[#10a37f] text-[11px] font-medium transition-colors flex items-center gap-1.5"
-            >
-                <i class="pi pi-table text-[10px]"></i>
-                Открыть ТТК
-            </span>
-            <span
-                class="px-2 py-0.5 rounded-full bg-[#151e29] border border-[#2b394e] text-[11px] font-mono text-[#64748b] group-hover:text-[#13b890] group-hover:border-[#10a37f]/40 transition-colors"
-            >
-                ID:{{ recipe.id }}
-            </span>
+        <div>
+            <!-- Единый ряд тегов одинаковой высоты (h-6) -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-3.5">
+                <span
+                    v-if="recipe.section"
+                    :title="recipe.section"
+                    class="py-0.5 px-2.5 rounded-full text-[11px] font-medium bg-[#a855f7]/15 text-[#c084fc] border border-[#a855f7]/35 truncate"
+                >
+                    {{ recipe.section }}
+                </span>
+
+                <span
+                    v-if="recipe.variants?.length"
+                    :title="`Выход: ${recipe.variants[recipe.variants.length - 1]?.output_weight} г`"
+                    class="py-0.5 px-2.5 rounded-full text-[11px] font-mono bg-[#6366f1]/15 text-[#a5b4fc] border border-[#6366f1]/35 inline-flex items-center gap-1  "
+                >
+                    <i class="pi pi-box text-[10px] shrink-0"></i>
+                    <span class="truncate">{{ recipe.variants[recipe.variants.length - 1]?.output_weight }} г</span>
+                </span>
+
+                <span
+                    v-if="recipe.nutrition?.[0]?.calories"
+                    class="py-0.5 px-2.5 rounded-full text-[11px] font-mono bg-[#f59e0b]/15 text-[#fbbf24] border border-[#f59e0b]/35 inline-flex items-center gap-1 shrink-0"
+                >
+                    <i class="pi pi-bolt text-[10px] shrink-0"></i>
+                    {{ recipe.nutrition[0].calories }} ккал
+                </span>
+            </div>
+
+            <!-- Нижний футер с выраженной кнопкой -->
+            <div class="pt-3 border-t border-[#2b394e]/80 flex items-center justify-between gap-2">
+                <span
+                    class="h-8 px-3.5 rounded-2xl bg-[#222e42] group-hover:bg-[#10a37f] text-[#cbd5e1] group-hover:text-white border border-[#364761] group-hover:border-[#10a37f] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                >
+                    <i class="pi pi-table text-xs"></i>
+                    Открыть ТТК
+                </span>
+
+                <span class="text-[11px] font-mono text-[#64748b] group-hover:text-[#94a3b8] transition-colors">
+                    ID:{{ recipe.id }}
+                </span>
+            </div>
         </div>
     </div>
 </template>

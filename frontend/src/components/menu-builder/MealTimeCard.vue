@@ -52,7 +52,7 @@ function calcCalories(item) {
                             <span
                                 class="px-2 py-0.5 rounded bg-[#10a37f]/15 text-[#13b890] font-mono text-[11px] font-semibold"
                             >
-                                № {{ item.recipe_number }}
+                                № {{ item.ttk_code }}
                             </span>
                             <span class="text-xs font-medium text-white truncate">
                                 {{ item.recipe_title }}

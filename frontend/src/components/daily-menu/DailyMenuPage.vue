@@ -22,7 +22,6 @@ const {
     init,
     generateMenu,
     saveOnlyHeadcount,
-    updateAlternative,
     copyHeadcountFromYesterday
 } = useDailyMenu()
 
@@ -76,7 +75,7 @@ function printReport() {
                             ? 'bg-[#10a37f] border-[#13b890] text-white'
                             : 'bg-[#222e42] border-[#364761] text-[#cbd5e1]'"
                     >
-                        1. Блюда и замены сырья ({{ dailyData.items.length }})
+                        1. Блюда по приемам пищи ({{ dailyData.items.length }})
                     </button>
 
                     <button
@@ -115,7 +114,6 @@ function printReport() {
             <DailyDishesTab
                 v-if="activeReportTab === 'dishes'"
                 :items="dailyData.items"
-                @update-alternative="updateAlternative"
             />
 
             <ProductsReportTab
