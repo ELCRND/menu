@@ -1,26 +1,9 @@
 import glob
 import json
-import re
 import sqlite3
 
 DB_PATH = "ttk.sqlite"
 SCHEMA_PATH = "schema.sql"
-
-
-def get_word_tokens(text: str) -> set:
-    if not text:
-        return set()
-    text = re.sub(r"\(.*?\)", "", text)
-    text = text.lower().replace("ё", "е")
-    words = re.findall(r"[а-яa-z0-9]+", text)
-    stop_words = {"с", "со", "и", "или", "либо", "на", "в", "из", "под", "для", "по", "без", "кроме"}
-    tokens = set()
-    for w in words:
-        if w in stop_words:
-            continue
-        stem = w[:-2] if len(w) > 5 else (w[:-1] if len(w) > 3 else w)
-        tokens.add(stem)
-    return tokens
 
 
 def seed_dictionaries(cur):
@@ -66,40 +49,13 @@ def load_json_files(paths_pattern: str) -> list:
             data = json.load(f)
             items = []
             if isinstance(data, dict):
-                items = data.get("ttk_list") or data.get("recipes") or []
+                items = data.get("ttk_list") or data.get("recipes") or data.get("nutrition") or []
             elif isinstance(data, list):
                 items = data
             for item in items:
                 item["_source_file"] = file_path
             records.extend(items)
     return records
-
-
-def find_best_nutrition(ttk_title: str, candidates: list):
-    if not candidates:
-        return None
-    if len(candidates) == 1:
-        return candidates[0]
-
-    ttk_tokens = get_word_tokens(ttk_title)
-    if not ttk_tokens:
-        return None
-
-    best_cand = None
-    best_score = -1.0
-
-    for cand in candidates:
-        cand_tokens = cand["_tokens"]
-        if not cand_tokens:
-            continue
-        intersection = len(ttk_tokens & cand_tokens)
-        union = len(ttk_tokens | cand_tokens)
-        score = intersection / union
-        if score > best_score:
-            best_score = score
-            best_cand = cand
-
-    return best_cand if best_score >= 0.25 else None
 
 
 def sync_database(recipes_pattern: str, nutrition_pattern: str):
@@ -110,12 +66,15 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
         print("Синхронизация прервана: список рецептов в JSON пуст.")
         return
 
-    nutrition_by_recipe = {}
+    # Группируем КБЖУ по ttk_code
+    nutrition_by_ttk = {}
     for item in nutrition_list:
-        r_num = int(item["recipe_number"])
-        full_name = f"{item.get('dish_name', '')} {item.get('variant_note') or ''}".strip()
-        item["_tokens"] = get_word_tokens(full_name)
-        nutrition_by_recipe.setdefault(r_num, []).append(item)
+        raw_code = item.get("ttk_code") or item.get("recipe_number")
+        if raw_code is None:
+            print(f"Предупреждение: пропущена запись КБЖУ без ttk_code в {item.get('_source_file')}")
+            continue
+        code = str(raw_code).strip()
+        nutrition_by_ttk.setdefault(code, []).append(item)
 
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
@@ -125,7 +84,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
         cur.executescript(f.read())
 
     stats = {"added": 0, "updated": 0, "deleted": 0, "locked": []}
-    matched_nutrition = 0
+    matched_nutrition_recipes = 0
     unmatched_recipes = []
 
     try:
@@ -141,7 +100,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
             if base_num is None:
                 raise ValueError(f"Отсутствует номер рецепта в файле {ttk.get('_source_file')}")
             base_num = int(base_num)
-            ttk_code = str(ttk.get("ttk_code") or base_num)
+            ttk_code = str(ttk.get("ttk_code") or base_num).strip()
             seen_ttk_codes.add(ttk_code)
 
             # 1. Обновляем существующий рецепт или вставляем новый
@@ -222,7 +181,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                     first_variant_id = variant_id
                 variants_by_weight[out_weight] = variant_id
 
-                # 3. Записываем свежие ингредиенты
+                # 3. Записываем свежие ингредиенты с учетом флага is_intermediate
                 ingredients_rows = [
                     (
                         variant_id,
@@ -230,6 +189,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                         ing["name"],
                         str(ing["gross_weight"]),
                         float(ing["net_weight"]),
+                        int(bool(ing.get("is_intermediate", False))),
                     )
                     for ing in var.get("ingredients", [])
                 ]
@@ -237,8 +197,8 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                     cur.executemany(
                         """
                         INSERT INTO ingredients (
-                            variant_id, item_order, name, gross_weight, net_weight
-                        ) VALUES (?, ?, ?, ?, ?);
+                            variant_id, item_order, name, gross_weight, net_weight, is_intermediate
+                        ) VALUES (?, ?, ?, ?, ?, ?);
                         """,
                         ingredients_rows,
                     )
@@ -251,68 +211,68 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                     except sqlite3.IntegrityError:
                         stats["locked"].append(f"{ttk_code} (вариант {old_cat} используется в меню)")
 
-            # 4. Полностью перезаписываем КБЖУ для рецепта
+                        # 4. Полностью перезаписываем КБЖУ для рецепта по ttk_code
             cur.execute("DELETE FROM nutrition WHERE recipe_id = ?;", (recipe_id,))
-            candidates = nutrition_by_recipe.get(base_num, [])
-            nut = find_best_nutrition(ttk["title"], candidates)
+            nut_records = nutrition_by_ttk.get(ttk_code, [])
 
-            if nut:
-                target_weight = float(nut["output_weight"])
-                linked_variant_id = variants_by_weight.get(target_weight, first_variant_id)
+            if nut_records:
+                for nut in nut_records:
+                    target_weight = float(nut["output_weight"])
+                    linked_variant_id = variants_by_weight.get(target_weight, first_variant_id)
 
-                cur.execute(
-                    """
-                    INSERT INTO nutrition (
-                        recipe_id, variant_id, dish_name, variant_note, output_weight,
-                        proteins_total, proteins_animal, fats_total, fats_vegetable,
-                        saturated_fatty_acids, cholesterol, mono_disaccharides, starch,
-                        carbs_total, dietary_fiber, na, k, ca, mg, p, fe,
-                        vit_a, carotene, retinol_equiv, tocopherol_equiv,
-                        vit_b1, vit_b2, vit_pp, niacin_equiv, vit_c, calories
-                    ) VALUES (
-                        ?, ?, ?, ?, ?,
-                        ?, ?, ?, ?,
-                        ?, ?, ?, ?,
-                        ?, ?, ?, ?, ?, ?, ?, ?,
-                        ?, ?, ?, ?,
-                        ?, ?, ?, ?, ?, ?
-                    );
-                    """,
-                    (
-                        recipe_id,
-                        linked_variant_id,
-                        nut.get("dish_name"),
-                        nut.get("variant_note"),
-                        target_weight,
-                        nut.get("proteins_total"),
-                        nut.get("proteins_animal"),
-                        nut.get("fats_total"),
-                        nut.get("fats_vegetable"),
-                        nut.get("saturated_fatty_acids"),
-                        nut.get("cholesterol"),
-                        nut.get("mono_disaccharides"),
-                        nut.get("starch"),
-                        nut.get("carbs_total"),
-                        nut.get("dietary_fiber"),
-                        nut.get("na"),
-                        nut.get("k"),
-                        nut.get("ca"),
-                        nut.get("mg"),
-                        nut.get("p"),
-                        nut.get("fe"),
-                        nut.get("vit_a"),
-                        nut.get("carotene"),
-                        nut.get("retinol_equiv"),
-                        nut.get("tocopherol_equiv"),
-                        nut.get("vit_b1"),
-                        nut.get("vit_b2"),
-                        nut.get("vit_pp"),
-                        nut.get("niacin_equiv"),
-                        nut.get("vit_c"),
-                        nut.get("calories"),
-                    ),
-                )
-                matched_nutrition += 1
+                    cur.execute(
+                        """
+                        INSERT INTO nutrition (
+                            recipe_id, variant_id, dish_name, variant_note, output_weight,
+                            proteins_total, proteins_animal, fats_total, fats_vegetable,
+                            saturated_fatty_acids, cholesterol, mono_disaccharides, starch,
+                            carbs_total, dietary_fiber, na, k, ca, mg, p, fe,
+                            vit_a, carotene, retinol_equiv, tocopherol_equiv,
+                            vit_b1, vit_b2, vit_pp, niacin_equiv, vit_c, calories
+                        ) VALUES (
+                            ?, ?, ?, ?, ?,
+                            ?, ?, ?, ?,
+                            ?, ?, ?, ?,
+                            ?, ?, ?, ?, ?, ?, ?, ?,
+                            ?, ?, ?, ?,
+                            ?, ?, ?, ?, ?, ?
+                        );
+                        """,
+                        (
+                            recipe_id,
+                            linked_variant_id,
+                            nut.get("dish_name"),
+                            nut.get("variant_note"),
+                            target_weight,
+                            nut.get("proteins_total"),
+                            nut.get("proteins_animal"),
+                            nut.get("fats_total"),
+                            nut.get("fats_vegetable"),
+                            nut.get("saturated_fatty_acids"),
+                            nut.get("cholesterol"),
+                            nut.get("mono_disaccharides"),
+                            nut.get("starch"),
+                            nut.get("carbs_total"),
+                            nut.get("dietary_fiber"),
+                            nut.get("na"),
+                            nut.get("k"),
+                            nut.get("ca"),
+                            nut.get("mg"),
+                            nut.get("p"),
+                            nut.get("fe"),
+                            nut.get("vit_a"),
+                            nut.get("carotene"),
+                            nut.get("retinol_equiv"),
+                            nut.get("tocopherol_equiv"),
+                            nut.get("vit_b1"),
+                            nut.get("vit_b2"),
+                            nut.get("vit_pp"),
+                            nut.get("niacin_equiv"),
+                            nut.get("vit_c"),
+                            nut.get("calories"),
+                        ),
+                    )
+                matched_nutrition_recipes += 1
             else:
                 unmatched_recipes.append(f"{ttk_code} — {ttk['title']}")
 
@@ -330,7 +290,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
         print(f"Добавлено новых ТТК: {stats['added']}")
         print(f"Обновлено существующих ТТК: {stats['updated']}")
         print(f"Удалено устаревших ТТК: {stats['deleted']}")
-        print(f"Привязано КБЖУ: {matched_nutrition}")
+        print(f"Привязано КБЖУ (для ТТК): {matched_nutrition_recipes}")
 
         if stats["locked"]:
             print("\nНе удалось удалить (используются в меню):")

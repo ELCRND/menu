@@ -1,788 +1,602 @@
 [
     {
-        "recipe_number": 1,
-        "ttk_code": "1.1",
-        "dish_name": "Бутерброды",
-        "variant_note": "с маслом сливочным"
-    },
-    {
-        "recipe_number": 1,
-        "ttk_code": "1.2",
-        "dish_name": "Бутерброды",
-        "variant_note": "с маслом шоколадным"
-    },
-    {
-        "recipe_number": 1,
-        "ttk_code": "1.3",
-        "dish_name": "Бутерброды",
-        "variant_note": "с маслом медовым"
-    },
-    {
-        "recipe_number": 1,
-        "ttk_code": "1.4",
-        "dish_name": "Бутерброды",
-        "variant_note": "с маслом селедочным"
-    },
-    {
-        "recipe_number": 1,
-        "ttk_code": "1.5",
-        "dish_name": "Бутерброды",
-        "variant_note": "с маслом сырным"
-    },
-    {
-        "recipe_number": 1,
-        "ttk_code": "1.6",
-        "dish_name": "Бутерброды",
-        "variant_note": "с маслом зеленым"
-    },
-    {
-        "recipe_number": 2,
-        "ttk_code": "2",
-        "dish_name": "Бутерброды с сыром",
+        "recipe_number": 107,
+        "ttk_code": "107",
+        "dish_name": "Салат-коктейль овощной",
         "variant_note": null
     },
     {
-        "recipe_number": 3,
-        "ttk_code": "3.1",
-        "dish_name": "Бутерброды",
-        "variant_note": "с отварной говядиной"
-    },
-    {
-        "recipe_number": 3,
-        "ttk_code": "3.2",
-        "dish_name": "Бутерброды",
-        "variant_note": "с отварной свининой"
-    },
-    {
-        "recipe_number": 3,
-        "ttk_code": "3.3",
-        "dish_name": "Бутерброды",
-        "variant_note": "с отварной бараниной"
-    },
-    {
-        "recipe_number": 3,
-        "ttk_code": "3.4",
-        "dish_name": "Бутерброды",
-        "variant_note": "с отварным говяжьим языком"
-    },
-    {
-        "recipe_number": 3,
-        "ttk_code": "3.5",
-        "dish_name": "Бутерброды",
-        "variant_note": "с отварным бараньим языком"
-    },
-    {
-        "recipe_number": 3,
-        "ttk_code": "3.6",
-        "dish_name": "Бутерброды",
-        "variant_note": "с отварным свиным языком"
-    },
-    {
-        "recipe_number": 4,
-        "ttk_code": "4.1",
-        "dish_name": "Бутерброды",
-        "variant_note": "с жареной говядиной"
-    },
-    {
-        "recipe_number": 4,
-        "ttk_code": "4.2",
-        "dish_name": "Бутерброды",
-        "variant_note": "с жареной свининой"
-    },
-    {
-        "recipe_number": 4,
-        "ttk_code": "4.3",
-        "dish_name": "Бутерброды",
-        "variant_note": "с жареной бараниной"
-    },
-    {
-        "recipe_number": 4,
-        "ttk_code": "4.4",
-        "dish_name": "Бутерброды",
-        "variant_note": "с жареной телятиной"
-    },
-    {
-        "recipe_number": 4,
-        "ttk_code": "4.5",
-        "dish_name": "Бутерброды",
-        "variant_note": "с жареной говяжьей печенью"
-    },
-    {
-        "recipe_number": 4,
-        "ttk_code": "4.6",
-        "dish_name": "Бутерброды",
-        "variant_note": "с жареной свиной печенью"
-    },
-    {
-        "recipe_number": 4,
-        "ttk_code": "4.7",
-        "dish_name": "Бутерброды",
-        "variant_note": "с жареной бараньей печенью"
-    },
-    {
-        "recipe_number": 5,
-        "ttk_code": "5",
-        "dish_name": "Бутерброды с паштетом и яйцом",
+        "recipe_number": 108,
+        "ttk_code": "108",
+        "dish_name": "Салат-коктейль картофельный",
         "variant_note": null
     },
     {
-        "recipe_number": 6,
-        "ttk_code": "6.1",
-        "dish_name": "Бутерброды",
-        "variant_note": "с колбасой вареной"
-    },
-    {
-        "recipe_number": 6,
-        "ttk_code": "6.2",
-        "dish_name": "Бутерброды",
-        "variant_note": "с колбасой полукопченой"
-    },
-    {
-        "recipe_number": 6,
-        "ttk_code": "6.3",
-        "dish_name": "Бутерброды",
-        "variant_note": "с колбасой сырокопченой"
-    },
-    {
-        "recipe_number": 6,
-        "ttk_code": "6.4",
-        "dish_name": "Бутерброды",
-        "variant_note": "с окороком сырокопченым"
-    },
-    {
-        "recipe_number": 6,
-        "ttk_code": "6.5",
-        "dish_name": "Бутерброды",
-        "variant_note": "с ветчиной"
-    },
-    {
-        "recipe_number": 6,
-        "ttk_code": "6.6",
-        "dish_name": "Бутерброды",
-        "variant_note": "с корейкой варено-копченой"
-    },
-    {
-        "recipe_number": 6,
-        "ttk_code": "6.7",
-        "dish_name": "Бутерброды",
-        "variant_note": "с грудинкой сырокопченой"
-    },
-    {
-        "recipe_number": 6,
-        "ttk_code": "6.8",
-        "dish_name": "Бутерброды",
-        "variant_note": "с шпиком"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.1",
-        "dish_name": "Бутерброды",
-        "variant_note": "с севрюгой горячего копчения"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.2",
-        "dish_name": "Бутерброды",
-        "variant_note": "с осетром горячего копчения"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.3",
-        "dish_name": "Бутерброды",
-        "variant_note": "с кетой либо чавычей горячего копчения"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.4",
-        "dish_name": "Бутерброды",
-        "variant_note": "с горбушей соленой"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.5",
-        "dish_name": "Бутерброды",
-        "variant_note": "с лососем каспийским соленым"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.6",
-        "dish_name": "Бутерброды",
-        "variant_note": "с осетровой спинкой"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.7",
-        "dish_name": "Бутерброды",
-        "variant_note": "с тешей белужьей"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.8",
-        "dish_name": "Бутерброды",
-        "variant_note": "с тешей осетровой"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.9",
-        "dish_name": "Бутерброды",
-        "variant_note": "с боковником белужьим"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.10",
-        "dish_name": "Бутерброды",
-        "variant_note": "с боковником осетровым"
-    },
-    {
-        "recipe_number": 7,
-        "ttk_code": "7.11",
-        "dish_name": "Бутерброды",
-        "variant_note": "с боковником севрюжьим"
-    },
-    {
-        "recipe_number": 8,
-        "ttk_code": "8",
-        "dish_name": "Бутерброды со шпротами",
+        "recipe_number": 109,
+        "ttk_code": "109",
+        "dish_name": "Салат-коктейль капустный",
         "variant_note": null
     },
     {
-        "recipe_number": 9,
-        "ttk_code": "9",
-        "dish_name": "Бутерброды с икрой зернистой",
+        "recipe_number": 110,
+        "ttk_code": "110",
+        "dish_name": "Салат-коктейль по-швейцарски",
         "variant_note": null
     },
     {
-        "recipe_number": 10,
-        "ttk_code": "10",
-        "dish_name": "Бутерброды с икрой кетовой",
+        "recipe_number": 111,
+        "ttk_code": "111",
+        "dish_name": "Салат-коктейль с шампиньонами и орехом",
         "variant_note": null
     },
     {
-        "recipe_number": 11,
-        "ttk_code": "11.1",
-        "dish_name": "Бутерброды",
-        "variant_note": "с сельдью"
-    },
-    {
-        "recipe_number": 11,
-        "ttk_code": "11.2",
-        "dish_name": "Бутерброды",
-        "variant_note": "с килькой"
-    },
-    {
-        "recipe_number": 12,
-        "ttk_code": "12",
-        "dish_name": "Ассорти рыбное на хлебе",
+        "recipe_number": 112,
+        "ttk_code": "112",
+        "dish_name": "Салат-коктейль «Фантазия»",
         "variant_note": null
     },
     {
-        "recipe_number": 13,
-        "ttk_code": "13.1",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с говядиной отварной"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.2",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с бараниной отварной"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.3",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с свининой отварной"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.4",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с говядиной жареной"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.5",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с бараниной жареной"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.6",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с жареной свининой"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.7",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с корейкой копченой"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.8",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с шпиком"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.9",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с колбасой вареной"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.10",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с колбасой полукопченой или варено-копченой"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.11",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с колбасой сырокопченой"
-    },
-    {
-        "recipe_number": 13,
-        "ttk_code": "13.12",
-        "dish_name": "Закрытые бутерброды",
-        "variant_note": "с окороком копчено-вареным или вареным"
-    },
-    {
-        "recipe_number": 14,
-        "ttk_code": "14",
-        "dish_name": "Закрытые бутерброды с сыром",
+        "recipe_number": 113,
+        "ttk_code": "113",
+        "dish_name": "Салат-коктейль рыбный с грибами",
         "variant_note": null
     },
     {
-        "recipe_number": 15,
-        "ttk_code": "15",
-        "dish_name": "Закрытые бутерброды с кетой соленой",
+        "recipe_number": 114,
+        "ttk_code": "114",
+        "dish_name": "Салат-коктейль с креветками со сметаной",
         "variant_note": null
     },
     {
-        "recipe_number": 16,
-        "ttk_code": "16",
-        "dish_name": "Канапе с сыром",
+        "recipe_number": 115,
+        "ttk_code": "115",
+        "dish_name": "Салат-коктейль мясной",
         "variant_note": null
     },
     {
-        "recipe_number": 17,
-        "ttk_code": "17",
-        "dish_name": "Канапе с сыром и окороком",
+        "recipe_number": 116,
+        "ttk_code": "116",
+        "dish_name": "Салат-коктейль с курицей",
         "variant_note": null
     },
     {
-        "recipe_number": 18,
-        "ttk_code": "18",
-        "dish_name": "Канапе с бужениной и окороком",
+        "recipe_number": 117,
+        "ttk_code": "117",
+        "dish_name": "Салат-коктейль «Имбирный»",
         "variant_note": null
     },
     {
-        "recipe_number": 19,
-        "ttk_code": "19",
-        "dish_name": "Канапе с паштетом",
+        "recipe_number": 118,
+        "ttk_code": "118",
+        "dish_name": "Салат-коктейль с вареной колбасой",
         "variant_note": null
     },
     {
-        "recipe_number": 20,
-        "ttk_code": "20",
-        "dish_name": "Канапе с икрой и севрюгой",
+        "recipe_number": 119,
+        "ttk_code": "119",
+        "dish_name": "Салат-коктейль с ветчиной и сыром",
         "variant_note": null
     },
     {
-        "recipe_number": 21,
-        "ttk_code": "21",
-        "dish_name": "Канапе с икрой, семгой и осетром",
+        "recipe_number": 120,
+        "ttk_code": "120",
+        "dish_name": "Салат-коктейль из языка",
         "variant_note": null
     },
     {
-        "recipe_number": 22,
-        "ttk_code": "22",
-        "dish_name": "Канапе с паюсной икрой",
+        "recipe_number": 121,
+        "ttk_code": "121",
+        "dish_name": "Салат-коктейль печеночный",
         "variant_note": null
     },
     {
-        "recipe_number": 23,
-        "ttk_code": "23",
-        "dish_name": "Канапе с килькой и яйцом",
+        "recipe_number": 122,
+        "ttk_code": "122",
+        "dish_name": "Салат-коктейль «Десерт»",
         "variant_note": null
     },
     {
-        "recipe_number": 24,
-        "ttk_code": "24.1",
-        "dish_name": "Корзиночки",
-        "variant_note": "с салатом с крабами"
-    },
-    {
-        "recipe_number": 24,
-        "ttk_code": "24.2",
-        "dish_name": "Корзиночки",
-        "variant_note": "с салатом мясным"
-    },
-    {
-        "recipe_number": 25,
-        "ttk_code": "25",
-        "dish_name": "Корзиночки с паштетом",
+        "recipe_number": 123,
+        "ttk_code": "123",
+        "dish_name": "Салат-коктейль из свежих фруктов",
         "variant_note": null
     },
     {
-        "recipe_number": 26,
-        "ttk_code": "26",
-        "dish_name": "Корзиночки с языком",
+        "recipe_number": 124,
+        "ttk_code": "124",
+        "dish_name": "Салат-коктейль из свежих фруктов с орехом",
         "variant_note": null
     },
     {
-        "recipe_number": 27,
-        "ttk_code": "27",
-        "dish_name": "Корзиночки с морепродуктами",
+        "recipe_number": 125,
+        "ttk_code": "125.1",
+        "dish_name": "Салат-коктейль ягодный",
+        "variant_note": "с черникой"
+    },
+    {
+        "recipe_number": 125,
+        "ttk_code": "125.2",
+        "dish_name": "Салат-коктейль ягодный",
+        "variant_note": "с брусникой"
+    },
+    {
+        "recipe_number": 126,
+        "ttk_code": "126",
+        "dish_name": "Салат-коктейль кисель с мороженым и ягодами",
         "variant_note": null
     },
     {
-        "recipe_number": 28,
-        "ttk_code": "28.1",
-        "dish_name": "Волованы",
-        "variant_note": "с салатом"
+        "recipe_number": 127,
+        "ttk_code": "127",
+        "dish_name": "Салат-коктейль",
+        "variant_note": "с инжиром и орехом"
     },
     {
-        "recipe_number": 28,
-        "ttk_code": "28.2",
-        "dish_name": "Волованы",
-        "variant_note": "с салатом мясным"
+        "recipe_number": 128,
+        "ttk_code": "128",
+        "dish_name": "Салат-коктейль",
+        "variant_note": "апельсиновый"
     },
     {
-        "recipe_number": 29,
-        "ttk_code": "29.1",
-        "dish_name": "Волованы",
-        "variant_note": "с икрой зернистой"
-    },
-    {
-        "recipe_number": 29,
-        "ttk_code": "29.2",
-        "dish_name": "Волованы",
-        "variant_note": "с икрой кетовой"
-    },
-    {
-        "recipe_number": 30,
-        "ttk_code": "30",
-        "dish_name": "Волованы",
-        "variant_note": "с курицей"
-    },
-    {
-        "recipe_number": 31,
-        "ttk_code": "31",
-        "dish_name": "Волованы",
-        "variant_note": "с окороком"
-    },
-    {
-        "recipe_number": 32,
-        "ttk_code": "32.1",
-        "dish_name": "Волованы",
-        "variant_note": "с семгой"
-    },
-    {
-        "recipe_number": 32,
-        "ttk_code": "32.2",
-        "dish_name": "Волованы",
-        "variant_note": "с кетой"
-    },
-    {
-        "recipe_number": 33,
-        "ttk_code": "33.1",
-        "dish_name": "Масло",
-        "variant_note": "сливочное"
-    },
-    {
-        "recipe_number": 33,
-        "ttk_code": "33.2",
-        "dish_name": "Масло",
-        "variant_note": "шоколадное"
-    },
-    {
-        "recipe_number": 33,
-        "ttk_code": "33.3",
-        "dish_name": "Масло",
-        "variant_note": "медовое"
-    },
-    {
-        "recipe_number": 33,
-        "ttk_code": "33.4",
-        "dish_name": "Масло",
-        "variant_note": "килечное"
-    },
-    {
-        "recipe_number": 33,
-        "ttk_code": "33.5",
-        "dish_name": "Масло",
-        "variant_note": "селедочное"
-    },
-    {
-        "recipe_number": 33,
-        "ttk_code": "33.6",
-        "dish_name": "Масло",
-        "variant_note": "сырное"
-    },
-    {
-        "recipe_number": 34,
-        "ttk_code": "34",
-        "dish_name": "Сыр российский",
+        "recipe_number": 129,
+        "ttk_code": "129",
+        "dish_name": "Тыква маринованная",
         "variant_note": null
     },
     {
-        "recipe_number": 35,
-        "ttk_code": "35",
-        "dish_name": "Сырная доска",
+        "recipe_number": 130,
+        "ttk_code": "130",
+        "dish_name": "Рулетики из баклажанов с орехами",
         "variant_note": null
     },
     {
-        "recipe_number": 36,
-        "ttk_code": "36.1",
-        "dish_name": "Икра зернистая",
+        "recipe_number": 131,
+        "ttk_code": "131",
+        "dish_name": "Баклажаны, тушенные с помидорами",
         "variant_note": null
     },
     {
-        "recipe_number": 36,
-        "ttk_code": "36.2",
-        "dish_name": "Икра кетовая",
+        "recipe_number": 132,
+        "ttk_code": "132.1",
+        "dish_name": "Помидоры, фаршированные",
+        "variant_note": "яйцом и луком с майонезом"
+    },
+    {
+        "recipe_number": 132,
+        "ttk_code": "132.2",
+        "dish_name": "Помидоры, фаршированные",
+        "variant_note": "яйцом и луком со сметаной"
+    },
+    {
+        "recipe_number": 133,
+        "ttk_code": "133.1",
+        "dish_name": "Помидоры, фаршированные",
+        "variant_note": "мясным салатом"
+    },
+    {
+        "recipe_number": 133,
+        "ttk_code": "133.2",
+        "dish_name": "Помидоры, фаршированные",
+        "variant_note": "рыбным салатом"
+    },
+    {
+        "recipe_number": 134,
+        "ttk_code": "134",
+        "dish_name": "Икра баклажанная",
         "variant_note": null
     },
     {
-        "recipe_number": 37,
-        "ttk_code": "37.1",
-        "dish_name": "Кета соленая",
+        "recipe_number": 135,
+        "ttk_code": "135",
+        "dish_name": "Икра кабачковая",
         "variant_note": null
     },
     {
-        "recipe_number": 37,
-        "ttk_code": "37.2",
-        "dish_name": "Семга соленая",
+        "recipe_number": 136,
+        "ttk_code": "136",
+        "dish_name": "Икра грибная",
         "variant_note": null
     },
     {
-        "recipe_number": 37,
-        "ttk_code": "37.3",
-        "dish_name": "Лосось соленый",
+        "recipe_number": 137,
+        "ttk_code": "137",
+        "dish_name": "Перец, фаршированный сырым",
         "variant_note": null
     },
     {
-        "recipe_number": 38,
-        "ttk_code": "38.1",
-        "dish_name": "Осетр холодного копчения",
-        "variant_note": "балык"
-    },
-    {
-        "recipe_number": 38,
-        "ttk_code": "38.2",
-        "dish_name": "Кета холодного копчения",
-        "variant_note": "балык"
-    },
-    {
-        "recipe_number": 38,
-        "ttk_code": "38.3",
-        "dish_name": "Чавыга холодного копчения",
-        "variant_note": "балык"
-    },
-    {
-        "recipe_number": 38,
-        "ttk_code": "38.4",
-        "dish_name": "Нерка холодного копчения",
-        "variant_note": "балык"
-    },
-    {
-        "recipe_number": 38,
-        "ttk_code": "38.5",
-        "dish_name": "Севрюга холодного копчения",
-        "variant_note": "балык"
-    },
-    {
-        "recipe_number": 38,
-        "ttk_code": "38.6",
-        "dish_name": "Осетр холодного копчения",
-        "variant_note": "боковник"
-    },
-    {
-        "recipe_number": 38,
-        "ttk_code": "38.7",
-        "dish_name": "Белуга холодного копчения",
-        "variant_note": "боковник"
-    },
-    {
-        "recipe_number": 38,
-        "ttk_code": "38.8",
-        "dish_name": "Горбуша холодного копчения",
-        "variant_note": "боковник"
-    },
-    {
-        "recipe_number": 38,
-        "ttk_code": "38.9",
-        "dish_name": "Скумбрия холодного копчения",
-        "variant_note": "боковник"
-    },
-    {
-        "recipe_number": 39,
-        "ttk_code": "39.1",
-        "dish_name": "Севрюга горячего копчения",
+        "recipe_number": 138,
+        "ttk_code": "138",
+        "dish_name": "Баклажаны, фаршированные овощами",
         "variant_note": null
     },
     {
-        "recipe_number": 39,
-        "ttk_code": "39.2",
-        "dish_name": "Осетр горячего копчения",
+        "recipe_number": 139,
+        "ttk_code": "139",
+        "dish_name": "Икра свекольная",
         "variant_note": null
     },
     {
-        "recipe_number": 39,
-        "ttk_code": "39.3",
-        "dish_name": "Окунь морской горячего копчения",
+        "recipe_number": 140,
+        "ttk_code": "140.1",
+        "dish_name": "Сельдь с картофелем",
+        "variant_note": "и сливочным маслом"
+    },
+    {
+        "recipe_number": 140,
+        "ttk_code": "140.2",
+        "dish_name": "Сельдь с картофелем",
+        "variant_note": "и растительным маслом"
+    },
+    {
+        "recipe_number": 141,
+        "ttk_code": "141",
+        "dish_name": "Сельдь под шубой",
         "variant_note": null
     },
     {
-        "recipe_number": 39,
-        "ttk_code": "39.4",
-        "dish_name": "Сом горячего копчения",
+        "recipe_number": 142,
+        "ttk_code": "142.1",
+        "dish_name": "Килька с отварным картофелем",
+        "variant_note": "и жареным луком"
+    },
+    {
+        "recipe_number": 142,
+        "ttk_code": "142.2",
+        "dish_name": "Килька с отварным картофелем",
+        "variant_note": "с маслом"
+    },
+    {
+        "recipe_number": 142,
+        "ttk_code": "142.3",
+        "dish_name": "Хамса с отварным картофелем",
+        "variant_note": "и жареным луком"
+    },
+    {
+        "recipe_number": 142,
+        "ttk_code": "142.4",
+        "dish_name": "Хамса с отварным картофелем",
+        "variant_note": "и маслом"
+    },
+    {
+        "recipe_number": 142,
+        "ttk_code": "142.5",
+        "dish_name": "Салака с отварным картофелем",
+        "variant_note": "и жареным луком"
+    },
+    {
+        "recipe_number": 142,
+        "ttk_code": "142.6",
+        "dish_name": "Салака с отварным картофелем",
+        "variant_note": "и маслом"
+    },
+    {
+        "recipe_number": 142,
+        "ttk_code": "142.7",
+        "dish_name": "Тюлька с отварным картофелем",
+        "variant_note": "и жареным луком"
+    },
+    {
+        "recipe_number": 142,
+        "ttk_code": "142.8",
+        "dish_name": "Тюлька с отварным картофелем",
+        "variant_note": "и маслом"
+    },
+    {
+        "recipe_number": 143,
+        "ttk_code": "143",
+        "dish_name": "Блинчики, фаршированные семгой",
         "variant_note": null
     },
     {
-        "recipe_number": 39,
-        "ttk_code": "39.5",
-        "dish_name": "Треска горячего копчения",
+        "recipe_number": 144,
+        "ttk_code": "144",
+        "dish_name": "Хве из рыбы",
         "variant_note": null
     },
     {
-        "recipe_number": 40,
-        "ttk_code": "40.1",
-        "dish_name": "Консервы",
-        "variant_note": "в масле сардины"
-    },
-    {
-        "recipe_number": 40,
-        "ttk_code": "40.2",
-        "dish_name": "Консервы",
-        "variant_note": "в масле корюшка"
-    },
-    {
-        "recipe_number": 40,
-        "ttk_code": "40.3",
-        "dish_name": "Консервы",
-        "variant_note": "в масле ряпушка"
-    },
-    {
-        "recipe_number": 40,
-        "ttk_code": "40.4",
-        "dish_name": "Консервы",
-        "variant_note": "в масле печень трески"
-    },
-    {
-        "recipe_number": 40,
-        "ttk_code": "40.5",
-        "dish_name": "Консервы",
-        "variant_note": "в томатном соусе частика"
-    },
-    {
-        "recipe_number": 40,
-        "ttk_code": "40.6",
-        "dish_name": "Консервы",
-        "variant_note": "в томатном соусе осетровые"
-    },
-    {
-        "recipe_number": 40,
-        "ttk_code": "40.7",
-        "dish_name": "Консервы",
-        "variant_note": "в томатном соусе трески"
-    },
-    {
-        "recipe_number": 40,
-        "ttk_code": "40.8",
-        "dish_name": "Консервы",
-        "variant_note": "в томатном соусе печень трески"
-    },
-    {
-        "recipe_number": 40,
-        "ttk_code": "40.9",
-        "dish_name": "Консервы",
-        "variant_note": "в томатном соусе бычки"
-    },
-    {
-        "recipe_number": 40,
-        "ttk_code": "40.10",
-        "dish_name": "Консервы",
-        "variant_note": "в томатном соусе скумбрии"
-    },
-    {
-        "recipe_number": 40,
-        "ttk_code": "40.11",
-        "dish_name": "Консервы",
-        "variant_note": "натуральные"
-    },
-    {
-        "recipe_number": 41,
-        "ttk_code": "41.1",
-        "dish_name": "Колбаса",
-        "variant_note": "вареная"
-    },
-    {
-        "recipe_number": 41,
-        "ttk_code": "41.2",
-        "dish_name": "Колбаса",
-        "variant_note": "полукопченая или варено-копченая"
-    },
-    {
-        "recipe_number": 41,
-        "ttk_code": "41.3",
-        "dish_name": "Колбаса",
-        "variant_note": "сырокопченая"
-    },
-    {
-        "recipe_number": 42,
-        "ttk_code": "42.4",
-        "dish_name": "Окорок сырокопченый с гарниром",
+        "recipe_number": 145,
+        "ttk_code": "145",
+        "dish_name": "Хве из кальмаров",
         "variant_note": null
     },
     {
-        "recipe_number": 42,
-        "ttk_code": "42.1",
-        "dish_name": "Ветчина с гарниром",
+        "recipe_number": 146,
+        "ttk_code": "146.1",
+        "dish_name": "Крабы под майонезом",
         "variant_note": null
     },
     {
-        "recipe_number": 42,
-        "ttk_code": "42.2",
-        "dish_name": "Корейка копченая с гарниром",
+        "recipe_number": 146,
+        "ttk_code": "146.2",
+        "dish_name": "Креветки под майонезом",
         "variant_note": null
     },
     {
-        "recipe_number": 42,
-        "ttk_code": "42.3",
-        "dish_name": "Грудинка копченая с гарниром",
+        "recipe_number": 146,
+        "ttk_code": "146.3",
+        "dish_name": "Морской гребешок под майонезом",
         "variant_note": null
     },
     {
-        "recipe_number": 42,
-        "ttk_code": "42.4",
-        "dish_name": "Шпик с гарниром",
+        "recipe_number": 146,
+        "ttk_code": "146.4",
+        "dish_name": "Кальмар под майонезом",
         "variant_note": null
     },
     {
-        "recipe_number": 43,
-        "ttk_code": "43.1",
-        "dish_name": "Консервы",
-        "variant_note": "из баклажан закусочные"
+        "recipe_number": 147,
+        "ttk_code": "147.1",
+        "dish_name": "Осетр заливной с гарниром",
+        "variant_note": null
     },
     {
-        "recipe_number": 43,
-        "ttk_code": "43.2",
-        "dish_name": "Консервы",
-        "variant_note": "из перца закусочные"
+        "recipe_number": 147,
+        "ttk_code": "147.2",
+        "dish_name": "Севрюга заливная с гарниром",
+        "variant_note": null
     },
     {
-        "recipe_number": 43,
-        "ttk_code": "43.3",
-        "dish_name": "Консервы",
-        "variant_note": "икра из баклажанов закусочные"
+        "recipe_number": 147,
+        "ttk_code": "147.3",
+        "dish_name": "Сом заливной с гарниром",
+        "variant_note": null
     },
     {
-        "recipe_number": 43,
-        "ttk_code": "43.4",
-        "dish_name": "Консервы",
-        "variant_note": "икра кабачковая закусочные"
+        "recipe_number": 147,
+        "ttk_code": "147.4",
+        "dish_name": "Кета заливная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 148,
+        "ttk_code": "148.1",
+        "dish_name": "Окунь под маринадом",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 148,
+        "ttk_code": "148.2",
+        "dish_name": "Навага под маринадом",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 149,
+        "ttk_code": "149.3",
+        "dish_name": "Ассорти рыбное",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 150,
+        "ttk_code": "150",
+        "dish_name": "Раки вареные",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 151,
+        "ttk_code": "151.1",
+        "dish_name": "Морской гребешок заливной",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 151,
+        "ttk_code": "151.2",
+        "dish_name": "Креветки заливные",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 152,
+        "ttk_code": "152",
+        "dish_name": "Устрицы",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 153,
+        "ttk_code": "153.1",
+        "dish_name": "Говядина отварная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 153,
+        "ttk_code": "153.2",
+        "dish_name": "Свинина отварная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 153,
+        "ttk_code": "153.3",
+        "dish_name": "Баранина отварная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 153,
+        "ttk_code": "153.4",
+        "dish_name": "Язык говяжий отварной с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 153,
+        "ttk_code": "153.5",
+        "dish_name": "Язык бараний отварной с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 153,
+        "ttk_code": "153.6",
+        "dish_name": "Язык свиной отварной с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 153,
+        "ttk_code": "153.7",
+        "dish_name": "Курица отварная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 153,
+        "ttk_code": "153.8",
+        "dish_name": "Индейка отварная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 153,
+        "ttk_code": "153.9",
+        "dish_name": "Гусь отварной с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 153,
+        "ttk_code": "153.10",
+        "dish_name": "Кролик отварной с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 154,
+        "ttk_code": "154",
+        "dish_name": "Поросенок отварной с хреном",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.1",
+        "dish_name": "Говядина жареная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.2",
+        "dish_name": "Свинина жареная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.3",
+        "dish_name": "Баранина жареная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.4",
+        "dish_name": "Курица жареная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.5",
+        "dish_name": "Цыпленок жареный с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.6",
+        "dish_name": "Индейка жареная с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.7",
+        "dish_name": "Гусь жареный с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.8",
+        "dish_name": "Кролик жареный с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.9",
+        "dish_name": "Тетерев жареный с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.10",
+        "dish_name": "Рябчик или куропатка жареные с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 155,
+        "ttk_code": "155.11",
+        "dish_name": "Фазан жареный с гарниром",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 156,
+        "ttk_code": "156",
+        "dish_name": "Мясной хлеб в форме",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 157,
+        "ttk_code": "157",
+        "dish_name": "Ассорти мясное",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 158,
+        "ttk_code": "158.1",
+        "dish_name": "Говядина заливная",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 158,
+        "ttk_code": "158.2",
+        "dish_name": "Баранина заливная",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 158,
+        "ttk_code": "158.3",
+        "dish_name": "Свинина заливная",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 158,
+        "ttk_code": "158.4",
+        "dish_name": "Язык говяжий заливной",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 158,
+        "ttk_code": "158.5",
+        "dish_name": "Язык бараний заливной",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 158,
+        "ttk_code": "158.6",
+        "dish_name": "Язык свиной заливной",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 158,
+        "ttk_code": "158.7",
+        "dish_name": "Поросенок заливной",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 158,
+        "ttk_code": "158.8",
+        "dish_name": "Телятина заливная",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 159,
+        "ttk_code": "159",
+        "dish_name": "Рулет из курицы с омлетом",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 160,
+        "ttk_code": "160",
+        "dish_name": "Паштет из печени",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 161,
+        "ttk_code": "161",
+        "dish_name": "Студень из свинины",
+        "variant_note": null
     }
 ]

@@ -8,7 +8,7 @@ const emit = defineEmits(['verified'])
 
 const isConfirming = ref(false)
 
-// Сбор строк таблицы закладки сырья без альтернатив и подытогов
+// Сбор строк таблицы закладки сырья с учетом флага is_intermediate
 const rows = computed(() => {
     if (!recipe.value?.variants?.length) return []
     const variants = recipe.value.variants
@@ -18,11 +18,15 @@ const rows = computed(() => {
 
     for (const v of variants) {
         for (const ing of (v.ingredients || [])) {
-            if (!seen.has(ing.name)) {
-                seen.add(ing.name)
+            // Используем составной ключ, чтобы одноименный продукт и подытог не склеивались
+            const isInter = Boolean(ing.is_intermediate)
+            const key = `${ing.name}__${isInter}`
+            if (!seen.has(key)) {
+                seen.add(key)
                 allRows.push({
                     name: ing.name,
-                    order: ing.order ?? 999
+                    order: ing.item_order ?? ing.order ?? 999,
+                    is_intermediate: isInter
                 })
             }
         }
@@ -30,53 +34,39 @@ const rows = computed(() => {
 
     allRows.sort((a, b) => a.order - b.order)
 
-    const mapped = allRows.map(row => ({
+    return allRows.map(row => ({
         name: row.name,
+        is_intermediate: row.is_intermediate,
         cells: variants.map(v => {
-            const item = (v.ingredients || [])?.find(ing => ing.name === row.name)
+            const item = (v.ingredients || []).find(
+                ing => ing.name === row.name && Boolean(ing.is_intermediate) === row.is_intermediate
+            )
             return {
                 gross: item?.gross_weight ?? '—',
                 net: item?.net_weight ?? '—'
             }
         })
     }))
-
-    // Извлекаем первое слово (родовое название продукта) в нижнем регистре
-    const getBaseWord = (name) => {
-        return name.toLowerCase().trim().split(/[\s,(]+/)[0]
-    }
-
-    return mapped.map((row, idx) => {
-        if (idx === 0) return { ...row, isAlternative: false }
-        const prev = mapped[idx - 1]
-
-        // 1. Должен совпадать вес нетто во всех колонках
-        const sameNet = row.cells.every((cell, cIdx) =>
-            cell.net !== '—' && cell.net === prev.cells[cIdx]?.net
-        )
-
-        // 2. Должно совпадать первое слово названия (например, "сыр" == "сыр", "лук" == "лук")
-        const sameCategory = getBaseWord(row.name) === getBaseWord(prev.name)
-
-        return {
-            ...row,
-            isAlternative: sameNet && sameCategory
-        }
-    })
 })
 
-// Расчет КБЖУ для каждой колонки (I, II, III) на основе базового КБЖУ
+// Расчет КБЖУ для каждой колонки (I, II, III)
 const nutritionRows = computed(() => {
-    const baseNut = recipe.value?.nutrition?.[0]
+    const nutList = recipe.value?.nutrition || []
     const variants = recipe.value?.variants || []
-    if (!baseNut || !variants.length) return []
+    if (!nutList.length || !variants.length) return []
 
-    const baseWeight = Number(baseNut.output_weight) || 100
+    const fallbackNut = nutList[0]
+    const fallbackWeight = Number(fallbackNut.output_weight) || 100
 
     return variants.map(v => {
+        // Ищем точное КБЖУ для текущей колонки или берем базовое для пересчета
+        const exactNut = nutList.find(n => n.variant_id === v.id)
+        const baseNut = exactNut || fallbackNut
+        const baseWeight = Number(baseNut.output_weight) || fallbackWeight
+
         const targetWeight = Number(v.output_weight) || baseWeight
-        const ratio = targetWeight / baseWeight
-        const isExactMatch = Math.abs(targetWeight - baseWeight) < 0.01
+        const ratio = exactNut ? 1 : targetWeight / baseWeight
+        const isExactMatch = Boolean(exactNut) || Math.abs(targetWeight - baseWeight) < 0.01
 
         const calc = (val, decimals = 2) => {
             if (val === null || val === undefined) return '—'
@@ -102,7 +92,6 @@ async function confirmRecipe() {
     isConfirming.value = true
 
     try {
-        // Замените URL на ваш реальный эндпоинт бэкенда
         const response = await fetch(`/api/recipes/${recipe.value.id}/verify`, {
             method: 'PATCH',
             headers: {
@@ -115,9 +104,7 @@ async function confirmRecipe() {
             throw new Error(`Ошибка сервера: ${response.status}`)
         }
 
-        // Обновляем состояние локально в открытой модалке
         recipe.value.is_checked = true
-        // Уведомляем родительский компонент (например, таблицу), чтобы обновить статус там
         emit('verified', recipe.value.id)
     } catch (error) {
         console.error('Не удалось подтвердить рецепт:', error)
@@ -162,7 +149,7 @@ function printCard() {
                         </span>
                         <span
                             v-if="recipe.section"
-                            class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#6366f1]/15 text-[#a5b4fc] border border-[#6366f1]/35 print-tag"
+                            class=" max-w-32 truncate px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#6366f1]/15 text-[#a5b4fc] border border-[#6366f1]/35 print-tag"
                         >
                             {{ recipe.section }}
                         </span>
@@ -214,7 +201,7 @@ function printCard() {
             <!-- Предупреждающий баннер для непроверенной ТТК -->
             <div
                 v-if="!recipe.is_checked"
-                class="bg-[#ef4444]/10  border border-[#ef4444]/35 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 no-print"
+                class="bg-[#ef4444]/10 border-b border-[#ef4444]/35 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 no-print"
             >
                 <div class="flex items-center gap-3">
                     <div
@@ -222,7 +209,7 @@ function printCard() {
                         <i class="pi pi-exclamation-circle text-sm"></i>
                     </div>
                     <div class="text-xs">
-                        <p class="font-semibold   text-[#f87171]  ">
+                        <p class="font-semibold text-[#f87171]">
                             Данные этой ТТК еще не проверены
                         </p>
                         <p class="text-[#cbd5e1] mt-0.5">
@@ -272,11 +259,11 @@ function printCard() {
                                 >
                                     <th
                                         class="border border-[#2b394e] px-2 py-1.5 text-center w-20 font-medium print-border">
-                                        Брутто, г
+                                        Брутто
                                     </th>
                                     <th
                                         class="border border-[#2b394e] px-2 py-1.5 text-center w-20 font-medium print-border">
-                                        Нетто, г
+                                        Нетто
                                     </th>
                                 </template>
                             </tr>
@@ -285,17 +272,13 @@ function printCard() {
                             <tr
                                 v-for="(row, rIdx) in rows"
                                 :key="rIdx"
-                                class="hover:bg-[#1c2636] transition-colors"
+                                :class="row.is_intermediate
+                                    ? 'bg-[#192334] font-semibold border-y border-[#364761]'
+                                    : 'hover:bg-[#1c2636] transition-colors'"
                             >
                                 <td class="border border-[#2b394e] px-3.5 py-2 print-border">
-                                    <div class="flex items-center gap-2">
-                                        <span
-                                            v-if="row.isAlternative"
-                                            class="px-1.5 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-[#f59e0b]/15 text-[#fbbf24] border border-[#f59e0b]/35 shrink-0 print-tag"
-                                        >
-                                            или
-                                        </span>
-                                        <span :class="row.isAlternative ? 'text-[#cbd5e1]' : 'text-white'">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span :class="row.is_intermediate ? 'text-[#e2e8f0] pl-2' : 'text-white'">
                                             {{ row.name }}
                                         </span>
                                     </div>
@@ -305,13 +288,18 @@ function printCard() {
                                     :key="cIdx"
                                 >
                                     <td
-                                        class="border border-[#2b394e] px-2 py-2 text-center font-mono text-[#94a3b8] print-border print-text">
+                                        class="border border-[#2b394e] px-2 py-2 text-center font-mono print-border print-text"
+                                        :class="row.is_intermediate ? 'text-[#64748b]' : 'text-[#94a3b8]'"
+                                    >
                                         {{ cell.gross }}
                                     </td>
                                     <td
                                         class="border border-[#2b394e] px-2 py-2 text-center font-mono text-white print-border print-text">
                                         <span
-                                            class="px-2 py-0.5 rounded bg-[#222e42] border border-[#364761]/60 print-tag"
+                                            class="px-2 py-0.5 rounded print-tag"
+                                            :class="row.is_intermediate
+                                                ? 'bg-[#6366f1]/15 text-[#a4b5fc] border border-[#6366f1]/40'
+                                                : 'bg-[#222e42] border border-[#364761]/60'"
                                         >
                                             {{ cell.net }}
                                         </span>
@@ -382,6 +370,9 @@ function printCard() {
                     </div>
                 </div>
 
+
+
+
                 <!-- Таблица КБЖУ (рассчитанная для каждой колонки) -->
                 <div v-if="nutritionRows.length">
                     <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -400,19 +391,19 @@ function printCard() {
                                     </th>
                                     <th
                                         class="border border-[#2b394e] px-2 py-2 text-center w-24 font-medium print-border">
-                                        Выход, г
+                                        Выход
                                     </th>
                                     <th
                                         class="border border-[#2b394e] px-2 py-2 text-center w-24 font-medium print-border">
-                                        Белки, г
+                                        Белки
                                     </th>
                                     <th
                                         class="border border-[#2b394e] px-2 py-2 text-center w-24 font-medium print-border">
-                                        Жиры, г
+                                        Жиры
                                     </th>
                                     <th
                                         class="border border-[#2b394e] px-2 py-2 text-center w-28 font-medium print-border">
-                                        Углеводы, г
+                                        Углеводы
                                     </th>
                                     <th
                                         class="border border-[#2b394e] px-2 py-2 text-center w-24 font-medium text-[#13b890] print-border print-text">

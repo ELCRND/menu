@@ -27,7 +27,8 @@ router.get("/", (req, res) => {
                         'order', i.item_order,
                         'name', i.name,
                         'gross_weight', i.gross_weight,
-                        'net_weight', i.net_weight
+                        'net_weight', i.net_weight,
+                        'is_intermediate', i.is_intermediate
                       )
                     )
                     FROM (SELECT * FROM ingredients WHERE variant_id = v.id ORDER BY item_order) i
