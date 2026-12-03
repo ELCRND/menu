@@ -2,6 +2,7 @@
     "ttk_list": [
         {
             "recipe_number": 1,
+            "ttk_code": "1.1",
             "dish_name": "Бутерброды",
             "variant_note": "с маслом сливочным",
             "output_weight": 40,
@@ -34,6 +35,7 @@
         },
         {
             "recipe_number": 1,
+            "ttk_code": "1.2",
             "dish_name": "Бутерброды",
             "variant_note": "с маслом шоколадным",
             "output_weight": 40,
@@ -66,6 +68,7 @@
         },
         {
             "recipe_number": 1,
+            "ttk_code": "1.3",
             "dish_name": "Бутерброды",
             "variant_note": "с маслом медовым",
             "output_weight": 40,
@@ -98,6 +101,7 @@
         },
         {
             "recipe_number": 1,
+            "ttk_code": "1.4",
             "dish_name": "Бутерброды",
             "variant_note": "с маслом селедочным",
             "output_weight": 40,
@@ -130,6 +134,7 @@
         },
         {
             "recipe_number": 1,
+            "ttk_code": "1.5",
             "dish_name": "Бутерброды",
             "variant_note": "с маслом сырным",
             "output_weight": 40,
@@ -162,6 +167,7 @@
         },
         {
             "recipe_number": 1,
+            "ttk_code": "1.6",
             "dish_name": "Бутерброды",
             "variant_note": "с маслом зеленым",
             "output_weight": 40,
@@ -194,6 +200,7 @@
         },
         {
             "recipe_number": 2,
+            "ttk_code": "2",
             "dish_name": "Бутерброды с сыром",
             "variant_note": null,
             "output_weight": 50,
@@ -226,6 +233,7 @@
         },
         {
             "recipe_number": 3,
+            "ttk_code": "3.1",
             "dish_name": "Бутерброды",
             "variant_note": "с отварной говядиной",
             "output_weight": 50,
@@ -258,6 +266,7 @@
         },
         {
             "recipe_number": 3,
+            "ttk_code": "3.2",
             "dish_name": "Бутерброды",
             "variant_note": "с отварной свининой",
             "output_weight": 50,
@@ -290,6 +299,7 @@
         },
         {
             "recipe_number": 3,
+            "ttk_code": "3.3",
             "dish_name": "Бутерброды",
             "variant_note": "с отварной бараниной",
             "output_weight": 50,
@@ -322,6 +332,7 @@
         },
         {
             "recipe_number": 3,
+            "ttk_code": "3.4",
             "dish_name": "Бутерброды",
             "variant_note": "с отварным говяжьим языком",
             "output_weight": 50,
@@ -354,6 +365,7 @@
         },
         {
             "recipe_number": 3,
+            "ttk_code": "3.5",
             "dish_name": "Бутерброды",
             "variant_note": "с отварным бараньим языком",
             "output_weight": 50,
@@ -386,6 +398,7 @@
         },
         {
             "recipe_number": 3,
+            "ttk_code": "3.6",
             "dish_name": "Бутерброды",
             "variant_note": "с отварным свиным языком",
             "output_weight": 50,
@@ -418,6 +431,7 @@
         },
         {
             "recipe_number": 4,
+            "ttk_code": "4.1",
             "dish_name": "Бутерброды",
             "variant_note": "с жареной говядиной",
             "output_weight": 50,
@@ -450,6 +464,7 @@
         },
         {
             "recipe_number": 4,
+            "ttk_code": "4.2",
             "dish_name": "Бутерброды",
             "variant_note": "с жареной свининой",
             "output_weight": 50,
@@ -482,6 +497,7 @@
         },
         {
             "recipe_number": 4,
+            "ttk_code": "4.3",
             "dish_name": "Бутерброды",
             "variant_note": "с жареной бараниной",
             "output_weight": 50,
@@ -514,6 +530,7 @@
         },
         {
             "recipe_number": 4,
+            "ttk_code": "4.4",
             "dish_name": "Бутерброды",
             "variant_note": "с жареной телятиной",
             "output_weight": 50,
@@ -546,6 +563,7 @@
         },
         {
             "recipe_number": 4,
+            "ttk_code": "4.5",
             "dish_name": "Бутерброды",
             "variant_note": "с жареной говяжьей печенью",
             "output_weight": 50,
@@ -578,6 +596,7 @@
         },
         {
             "recipe_number": 4,
+            "ttk_code": "4.6",
             "dish_name": "Бутерброды",
             "variant_note": "с жареной свиной печенью",
             "output_weight": 50,
@@ -610,6 +629,7 @@
         },
         {
             "recipe_number": 4,
+            "ttk_code": "4.7",
             "dish_name": "Бутерброды",
             "variant_note": "с жареной бараньей печенью",
             "output_weight": 50,
@@ -642,6 +662,7 @@
         },
         {
             "recipe_number": 5,
+            "ttk_code": "5",
             "dish_name": "Бутерброды с паштетом и яйцом",
             "variant_note": null,
             "output_weight": 65,
@@ -674,6 +695,7 @@
         },
         {
             "recipe_number": 6,
+            "ttk_code": "6.1",
             "dish_name": "Бутерброды",
             "variant_note": "с колбасой вареной",
             "output_weight": 50,
@@ -706,6 +728,7 @@
         },
         {
             "recipe_number": 6,
+            "ttk_code": "6.2",
             "dish_name": "Бутерброды",
             "variant_note": "с колбасой полукопченой",
             "output_weight": 50,
@@ -738,6 +761,7 @@
         },
         {
             "recipe_number": 6,
+            "ttk_code": "6.3",
             "dish_name": "Бутерброды",
             "variant_note": "с колбасой сырокопченой",
             "output_weight": 50,
@@ -770,6 +794,7 @@
         },
         {
             "recipe_number": 6,
+            "ttk_code": "6.4",
             "dish_name": "Бутерброды",
             "variant_note": "с окороком сырокопченым",
             "output_weight": 50,
@@ -802,6 +827,7 @@
         },
         {
             "recipe_number": 6,
+            "ttk_code": "6.5",
             "dish_name": "Бутерброды",
             "variant_note": "с ветчиной",
             "output_weight": 50,
@@ -834,6 +860,7 @@
         },
         {
             "recipe_number": 6,
+            "ttk_code": "6.6",
             "dish_name": "Бутерброды",
             "variant_note": "с корейкой варено-копченой",
             "output_weight": 50,
@@ -866,6 +893,7 @@
         },
         {
             "recipe_number": 6,
+            "ttk_code": "6.7",
             "dish_name": "Бутерброды",
             "variant_note": "с грудинкой сырокопченой",
             "output_weight": 50,
@@ -898,6 +926,7 @@
         },
         {
             "recipe_number": 6,
+            "ttk_code": "6.8",
             "dish_name": "Бутерброды",
             "variant_note": "с шпиком",
             "output_weight": 50,
@@ -930,6 +959,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.1",
             "dish_name": "Бутерброды",
             "variant_note": "с севрюгой горячего копчения",
             "output_weight": 50,
@@ -962,6 +992,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.2",
             "dish_name": "Бутерброды",
             "variant_note": "с осетром горячего копчения",
             "output_weight": 50,
@@ -994,6 +1025,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.3",
             "dish_name": "Бутерброды",
             "variant_note": "с кетой либо чавычей горячего копчения",
             "output_weight": 50,
@@ -1026,6 +1058,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.4",
             "dish_name": "Бутерброды",
             "variant_note": "с горбушей соленой",
             "output_weight": 50,
@@ -1058,6 +1091,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.5",
             "dish_name": "Бутерброды",
             "variant_note": "с лососем каспийским соленым",
             "output_weight": 50,
@@ -1090,6 +1124,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.6",
             "dish_name": "Бутерброды",
             "variant_note": "с осетровой спинкой",
             "output_weight": 50,
@@ -1122,6 +1157,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.7",
             "dish_name": "Бутерброды",
             "variant_note": "с тешей белужьей",
             "output_weight": 50,
@@ -1154,6 +1190,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.8",
             "dish_name": "Бутерброды",
             "variant_note": "с тешей осетровой",
             "output_weight": 50,
@@ -1186,6 +1223,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.9",
             "dish_name": "Бутерброды",
             "variant_note": "с боковником белужьим",
             "output_weight": 50,
@@ -1218,6 +1256,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.10",
             "dish_name": "Бутерброды",
             "variant_note": "с боковником осетровым",
             "output_weight": 50,
@@ -1250,6 +1289,7 @@
         },
         {
             "recipe_number": 7,
+            "ttk_code": "7.11",
             "dish_name": "Бутерброды",
             "variant_note": "с боковником севрюжьим",
             "output_weight": 50,
@@ -1282,6 +1322,7 @@
         },
         {
             "recipe_number": 8,
+            "ttk_code": "8",
             "dish_name": "Бутерброды со шпротами",
             "variant_note": null,
             "output_weight": 50,
@@ -1314,6 +1355,7 @@
         },
         {
             "recipe_number": 9,
+            "ttk_code": "9",
             "dish_name": "Бутерброды с икрой зернистой",
             "variant_note": null,
             "output_weight": 42,
@@ -1346,6 +1388,7 @@
         },
         {
             "recipe_number": 10,
+            "ttk_code": "10",
             "dish_name": "Бутерброды с икрой кетовой",
             "variant_note": null,
             "output_weight": 42,
@@ -1378,6 +1421,7 @@
         },
         {
             "recipe_number": 11,
+            "ttk_code": "11.1",
             "dish_name": "Бутерброды",
             "variant_note": "с сельдью",
             "output_weight": 60,
@@ -1410,6 +1454,7 @@
         },
         {
             "recipe_number": 11,
+            "ttk_code": "11.2",
             "dish_name": "Бутерброды",
             "variant_note": "с килькой",
             "output_weight": 60,
@@ -1442,6 +1487,7 @@
         },
         {
             "recipe_number": 12,
+            "ttk_code": "12",
             "dish_name": "Ассорти рыбное на хлебе",
             "variant_note": null,
             "output_weight": 50,
@@ -1474,6 +1520,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.1",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с говядиной отварной",
             "output_weight": 70,
@@ -1506,6 +1553,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.2",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с бараниной отварной",
             "output_weight": 70,
@@ -1538,6 +1586,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.3",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с свининой отварной",
             "output_weight": 70,
@@ -1570,6 +1619,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.4",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с говядиной жареной",
             "output_weight": 70,
@@ -1602,6 +1652,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.5",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с бараниной жареной",
             "output_weight": 70,
@@ -1634,6 +1685,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.6",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с жареной свининой",
             "output_weight": 70,
@@ -1666,6 +1718,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.7",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с корейкой копченой",
             "output_weight": 70,
@@ -1698,6 +1751,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.8",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с шпиком",
             "output_weight": 70,
@@ -1730,6 +1784,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.9",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с колбасой вареной",
             "output_weight": 75,
@@ -1762,6 +1817,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.10",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с колбасой полукопченой или варено-копченой",
             "output_weight": 70,
@@ -1794,6 +1850,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.11",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с колбасой сырокопченой",
             "output_weight": 70,
@@ -1826,6 +1883,7 @@
         },
         {
             "recipe_number": 13,
+            "ttk_code": "13.12",
             "dish_name": "Закрытые бутерброды",
             "variant_note": "с окороком копчено-вареным или вареным",
             "output_weight": 75,
@@ -1858,6 +1916,7 @@
         },
         {
             "recipe_number": 14,
+            "ttk_code": "14",
             "dish_name": "Закрытые бутерброды с сыром",
             "variant_note": null,
             "output_weight": 80,
@@ -1890,6 +1949,7 @@
         },
         {
             "recipe_number": 15,
+            "ttk_code": "15",
             "dish_name": "Закрытые бутерброды с кетой соленой",
             "variant_note": null,
             "output_weight": 85,
@@ -1922,6 +1982,7 @@
         },
         {
             "recipe_number": 16,
+            "ttk_code": "16",
             "dish_name": "Канапе с сыром",
             "variant_note": null,
             "output_weight": 80,
@@ -1954,6 +2015,7 @@
         },
         {
             "recipe_number": 17,
+            "ttk_code": "17",
             "dish_name": "Канапе с сыром и окороком",
             "variant_note": null,
             "output_weight": 80,
@@ -1986,6 +2048,7 @@
         },
         {
             "recipe_number": 18,
+            "ttk_code": "18",
             "dish_name": "Канапе с бужениной и окороком",
             "variant_note": null,
             "output_weight": 80,
@@ -2018,6 +2081,7 @@
         },
         {
             "recipe_number": 19,
+            "ttk_code": "19",
             "dish_name": "Канапе с паштетом",
             "variant_note": null,
             "output_weight": 80,
@@ -2050,6 +2114,7 @@
         },
         {
             "recipe_number": 20,
+            "ttk_code": "20",
             "dish_name": "Канапе с икрой и севрюгой",
             "variant_note": null,
             "output_weight": 80,
@@ -2082,6 +2147,7 @@
         },
         {
             "recipe_number": 21,
+            "ttk_code": "21",
             "dish_name": "Канапе с икрой, семгой и осетром",
             "variant_note": null,
             "output_weight": 80,
@@ -2114,6 +2180,7 @@
         },
         {
             "recipe_number": 22,
+            "ttk_code": "22",
             "dish_name": "Канапе с паюсной икрой",
             "variant_note": null,
             "output_weight": 80,
@@ -2146,6 +2213,7 @@
         },
         {
             "recipe_number": 23,
+            "ttk_code": "23",
             "dish_name": "Канапе с килькой и яйцом",
             "variant_note": null,
             "output_weight": 80,
@@ -2178,6 +2246,7 @@
         },
         {
             "recipe_number": 24,
+            "ttk_code": "24.1",
             "dish_name": "Корзиночки",
             "variant_note": "с салатом с крабами",
             "output_weight": 100,
@@ -2210,6 +2279,7 @@
         },
         {
             "recipe_number": 24,
+            "ttk_code": "24.2",
             "dish_name": "Корзиночки",
             "variant_note": "с салатом мясным",
             "output_weight": 100,
@@ -2242,6 +2312,7 @@
         },
         {
             "recipe_number": 25,
+            "ttk_code": "25",
             "dish_name": "Корзиночки с паштетом",
             "variant_note": null,
             "output_weight": 100,
@@ -2274,6 +2345,7 @@
         },
         {
             "recipe_number": 26,
+            "ttk_code": "26",
             "dish_name": "Корзиночки с языком",
             "variant_note": null,
             "output_weight": 100,
@@ -2306,6 +2378,7 @@
         },
         {
             "recipe_number": 27,
+            "ttk_code": "27",
             "dish_name": "Корзиночки с морепродуктами",
             "variant_note": null,
             "output_weight": 100,
@@ -2338,6 +2411,7 @@
         },
         {
             "recipe_number": 28,
+            "ttk_code": "28.1",
             "dish_name": "Волованы",
             "variant_note": "с салатом",
             "output_weight": 80,
@@ -2370,6 +2444,7 @@
         },
         {
             "recipe_number": 28,
+            "ttk_code": "28.2",
             "dish_name": "Волованы",
             "variant_note": "с салатом мясным",
             "output_weight": 80,
@@ -2402,6 +2477,7 @@
         },
         {
             "recipe_number": 29,
+            "ttk_code": "29.1",
             "dish_name": "Волованы",
             "variant_note": "с икрой зернистой",
             "output_weight": 80,
@@ -2434,6 +2510,7 @@
         },
         {
             "recipe_number": 29,
+            "ttk_code": "29.2",
             "dish_name": "Волованы",
             "variant_note": "с икрой кетовой",
             "output_weight": 80,
@@ -2466,6 +2543,7 @@
         },
         {
             "recipe_number": 30,
+            "ttk_code": "30",
             "dish_name": "Волованы",
             "variant_note": "с курицей",
             "output_weight": 80,
@@ -2498,6 +2576,7 @@
         },
         {
             "recipe_number": 31,
+            "ttk_code": "31",
             "dish_name": "Волованы",
             "variant_note": "с окороком",
             "output_weight": 80,
@@ -2530,6 +2609,7 @@
         },
         {
             "recipe_number": 32,
+            "ttk_code": "32.1",
             "dish_name": "Волованы",
             "variant_note": "с семгой",
             "output_weight": 80,
@@ -2562,6 +2642,7 @@
         },
         {
             "recipe_number": 32,
+            "ttk_code": "32.2",
             "dish_name": "Волованы",
             "variant_note": "с кетой",
             "output_weight": 80,
@@ -2594,6 +2675,7 @@
         },
         {
             "recipe_number": 33,
+            "ttk_code": "33.1",
             "dish_name": "Масло",
             "variant_note": "сливочное",
             "output_weight": 10,
@@ -2626,6 +2708,7 @@
         },
         {
             "recipe_number": 33,
+            "ttk_code": "33.2",
             "dish_name": "Масло",
             "variant_note": "шоколадное",
             "output_weight": 10,
@@ -2658,6 +2741,7 @@
         },
         {
             "recipe_number": 33,
+            "ttk_code": "33.3",
             "dish_name": "Масло",
             "variant_note": "медовое",
             "output_weight": 10,
@@ -2690,6 +2774,7 @@
         },
         {
             "recipe_number": 33,
+            "ttk_code": "33.4",
             "dish_name": "Масло",
             "variant_note": "килечное",
             "output_weight": 10,
@@ -2722,6 +2807,7 @@
         },
         {
             "recipe_number": 33,
+            "ttk_code": "33.5",
             "dish_name": "Масло",
             "variant_note": "селедочное",
             "output_weight": 10,
@@ -2754,6 +2840,7 @@
         },
         {
             "recipe_number": 33,
+            "ttk_code": "33.6",
             "dish_name": "Масло",
             "variant_note": "сырное",
             "output_weight": 10,
@@ -2786,6 +2873,7 @@
         },
         {
             "recipe_number": 34,
+            "ttk_code": "34",
             "dish_name": "Сыр российский",
             "variant_note": null,
             "output_weight": 30,
@@ -2818,6 +2906,7 @@
         },
         {
             "recipe_number": 35,
+            "ttk_code": "35",
             "dish_name": "Сырная доска",
             "variant_note": null,
             "output_weight": 125,
@@ -2850,6 +2939,7 @@
         },
         {
             "recipe_number": 36,
+            "ttk_code": "36.1",
             "dish_name": "Икра зернистая",
             "variant_note": null,
             "output_weight": 25,
@@ -2882,6 +2972,7 @@
         },
         {
             "recipe_number": 36,
+            "ttk_code": "36.2",
             "dish_name": "Икра кетовая",
             "variant_note": null,
             "output_weight": 25,
@@ -2914,6 +3005,7 @@
         },
         {
             "recipe_number": 37,
+            "ttk_code": "37.1",
             "dish_name": "Кета соленая",
             "variant_note": null,
             "output_weight": 59,
@@ -2946,6 +3038,7 @@
         },
         {
             "recipe_number": 37,
+            "ttk_code": "37.2",
             "dish_name": "Семга соленая",
             "variant_note": null,
             "output_weight": 59,
@@ -2978,6 +3071,7 @@
         },
         {
             "recipe_number": 37,
+            "ttk_code": "37.3",
             "dish_name": "Лосось соленый",
             "variant_note": null,
             "output_weight": 59,
@@ -3010,6 +3104,7 @@
         },
         {
             "recipe_number": 38,
+            "ttk_code": "38.1",
             "dish_name": "Осетр холодного копчения",
             "variant_note": "балык",
             "output_weight": 50,
@@ -3042,6 +3137,7 @@
         },
         {
             "recipe_number": 38,
+            "ttk_code": "38.2",
             "dish_name": "Кета холодного копчения",
             "variant_note": "балык",
             "output_weight": 50,
@@ -3074,6 +3170,7 @@
         },
         {
             "recipe_number": 38,
+            "ttk_code": "38.3",
             "dish_name": "Чавыга холодного копчения",
             "variant_note": "балык",
             "output_weight": 50,
@@ -3106,6 +3203,7 @@
         },
         {
             "recipe_number": 38,
+            "ttk_code": "38.4",
             "dish_name": "Нерка холодного копчения",
             "variant_note": "балык",
             "output_weight": 50,
@@ -3138,6 +3236,7 @@
         },
         {
             "recipe_number": 38,
+            "ttk_code": "38.5",
             "dish_name": "Севрюга холодного копчения",
             "variant_note": "балык",
             "output_weight": 50,
@@ -3170,6 +3269,7 @@
         },
         {
             "recipe_number": 38,
+            "ttk_code": "38.6",
             "dish_name": "Осетр холодного копчения",
             "variant_note": "боковник",
             "output_weight": 50,
@@ -3202,6 +3302,7 @@
         },
         {
             "recipe_number": 38,
+            "ttk_code": "38.7",
             "dish_name": "Белуга холодного копчения",
             "variant_note": "боковник",
             "output_weight": 50,
@@ -3234,6 +3335,7 @@
         },
         {
             "recipe_number": 38,
+            "ttk_code": "38.8",
             "dish_name": "Горбуша холодного копчения",
             "variant_note": "боковник",
             "output_weight": 50,
@@ -3266,6 +3368,7 @@
         },
         {
             "recipe_number": 38,
+            "ttk_code": "38.9",
             "dish_name": "Скумбрия холодного копчения",
             "variant_note": "боковник",
             "output_weight": 50,
@@ -3298,6 +3401,7 @@
         },
         {
             "recipe_number": 39,
+            "ttk_code": "39.1",
             "dish_name": "Севрюга горячего копчения",
             "variant_note": null,
             "output_weight": 120,
@@ -3330,6 +3434,7 @@
         },
         {
             "recipe_number": 39,
+            "ttk_code": "39.2",
             "dish_name": "Осетр горячего копчения",
             "variant_note": null,
             "output_weight": 120,
@@ -3362,6 +3467,7 @@
         },
         {
             "recipe_number": 39,
+            "ttk_code": "39.3",
             "dish_name": "Окунь морской горячего копчения",
             "variant_note": null,
             "output_weight": 120,
@@ -3394,6 +3500,7 @@
         },
         {
             "recipe_number": 39,
+            "ttk_code": "39.4",
             "dish_name": "Сом горячего копчения",
             "variant_note": null,
             "output_weight": 120,
@@ -3426,6 +3533,7 @@
         },
         {
             "recipe_number": 39,
+            "ttk_code": "39.5",
             "dish_name": "Треска горячего копчения",
             "variant_note": null,
             "output_weight": 120,
@@ -3458,6 +3566,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.1",
             "dish_name": "Консервы",
             "variant_note": "в масле сардины",
             "output_weight": 50,
@@ -3490,6 +3599,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.2",
             "dish_name": "Консервы",
             "variant_note": "в масле корюшка",
             "output_weight": 50,
@@ -3522,6 +3632,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.3",
             "dish_name": "Консервы",
             "variant_note": "в масле ряпушка",
             "output_weight": 50,
@@ -3554,6 +3665,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.4",
             "dish_name": "Консервы",
             "variant_note": "в масле печень трески",
             "output_weight": 50,
@@ -3586,6 +3698,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.5",
             "dish_name": "Консервы",
             "variant_note": "в томатном соусе частика",
             "output_weight": 50,
@@ -3618,6 +3731,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.6",
             "dish_name": "Консервы",
             "variant_note": "в томатном соусе осетровые",
             "output_weight": 50,
@@ -3650,6 +3764,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.7",
             "dish_name": "Консервы",
             "variant_note": "в томатном соусе трески",
             "output_weight": 50,
@@ -3682,6 +3797,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.8",
             "dish_name": "Консервы",
             "variant_note": "в томатном соусе печень трески",
             "output_weight": 50,
@@ -3714,6 +3830,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.9",
             "dish_name": "Консервы",
             "variant_note": "в томатном соусе бычки",
             "output_weight": 50,
@@ -3746,6 +3863,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.10",
             "dish_name": "Консервы",
             "variant_note": "в томатном соусе скумбрии",
             "output_weight": 50,
@@ -3778,6 +3896,7 @@
         },
         {
             "recipe_number": 40,
+            "ttk_code": "40.11",
             "dish_name": "Консервы",
             "variant_note": "натуральные",
             "output_weight": 50,
@@ -3810,6 +3929,7 @@
         },
         {
             "recipe_number": 41,
+            "ttk_code": "41.1",
             "dish_name": "Колбаса",
             "variant_note": "вареная",
             "output_weight": 90,
@@ -3842,6 +3962,7 @@
         },
         {
             "recipe_number": 41,
+            "ttk_code": "41.2",
             "dish_name": "Колбаса",
             "variant_note": "полукопченая или варено-копченая",
             "output_weight": 80,
@@ -3874,6 +3995,7 @@
         },
         {
             "recipe_number": 41,
+            "ttk_code": "41.3",
             "dish_name": "Колбаса",
             "variant_note": "сырокопченая",
             "output_weight": 80,
@@ -3906,6 +4028,7 @@
         },
         {
             "recipe_number": 42,
+            "ttk_code": "42.4",
             "dish_name": "Окорок сырокопченый с гарниром",
             "variant_note": null,
             "output_weight": 125,
@@ -3938,6 +4061,7 @@
         },
         {
             "recipe_number": 42,
+            "ttk_code": "42.1",
             "dish_name": "Ветчина с гарниром",
             "variant_note": null,
             "output_weight": 125,
@@ -3970,6 +4094,7 @@
         },
         {
             "recipe_number": 42,
+            "ttk_code": "42.2",
             "dish_name": "Корейка копченая с гарниром",
             "variant_note": null,
             "output_weight": 125,
@@ -4002,6 +4127,7 @@
         },
         {
             "recipe_number": 42,
+            "ttk_code": "42.3",
             "dish_name": "Грудинка копченая с гарниром",
             "variant_note": null,
             "output_weight": 125,
@@ -4034,6 +4160,7 @@
         },
         {
             "recipe_number": 42,
+            "ttk_code": "42.4",
             "dish_name": "Шпик с гарниром",
             "variant_note": null,
             "output_weight": 125,
@@ -4066,6 +4193,7 @@
         },
         {
             "recipe_number": 43,
+            "ttk_code": "43.1",
             "dish_name": "Консервы",
             "variant_note": "из баклажан закусочные",
             "output_weight": 50,
@@ -4098,6 +4226,7 @@
         },
         {
             "recipe_number": 43,
+            "ttk_code": "43.2",
             "dish_name": "Консервы",
             "variant_note": "из перца закусочные",
             "output_weight": 50,
@@ -4130,6 +4259,7 @@
         },
         {
             "recipe_number": 43,
+            "ttk_code": "43.3",
             "dish_name": "Консервы",
             "variant_note": "икра из баклажанов закусочные",
             "output_weight": 50,
@@ -4162,6 +4292,7 @@
         },
         {
             "recipe_number": 43,
+            "ttk_code": "43.4",
             "dish_name": "Консервы",
             "variant_note": "икра кабачковая закусочные",
             "output_weight": 50,
@@ -4194,6 +4325,7 @@
         },
         {
             "recipe_number": 44,
+            "ttk_code": "44",
             "dish_name": "Салат дальневосточный из морской капусты",
             "variant_note": null,
             "output_weight": 60,
@@ -4226,6 +4358,7 @@
         },
         {
             "recipe_number": 45,
+            "ttk_code": "45",
             "dish_name": "Салат зеленый с огурцами и сметаной",
             "variant_note": null,
             "output_weight": 100,
@@ -4258,6 +4391,7 @@
         },
         {
             "recipe_number": 46,
+            "ttk_code": "46",
             "dish_name": "Салат зеленый с огурцами, помидорами и сметаной",
             "variant_note": null,
             "output_weight": 100,
@@ -4290,6 +4424,7 @@
         },
         {
             "recipe_number": 47,
+            "ttk_code": "47",
             "dish_name": "Салат из свежих огурцов со сметаной",
             "variant_note": null,
             "output_weight": 100,
@@ -4322,6 +4457,7 @@
         },
         {
             "recipe_number": 48,
+            "ttk_code": "48.1",
             "dish_name": "Салат из соленых огурцов",
             "variant_note": "с луком репчатым",
             "output_weight": 100,
@@ -4354,6 +4490,7 @@
         },
         {
             "recipe_number": 48,
+            "ttk_code": "48.2",
             "dish_name": "Салат из соленых огурцов",
             "variant_note": "с луком зеленым",
             "output_weight": 100,
@@ -4386,6 +4523,7 @@
         },
         {
             "recipe_number": 49,
+            "ttk_code": "49.1",
             "dish_name": "Салат из свежих помидоров и огурцов",
             "variant_note": "с луком зеленым со сметаной",
             "output_weight": 100,
@@ -4418,6 +4556,7 @@
         },
         {
             "recipe_number": 49,
+            "ttk_code": "49.2",
             "dish_name": "Салат из свежих помидоров и огурцов",
             "variant_note": "с луком репчатым со сметаной",
             "output_weight": 100,
@@ -4450,6 +4589,7 @@
         },
         {
             "recipe_number": 50,
+            "ttk_code": "50",
             "dish_name": "Салат из свежих помидоров и яблок",
             "variant_note": null,
             "output_weight": 100,
@@ -4482,6 +4622,7 @@
         },
         {
             "recipe_number": 51,
+            "ttk_code": "51",
             "dish_name": "Салат «Весна»",
             "variant_note": null,
             "output_weight": 100,
@@ -4514,6 +4655,7 @@
         },
         {
             "recipe_number": 52,
+            "ttk_code": "52.1",
             "dish_name": "Салат из сырых овощей",
             "variant_note": "со сметаной",
             "output_weight": 100,
@@ -4546,6 +4688,7 @@
         },
         {
             "recipe_number": 52,
+            "ttk_code": "52.2",
             "dish_name": "Салат из сырых овощей",
             "variant_note": "с майонезом",
             "output_weight": 100,
@@ -4578,6 +4721,7 @@
         },
         {
             "recipe_number": 53,
+            "ttk_code": "53",
             "dish_name": "Салат из редиса со сметаной",
             "variant_note": null,
             "output_weight": 100,
@@ -4610,6 +4754,7 @@
         },
         {
             "recipe_number": 54,
+            "ttk_code": "54",
             "dish_name": "Салат из цветной капусты, помидоров и зелени",
             "variant_note": null,
             "output_weight": 100,
@@ -4642,6 +4787,7 @@
         },
         {
             "recipe_number": 55,
+            "ttk_code": "55",
             "dish_name": "Салат «Весенний» с творогом",
             "variant_note": null,
             "output_weight": 150,
@@ -4674,6 +4820,7 @@
         },
         {
             "recipe_number": 56,
+            "ttk_code": "56",
             "dish_name": "Салат из кабачков с яблоками и солеными огурцами",
             "variant_note": null,
             "output_weight": 150,
@@ -4706,6 +4853,7 @@
         },
         {
             "recipe_number": 57,
+            "ttk_code": "57",
             "dish_name": "Салат «Летний»",
             "variant_note": null,
             "output_weight": 100,
@@ -4738,6 +4886,7 @@
         },
         {
             "recipe_number": 58,
+            "ttk_code": "58",
             "dish_name": "Салат «Греческий»",
             "variant_note": null,
             "output_weight": 175,
@@ -4770,6 +4919,7 @@
         },
         {
             "recipe_number": 59,
+            "ttk_code": "59.1",
             "dish_name": "Салат картофельный",
             "variant_note": "со сметаной",
             "output_weight": 100,
@@ -4802,6 +4952,7 @@
         },
         {
             "recipe_number": 59,
+            "ttk_code": "59.2",
             "dish_name": "Салат картофельный",
             "variant_note": "с майонезом",
             "output_weight": 100,
@@ -4834,6 +4985,7 @@
         },
         {
             "recipe_number": 60,
+            "ttk_code": "60",
             "dish_name": "Салат картофельный с сельдью",
             "variant_note": null,
             "output_weight": 100,
@@ -4866,6 +5018,7 @@
         },
         {
             "recipe_number": 61,
+            "ttk_code": "61.1",
             "dish_name": "Салат картофельный с грибами",
             "variant_note": "со сметаной",
             "output_weight": 100,
@@ -4898,6 +5051,7 @@
         },
         {
             "recipe_number": 61,
+            "ttk_code": "61.2",
             "dish_name": "Салат картофельный с грибами",
             "variant_note": "и майонезом",
             "output_weight": 100,
@@ -4930,6 +5084,7 @@
         },
         {
             "recipe_number": 61,
+            "ttk_code": "61.3",
             "dish_name": "Салат картофельный с грибами",
             "variant_note": "со сметаной",
             "output_weight": 100,
@@ -4962,6 +5117,7 @@
         },
         {
             "recipe_number": 61,
+            "ttk_code": "61.4",
             "dish_name": "Салат картофельный с грибами",
             "variant_note": "и майонезом",
             "output_weight": 100,
@@ -4994,6 +5150,7 @@
         },
         {
             "recipe_number": 62,
+            "ttk_code": "62.1",
             "dish_name": "Салат картофельный",
             "variant_note": "с крабами и сметаной",
             "output_weight": 100,
@@ -5026,6 +5183,7 @@
         },
         {
             "recipe_number": 62,
+            "ttk_code": "62.2",
             "dish_name": "Салат картофельный",
             "variant_note": "с крабами и майонезом",
             "output_weight": 100,
@@ -5058,6 +5216,7 @@
         },
         {
             "recipe_number": 62,
+            "ttk_code": "62.3",
             "dish_name": "Салат картофельный",
             "variant_note": "с кальмарами и сметаной",
             "output_weight": 100,
@@ -5090,6 +5249,7 @@
         },
         {
             "recipe_number": 62,
+            "ttk_code": "62.4",
             "dish_name": "Салат картофельный",
             "variant_note": "с кальмарами и майонезом",
             "output_weight": 100,
@@ -5122,6 +5282,7 @@
         },
         {
             "recipe_number": 62,
+            "ttk_code": "62.5",
             "dish_name": "Салат картофельный",
             "variant_note": "с морским гребешком и сметаной",
             "output_weight": 100,
@@ -5154,6 +5315,7 @@
         },
         {
             "recipe_number": 62,
+            "ttk_code": "62.6",
             "dish_name": "Салат картофельный",
             "variant_note": "с морским гребешком и майонезом",
             "output_weight": 100,
@@ -5186,6 +5348,7 @@
         },
         {
             "recipe_number": 63,
+            "ttk_code": "63",
             "dish_name": "Салат из картофеля с морской капустой и свеклой",
             "variant_note": null,
             "output_weight": 100,
@@ -5218,6 +5381,7 @@
         },
         {
             "recipe_number": 64,
+            "ttk_code": "64.1",
             "dish_name": "Салат из овощей",
             "variant_note": "со сметаной",
             "output_weight": 100,
@@ -5250,6 +5414,7 @@
         },
         {
             "recipe_number": 64,
+            "ttk_code": "64.2",
             "dish_name": "Салат из овощей",
             "variant_note": "с майонезом",
             "output_weight": 100,
@@ -5282,6 +5447,7 @@
         },
         {
             "recipe_number": 65,
+            "ttk_code": "65",
             "dish_name": "Салат из овощей с крабовыми палочками",
             "variant_note": null,
             "output_weight": 100,
@@ -5314,6 +5480,7 @@
         },
         {
             "recipe_number": 66,
+            "ttk_code": "66",
             "dish_name": "Салат с кальмарами",
             "variant_note": null,
             "output_weight": 160,
@@ -5346,6 +5513,7 @@
         },
         {
             "recipe_number": 67,
+            "ttk_code": "67",
             "dish_name": "Салат из тунца консервированного",
             "variant_note": null,
             "output_weight": 220,
@@ -5378,6 +5546,7 @@
         },
         {
             "recipe_number": 68,
+            "ttk_code": "68.1",
             "dish_name": "Салат овощной",
             "variant_note": "с кальмарами",
             "output_weight": 150,
@@ -5410,6 +5579,7 @@
         },
         {
             "recipe_number": 68,
+            "ttk_code": "68.2",
             "dish_name": "Салат овощной",
             "variant_note": "с трепангами",
             "output_weight": 150,
@@ -5442,6 +5612,7 @@
         },
         {
             "recipe_number": 68,
+            "ttk_code": "68.3",
             "dish_name": "Салат овощной",
             "variant_note": "с мидиями",
             "output_weight": 150,
@@ -5474,6 +5645,7 @@
         },
         {
             "recipe_number": 69,
+            "ttk_code": "69",
             "dish_name": "Салат из белокочанной и морской капусты",
             "variant_note": null,
             "output_weight": 1000,
@@ -5506,6 +5678,7 @@
         },
         {
             "recipe_number": 70,
+            "ttk_code": "70.",
             "dish_name": "Салат из краснокочанной капусты",
             "variant_note": null,
             "output_weight": 100,
@@ -5538,6 +5711,7 @@
         },
         {
             "recipe_number": 71,
+            "ttk_code": "71.1",
             "dish_name": "Салат из квашеной капусты",
             "variant_note": "с луком зеленым",
             "output_weight": 100,
@@ -5570,6 +5744,7 @@
         },
         {
             "recipe_number": 71,
+            "ttk_code": "71.2",
             "dish_name": "Салат из квашеной капусты",
             "variant_note": "с луком репчатым",
             "output_weight": 100,
@@ -5602,6 +5777,7 @@
         },
         {
             "recipe_number": 72,
+            "ttk_code": "72",
             "dish_name": "Салат деликатесный",
             "variant_note": null,
             "output_weight": 150,
@@ -5634,6 +5810,7 @@
         },
         {
             "recipe_number": 73,
+            "ttk_code": "73.1",
             "dish_name": "Салат из баклажанов и помидоров",
             "variant_note": "с соусом №603",
             "output_weight": 1000,
@@ -5666,6 +5843,7 @@
         },
         {
             "recipe_number": 73,
+            "ttk_code": "73.2",
             "dish_name": "Салат из баклажанов и помидоров",
             "variant_note": "с соусом №604",
             "output_weight": 1000,
@@ -5698,6 +5876,7 @@
         },
         {
             "recipe_number": 73,
+            "ttk_code": "73",
             "dish_name": "Салат из баклажанов и помидоров",
             "variant_note": null,
             "output_weight": 1000,
@@ -5730,6 +5909,7 @@
         },
         {
             "recipe_number": 74,
+            "ttk_code": "74",
             "dish_name": "Маринованная свекла",
             "variant_note": null,
             "output_weight": 100,
@@ -5762,6 +5942,7 @@
         },
         {
             "recipe_number": 75,
+            "ttk_code": "75",
             "dish_name": "Салат из маринованной свеклы с яблоками",
             "variant_note": null,
             "output_weight": 100,
@@ -5794,6 +5975,7 @@
         },
         {
             "recipe_number": 76,
+            "ttk_code": "76",
             "dish_name": "Салат из свеклы с сыром и чесноком",
             "variant_note": null,
             "output_weight": 100,
@@ -5826,6 +6008,7 @@
         },
         {
             "recipe_number": 77,
+            "ttk_code": "77.1",
             "dish_name": "Салат из редьки",
             "variant_note": "с морковью и луком зеленым со сметаной",
             "output_weight": 100,
@@ -5858,6 +6041,7 @@
         },
         {
             "recipe_number": 77,
+            "ttk_code": "77.2",
             "dish_name": "Салат из редьки",
             "variant_note": "с морковью и луком зеленым с майонезом",
             "output_weight": 100,
@@ -5890,6 +6074,7 @@
         },
         {
             "recipe_number": 77,
+            "ttk_code": "77.3",
             "dish_name": "Салат из редьки",
             "variant_note": "с огурцами и луком зеленым со сметаной",
             "output_weight": 100,
@@ -5922,6 +6107,7 @@
         },
         {
             "recipe_number": 77,
+            "ttk_code": "77.4",
             "dish_name": "Салат из редьки",
             "variant_note": "с огурцами и луком зеленым с майонезом",
             "output_weight": 100,
@@ -5954,6 +6140,7 @@
         },
         {
             "recipe_number": 77,
+            "ttk_code": "77.5",
             "dish_name": "Салат из редьки",
             "variant_note": "с помидорами и луком зеленым со сметаной",
             "output_weight": 100,
@@ -5986,6 +6173,7 @@
         },
         {
             "recipe_number": 77,
+            "ttk_code": "77.6",
             "dish_name": "Салат из редьки",
             "variant_note": "с помидорами и луком зеленым с майонезом",
             "output_weight": 100,
@@ -6018,6 +6206,7 @@
         },
         {
             "recipe_number": 78,
+            "ttk_code": "78",
             "dish_name": "Салат «Рассолс»",
             "variant_note": null,
             "output_weight": 125,
@@ -6050,6 +6239,7 @@
         },
         {
             "recipe_number": 79,
+            "ttk_code": "79",
             "dish_name": "Салат из моркови со сметаной",
             "variant_note": null,
             "output_weight": 100,
@@ -6082,6 +6272,7 @@
         },
         {
             "recipe_number": 80,
+            "ttk_code": "80",
             "dish_name": "Баклажаны по-корейски",
             "variant_note": null,
             "output_weight": 1000,
@@ -6114,6 +6305,7 @@
         },
         {
             "recipe_number": 81,
+            "ttk_code": "81",
             "dish_name": "Салат из спаржи",
             "variant_note": null,
             "output_weight": 180,
@@ -6146,6 +6338,7 @@
         },
         {
             "recipe_number": 82,
+            "ttk_code": "82",
             "dish_name": "Салат из тыквы",
             "variant_note": null,
             "output_weight": 1000,
@@ -6178,6 +6371,7 @@
         },
         {
             "recipe_number": 83,
+            "ttk_code": "83.1",
             "dish_name": "Грибы маринованные",
             "variant_note": "с луком зеленым",
             "output_weight": 100,
@@ -6210,6 +6404,7 @@
         },
         {
             "recipe_number": 83,
+            "ttk_code": "83.2",
             "dish_name": "Грибы маринованные",
             "variant_note": "с луком репчатым",
             "output_weight": 100,
@@ -6242,6 +6437,7 @@
         },
         {
             "recipe_number": 84,
+            "ttk_code": "84.1",
             "dish_name": "Салат",
             "variant_note": "с треской горячего копчения",
             "output_weight": 150,
@@ -6274,6 +6470,7 @@
         },
         {
             "recipe_number": 84,
+            "ttk_code": "84.2",
             "dish_name": "Салат",
             "variant_note": "с окунем морским горячего копчения",
             "output_weight": 150,
@@ -6306,6 +6503,7 @@
         },
         {
             "recipe_number": 84,
+            "ttk_code": "84.3",
             "dish_name": "Салат",
             "variant_note": "с сомом горячего копчения",
             "output_weight": 150,
@@ -6338,6 +6536,7 @@
         },
         {
             "recipe_number": 84,
+            "ttk_code": "84.4",
             "dish_name": "Салат",
             "variant_note": "с севрюгой горячего копчения",
             "output_weight": 150,
@@ -6370,6 +6569,7 @@
         },
         {
             "recipe_number": 84,
+            "ttk_code": "84.5",
             "dish_name": "Салат",
             "variant_note": "с осетром горячего копчения",
             "output_weight": 150,
@@ -6402,6 +6602,7 @@
         },
         {
             "recipe_number": 84,
+            "ttk_code": "84.6",
             "dish_name": "Салат",
             "variant_note": "с крабами",
             "output_weight": 145,
@@ -6434,6 +6635,7 @@
         },
         {
             "recipe_number": 84,
+            "ttk_code": "84.7",
             "dish_name": "Салат",
             "variant_note": "с морским гребешком",
             "output_weight": 145,
@@ -6466,6 +6668,7 @@
         },
         {
             "recipe_number": 84,
+            "ttk_code": "84.8",
             "dish_name": "Салат",
             "variant_note": "с креветками неразделанными",
             "output_weight": 145,
@@ -6498,6 +6701,7 @@
         },
         {
             "recipe_number": 84,
+            "ttk_code": "84.9",
             "dish_name": "Салат",
             "variant_note": "с креветками, консервы",
             "output_weight": 145,
@@ -6530,8 +6734,9 @@
         },
         {
             "recipe_number": 85,
-            "dish_name": "Маринованная морская капуста мороженая",
-            "variant_note": null,
+            "ttk_code": "85.1",
+            "dish_name": "Маринованная морская капуста",
+            "variant_note": "мороженая",
             "output_weight": 1000,
             "proteins_total": 17.64,
             "proteins_animal": 0.00,
@@ -6562,8 +6767,9 @@
         },
         {
             "recipe_number": 85,
-            "dish_name": "Маринованная морская капуста сушеная",
-            "variant_note": null,
+            "ttk_code": "85.2",
+            "dish_name": "Маринованная морская капуста",
+            "variant_note": "сушеная",
             "output_weight": 1000,
             "proteins_total": 20.8,
             "proteins_animal": 0.00,
@@ -6594,6 +6800,7 @@
         },
         {
             "recipe_number": 86,
+            "ttk_code": "86.1",
             "dish_name": "Салат рыбный",
             "variant_note": "из окуня с морской капустой",
             "output_weight": 150,
@@ -6626,6 +6833,7 @@
         },
         {
             "recipe_number": 86,
+            "ttk_code": "86.2",
             "dish_name": "Салат рыбный",
             "variant_note": "из мерланга с морской капустой",
             "output_weight": 150,
@@ -6658,6 +6866,7 @@
         },
         {
             "recipe_number": 87,
+            "ttk_code": "87",
             "dish_name": "Салат рыбный из рыбы со спаржей, овощами",
             "variant_note": null,
             "output_weight": 150,
@@ -6690,6 +6899,7 @@
         },
         {
             "recipe_number": 88,
+            "ttk_code": "88",
             "dish_name": "Салат рыбный деликатесный",
             "variant_note": null,
             "output_weight": 150,
@@ -6722,6 +6932,7 @@
         },
         {
             "recipe_number": 89,
+            "ttk_code": "89",
             "dish_name": "Салат «Любительский»",
             "variant_note": null,
             "output_weight": 1000,
@@ -6754,8 +6965,9 @@
         },
         {
             "recipe_number": 90,
-            "dish_name": "Салат «Любительский»",
-            "variant_note": "с сельдью",
+            "ttk_code": "90",
+            "dish_name": "Салат «Любительский» с сельдью",
+            "variant_note": null,
             "output_weight": 1000,
             "proteins_total": 92.54,
             "proteins_animal": 89.60,
@@ -6786,6 +6998,7 @@
         },
         {
             "recipe_number": 91,
+            "ttk_code": "91",
             "dish_name": "Салат из морского гребешка с огурцами",
             "variant_note": null,
             "output_weight": 1000,
@@ -6818,6 +7031,7 @@
         },
         {
             "recipe_number": 92,
+            "ttk_code": "92",
             "dish_name": "Салат из креветок с рисом",
             "variant_note": null,
             "output_weight": 150,
@@ -6850,6 +7064,7 @@
         },
         {
             "recipe_number": 93,
+            "ttk_code": "93.1",
             "dish_name": "Салат из кальмаров с яблоками",
             "variant_note": "с майонезом",
             "output_weight": 1000,
@@ -6882,6 +7097,7 @@
         },
         {
             "recipe_number": 93,
+            "ttk_code": "93.2",
             "dish_name": "Салат из кальмаров с яблоками",
             "variant_note": "со сметаной",
             "output_weight": 1000,
@@ -6914,6 +7130,7 @@
         },
         {
             "recipe_number": 94,
+            "ttk_code": "94.1",
             "dish_name": "Салат мясной",
             "variant_note": "с говядиной",
             "output_weight": 150,
@@ -6946,6 +7163,7 @@
         },
         {
             "recipe_number": 94,
+            "ttk_code": "94.2",
             "dish_name": "Салат мясной",
             "variant_note": "с бараниной",
             "output_weight": 150,
@@ -6978,6 +7196,7 @@
         },
         {
             "recipe_number": 94,
+            "ttk_code": "94.3",
             "dish_name": "Салат мясной",
             "variant_note": "со свининой",
             "output_weight": 150,
@@ -7010,6 +7229,7 @@
         },
         {
             "recipe_number": 94,
+            "ttk_code": "94.4",
             "dish_name": "Салат мясной",
             "variant_note": "с языком говяжьим",
             "output_weight": 150,
@@ -7042,6 +7262,7 @@
         },
         {
             "recipe_number": 95,
+            "ttk_code": "95.1",
             "dish_name": "Салат столичный",
             "variant_note": "с курицей",
             "output_weight": 150,
@@ -7074,6 +7295,7 @@
         },
         {
             "recipe_number": 95,
+            "ttk_code": "95.2",
             "dish_name": "Салат столичный",
             "variant_note": "с индейкой",
             "output_weight": 150,
@@ -7106,6 +7328,7 @@
         },
         {
             "recipe_number": 95,
+            "ttk_code": "95.3",
             "dish_name": "Салат столичный",
             "variant_note": "с фазаном",
             "output_weight": 150,
@@ -7138,6 +7361,7 @@
         },
         {
             "recipe_number": 95,
+            "ttk_code": "95.4",
             "dish_name": "Салат столичный",
             "variant_note": "с рябчиком",
             "output_weight": 150,
@@ -7170,6 +7394,7 @@
         },
         {
             "recipe_number": 95,
+            "ttk_code": "95.5",
             "dish_name": "Салат столичный",
             "variant_note": "с куропаткой",
             "output_weight": 150,
@@ -7202,6 +7427,7 @@
         },
         {
             "recipe_number": 95,
+            "ttk_code": "95.6",
             "dish_name": "Салат столичный",
             "variant_note": "с тетеревом",
             "output_weight": 150,
@@ -7234,6 +7460,7 @@
         },
         {
             "recipe_number": 96,
+            "ttk_code": "96",
             "dish_name": "Салат из птицы с орехами",
             "variant_note": null,
             "output_weight": 150,
@@ -7266,6 +7493,7 @@
         },
         {
             "recipe_number": 97,
+            "ttk_code": "97",
             "dish_name": "Салат «Цезарь»",
             "variant_note": null,
             "output_weight": 150,
@@ -7298,6 +7526,7 @@
         },
         {
             "recipe_number": 98,
+            "ttk_code": "98.1",
             "dish_name": "Винегрет овощной",
             "variant_note": null,
             "output_weight": 100,
@@ -7330,6 +7559,7 @@
         },
         {
             "recipe_number": 98,
+            "ttk_code": "98.2",
             "dish_name": "Винегрет овощной",
             "variant_note": "с маслом растительным",
             "output_weight": 100,
@@ -7362,6 +7592,7 @@
         },
         {
             "recipe_number": 99,
+            "ttk_code": "99",
             "dish_name": "Винегрет с сельдью",
             "variant_note": null,
             "output_weight": 100,
@@ -7394,6 +7625,7 @@
         },
         {
             "recipe_number": 100,
+            "ttk_code": "100",
             "dish_name": "Винегрет с грибами",
             "variant_note": null,
             "output_weight": 100,
@@ -7426,6 +7658,7 @@
         },
         {
             "recipe_number": 101,
+            "ttk_code": "101.1",
             "dish_name": "Винегрет",
             "variant_note": "с кальмарами",
             "output_weight": 100,
@@ -7458,6 +7691,7 @@
         },
         {
             "recipe_number": 101,
+            "ttk_code": "101.2",
             "dish_name": "Винегрет",
             "variant_note": "с морской капустой",
             "output_weight": 150,
@@ -7490,6 +7724,7 @@
         },
         {
             "recipe_number": 102,
+            "ttk_code": "102.1",
             "dish_name": "Винегрет мясной",
             "variant_note": "с говядиной",
             "output_weight": 100,
@@ -7522,6 +7757,7 @@
         },
         {
             "recipe_number": 102,
+            "ttk_code": "102.2",
             "dish_name": "Винегрет мясной",
             "variant_note": "с бараниной",
             "output_weight": 100,
@@ -7554,6 +7790,7 @@
         },
         {
             "recipe_number": 102,
+            "ttk_code": "102.3",
             "dish_name": "Винегрет мясной",
             "variant_note": "со свининой",
             "output_weight": 100,
@@ -7586,6 +7823,7 @@
         },
         {
             "recipe_number": 103,
+            "ttk_code": "103",
             "dish_name": "Яйца под майонезом с гарниром",
             "variant_note": null,
             "output_weight": 100,
@@ -7618,6 +7856,7 @@
         },
         {
             "recipe_number": 104,
+            "ttk_code": "104.1",
             "dish_name": "Яйца фаршированные",
             "variant_note": "сельдью и луком репчатым",
             "output_weight": 100,
@@ -7650,6 +7889,7 @@
         },
         {
             "recipe_number": 104,
+            "ttk_code": "104.2",
             "dish_name": "Яйца фаршированные",
             "variant_note": "сельдью и луком зеленым",
             "output_weight": 100,
@@ -7682,6 +7922,7 @@
         },
         {
             "recipe_number": 105,
+            "ttk_code": "105.1",
             "dish_name": "Яйца фаршированные",
             "variant_note": "с маслом селедочным",
             "output_weight": 40,
@@ -7714,6 +7955,7 @@
         },
         {
             "recipe_number": 105,
+            "ttk_code": "105.2",
             "dish_name": "Яйца фаршированные",
             "variant_note": "с икрой зернистой",
             "output_weight": 32,
@@ -7746,6 +7988,7 @@
         },
         {
             "recipe_number": 105,
+            "ttk_code": "105.3",
             "dish_name": "Яйца фаршированные",
             "variant_note": "с икрой кетовой",
             "output_weight": 32,
@@ -7778,6 +8021,7 @@
         },
         {
             "recipe_number": 106,
+            "ttk_code": "106.1",
             "dish_name": "Яйца фаршированные креветками",
             "variant_note": "с помидорами",
             "output_weight": 105,
@@ -7810,6 +8054,7 @@
         },
         {
             "recipe_number": 106,
+            "ttk_code": "106.2",
             "dish_name": "Яйца фаршированные креветками",
             "variant_note": "с огурцами",
             "output_weight": 105,
@@ -7842,6 +8087,7 @@
         },
         {
             "recipe_number": 107,
+            "ttk_code": "107",
             "dish_name": "Салат-коктейль овощной",
             "variant_note": null,
             "output_weight": 100,
@@ -7874,6 +8120,7 @@
         },
         {
             "recipe_number": 108,
+            "ttk_code": "108",
             "dish_name": "Салат-коктейль картофельный",
             "variant_note": null,
             "output_weight": 75,
@@ -7906,6 +8153,7 @@
         },
         {
             "recipe_number": 109,
+            "ttk_code": "109",
             "dish_name": "Салат-коктейль капустный",
             "variant_note": null,
             "output_weight": 100,
@@ -7938,6 +8186,7 @@
         },
         {
             "recipe_number": 110,
+            "ttk_code": "110",
             "dish_name": "Салат-коктейль по-швейцарски",
             "variant_note": null,
             "output_weight": 100,
@@ -7970,6 +8219,7 @@
         },
         {
             "recipe_number": 111,
+            "ttk_code": "111",
             "dish_name": "Салат-коктейль с шампиньонами и орехом",
             "variant_note": null,
             "output_weight": 75,
@@ -8002,6 +8252,7 @@
         },
         {
             "recipe_number": 112,
+            "ttk_code": "112",
             "dish_name": "Салат-коктейль «Фантазия»",
             "variant_note": null,
             "output_weight": 100,
@@ -8034,6 +8285,7 @@
         },
         {
             "recipe_number": 113,
+            "ttk_code": "113",
             "dish_name": "Салат-коктейль рыбный с грибами",
             "variant_note": null,
             "output_weight": 100,
@@ -8066,6 +8318,7 @@
         },
         {
             "recipe_number": 114,
+            "ttk_code": "114",
             "dish_name": "Салат-коктейль с креветками со сметаной",
             "variant_note": null,
             "output_weight": 100,
@@ -8098,6 +8351,7 @@
         },
         {
             "recipe_number": 115,
+            "ttk_code": "115",
             "dish_name": "Салат-коктейль мясной",
             "variant_note": null,
             "output_weight": 100,
@@ -8130,6 +8384,7 @@
         },
         {
             "recipe_number": 116,
+            "ttk_code": "116",
             "dish_name": "Салат-коктейль с курицей",
             "variant_note": null,
             "output_weight": 100,
@@ -8162,6 +8417,7 @@
         },
         {
             "recipe_number": 117,
+            "ttk_code": "117",
             "dish_name": "Салат-коктейль «Имбирный»",
             "variant_note": null,
             "output_weight": 100,
@@ -8194,6 +8450,7 @@
         },
         {
             "recipe_number": 118,
+            "ttk_code": "118",
             "dish_name": "Салат-коктейль с вареной колбасой",
             "variant_note": null,
             "output_weight": 100,
@@ -8226,6 +8483,7 @@
         },
         {
             "recipe_number": 119,
+            "ttk_code": "119",
             "dish_name": "Салат-коктейль с ветчиной и сыром",
             "variant_note": null,
             "output_weight": 100,
@@ -8258,6 +8516,7 @@
         },
         {
             "recipe_number": 120,
+            "ttk_code": "120",
             "dish_name": "Салат-коктейль из языка",
             "variant_note": null,
             "output_weight": 75,
@@ -8290,6 +8549,7 @@
         },
         {
             "recipe_number": 121,
+            "ttk_code": "121",
             "dish_name": "Салат-коктейль печеночный",
             "variant_note": null,
             "output_weight": 75,
@@ -8322,6 +8582,7 @@
         },
         {
             "recipe_number": 122,
+            "ttk_code": "122",
             "dish_name": "Салат-коктейль «Десерт»",
             "variant_note": null,
             "output_weight": 100,
@@ -8354,6 +8615,7 @@
         },
         {
             "recipe_number": 123,
+            "ttk_code": "123",
             "dish_name": "Салат-коктейль из свежих фруктов",
             "variant_note": null,
             "output_weight": 100,
@@ -8386,6 +8648,7 @@
         },
         {
             "recipe_number": 124,
+            "ttk_code": "124",
             "dish_name": "Салат-коктейль из свежих фруктов с орехом",
             "variant_note": null,
             "output_weight": 100,
@@ -8418,6 +8681,7 @@
         },
         {
             "recipe_number": 125,
+            "ttk_code": "125.1",
             "dish_name": "Салат-коктейль ягодный",
             "variant_note": "с черникой",
             "output_weight": 75,
@@ -8450,6 +8714,7 @@
         },
         {
             "recipe_number": 125,
+            "ttk_code": "125.2",
             "dish_name": "Салат-коктейль ягодный",
             "variant_note": "с брусникой",
             "output_weight": 75,
@@ -8482,6 +8747,7 @@
         },
         {
             "recipe_number": 126,
+            "ttk_code": "126",
             "dish_name": "Салат-коктейль кисель с мороженым и ягодами",
             "variant_note": null,
             "output_weight": 75,
@@ -8514,6 +8780,7 @@
         },
         {
             "recipe_number": 127,
+            "ttk_code": "127",
             "dish_name": "Салат-коктейль",
             "variant_note": "с инжиром и орехом",
             "output_weight": 100,
@@ -8546,6 +8813,7 @@
         },
         {
             "recipe_number": 128,
+            "ttk_code": "128",
             "dish_name": "Салат-коктейль",
             "variant_note": "апельсиновый",
             "output_weight": 100,
@@ -8578,6 +8846,7 @@
         },
         {
             "recipe_number": 129,
+            "ttk_code": "129",
             "dish_name": "Тыква маринованная",
             "variant_note": null,
             "output_weight": 100,
@@ -8610,6 +8879,7 @@
         },
         {
             "recipe_number": 130,
+            "ttk_code": "130",
             "dish_name": "Рулетики из баклажанов с орехами",
             "variant_note": null,
             "output_weight": 110,
@@ -8642,6 +8912,7 @@
         },
         {
             "recipe_number": 131,
+            "ttk_code": "131",
             "dish_name": "Баклажаны, тушенные с помидорами",
             "variant_note": null,
             "output_weight": 100,
@@ -8674,6 +8945,7 @@
         },
         {
             "recipe_number": 132,
+            "ttk_code": "132.1",
             "dish_name": "Помидоры, фаршированные",
             "variant_note": "яйцом и луком с майонезом",
             "output_weight": 150,
@@ -8706,6 +8978,7 @@
         },
         {
             "recipe_number": 132,
+            "ttk_code": "132.2",
             "dish_name": "Помидоры, фаршированные",
             "variant_note": "яйцом и луком со сметаной",
             "output_weight": 150,
@@ -8738,6 +9011,7 @@
         },
         {
             "recipe_number": 133,
+            "ttk_code": "133.1",
             "dish_name": "Помидоры, фаршированные",
             "variant_note": "мясным салатом",
             "output_weight": 130,
@@ -8770,6 +9044,7 @@
         },
         {
             "recipe_number": 133,
+            "ttk_code": "133.2",
             "dish_name": "Помидоры, фаршированные",
             "variant_note": "рыбным салатом",
             "output_weight": 130,
@@ -8802,6 +9077,7 @@
         },
         {
             "recipe_number": 134,
+            "ttk_code": "134",
             "dish_name": "Икра баклажанная",
             "variant_note": null,
             "output_weight": 100,
@@ -8834,6 +9110,7 @@
         },
         {
             "recipe_number": 135,
+            "ttk_code": "135",
             "dish_name": "Икра кабачковая",
             "variant_note": null,
             "output_weight": 100,
@@ -8866,6 +9143,7 @@
         },
         {
             "recipe_number": 136,
+            "ttk_code": "136",
             "dish_name": "Икра грибная",
             "variant_note": null,
             "output_weight": 100,
@@ -8898,6 +9176,7 @@
         },
         {
             "recipe_number": 137,
+            "ttk_code": "137",
             "dish_name": "Перец, фаршированный сырым",
             "variant_note": null,
             "output_weight": 75,
@@ -8930,6 +9209,7 @@
         },
         {
             "recipe_number": 138,
+            "ttk_code": "138",
             "dish_name": "Баклажаны, фаршированные овощами",
             "variant_note": null,
             "output_weight": 275,
@@ -8962,6 +9242,7 @@
         },
         {
             "recipe_number": 139,
+            "ttk_code": "139",
             "dish_name": "Икра свекольная",
             "variant_note": null,
             "output_weight": 100,
@@ -8994,6 +9275,7 @@
         },
         {
             "recipe_number": 140,
+            "ttk_code": "140.1",
             "dish_name": "Сельдь с картофелем",
             "variant_note": "и сливочным маслом",
             "output_weight": 135,
@@ -9026,6 +9308,7 @@
         },
         {
             "recipe_number": 140,
+            "ttk_code": "140.2",
             "dish_name": "Сельдь с картофелем",
             "variant_note": "и растительным маслом",
             "output_weight": 135,
@@ -9058,6 +9341,7 @@
         },
         {
             "recipe_number": 141,
+            "ttk_code": "141",
             "dish_name": "Сельдь под шубой",
             "variant_note": null,
             "output_weight": 1050,
@@ -9090,6 +9374,7 @@
         },
         {
             "recipe_number": 142,
+            "ttk_code": "142.1",
             "dish_name": "Килька с отварным картофелем",
             "variant_note": "и жареным луком",
             "output_weight": 95,
@@ -9122,6 +9407,7 @@
         },
         {
             "recipe_number": 142,
+            "ttk_code": "142.2",
             "dish_name": "Килька с отварным картофелем",
             "variant_note": "с маслом",
             "output_weight": 85,
@@ -9154,6 +9440,7 @@
         },
         {
             "recipe_number": 142,
+            "ttk_code": "142.3",
             "dish_name": "Хамса с отварным картофелем",
             "variant_note": "и жареным луком",
             "output_weight": 95,
@@ -9186,6 +9473,7 @@
         },
         {
             "recipe_number": 142,
+            "ttk_code": "142.4",
             "dish_name": "Хамса с отварным картофелем",
             "variant_note": "и маслом",
             "output_weight": 85,
@@ -9218,6 +9506,7 @@
         },
         {
             "recipe_number": 142,
+            "ttk_code": "142.5",
             "dish_name": "Салака с отварным картофелем",
             "variant_note": "и жареным луком",
             "output_weight": 95,
@@ -9250,6 +9539,7 @@
         },
         {
             "recipe_number": 142,
+            "ttk_code": "142.6",
             "dish_name": "Салака с отварным картофелем",
             "variant_note": "и маслом",
             "output_weight": 85,
@@ -9282,6 +9572,7 @@
         },
         {
             "recipe_number": 142,
+            "ttk_code": "142.7",
             "dish_name": "Тюлька с отварным картофелем",
             "variant_note": "и жареным луком",
             "output_weight": 95,
@@ -9314,6 +9605,7 @@
         },
         {
             "recipe_number": 142,
+            "ttk_code": "142.8",
             "dish_name": "Тюлька с отварным картофелем",
             "variant_note": "и маслом",
             "output_weight": 85,
@@ -9346,6 +9638,7 @@
         },
         {
             "recipe_number": 143,
+            "ttk_code": "143",
             "dish_name": "Блинчики, фаршированные семгой",
             "variant_note": null,
             "output_weight": 150,
@@ -9378,6 +9671,7 @@
         },
         {
             "recipe_number": 144,
+            "ttk_code": "144",
             "dish_name": "Хве из рыбы",
             "variant_note": null,
             "output_weight": 1000,
@@ -9410,6 +9704,7 @@
         },
         {
             "recipe_number": 145,
+            "ttk_code": "145",
             "dish_name": "Хве из кальмаров",
             "variant_note": null,
             "output_weight": 1000,
@@ -9442,6 +9737,7 @@
         },
         {
             "recipe_number": 146,
+            "ttk_code": "146.1",
             "dish_name": "Крабы под майонезом",
             "variant_note": null,
             "output_weight": 110,
@@ -9474,6 +9770,7 @@
         },
         {
             "recipe_number": 146,
+            "ttk_code": "146.2",
             "dish_name": "Креветки под майонезом",
             "variant_note": null,
             "output_weight": 110,
@@ -9506,6 +9803,7 @@
         },
         {
             "recipe_number": 146,
+            "ttk_code": "146.3",
             "dish_name": "Морской гребешок под майонезом",
             "variant_note": null,
             "output_weight": 110,
@@ -9538,6 +9836,7 @@
         },
         {
             "recipe_number": 146,
+            "ttk_code": "146.4",
             "dish_name": "Кальмар под майонезом",
             "variant_note": null,
             "output_weight": 110,
@@ -9570,6 +9869,7 @@
         },
         {
             "recipe_number": 147,
+            "ttk_code": "147.1",
             "dish_name": "Осетр заливной с гарниром",
             "variant_note": null,
             "output_weight": 215,
@@ -9602,6 +9902,7 @@
         },
         {
             "recipe_number": 147,
+            "ttk_code": "147.2",
             "dish_name": "Севрюга заливная с гарниром",
             "variant_note": null,
             "output_weight": 215,
@@ -9634,6 +9935,7 @@
         },
         {
             "recipe_number": 147,
+            "ttk_code": "147.3",
             "dish_name": "Сом заливной с гарниром",
             "variant_note": null,
             "output_weight": 215,
@@ -9666,6 +9968,7 @@
         },
         {
             "recipe_number": 147,
+            "ttk_code": "147.4",
             "dish_name": "Кета заливная с гарниром",
             "variant_note": null,
             "output_weight": 215,
@@ -9698,6 +10001,7 @@
         },
         {
             "recipe_number": 148,
+            "ttk_code": "148.1",
             "dish_name": "Окунь под маринадом",
             "variant_note": null,
             "output_weight": 105,
@@ -9730,6 +10034,7 @@
         },
         {
             "recipe_number": 148,
+            "ttk_code": "148.2",
             "dish_name": "Навага под маринадом",
             "variant_note": null,
             "output_weight": 105,
@@ -9762,6 +10067,7 @@
         },
         {
             "recipe_number": 149,
+            "ttk_code": "149.3",
             "dish_name": "Ассорти рыбное",
             "variant_note": null,
             "output_weight": 125,
@@ -9794,6 +10100,7 @@
         },
         {
             "recipe_number": 150,
+            "ttk_code": "150",
             "dish_name": "Раки вареные",
             "variant_note": null,
             "output_weight": 50,
@@ -9826,6 +10133,7 @@
         },
         {
             "recipe_number": 151,
+            "ttk_code": "151.1",
             "dish_name": "Морской гребешок заливной",
             "variant_note": null,
             "output_weight": 155,
@@ -9858,6 +10166,7 @@
         },
         {
             "recipe_number": 151,
+            "ttk_code": "151.2",
             "dish_name": "Креветки заливные",
             "variant_note": null,
             "output_weight": 155,
@@ -9890,6 +10199,7 @@
         },
         {
             "recipe_number": 152,
+            "ttk_code": "152",
             "dish_name": "Устрицы",
             "variant_note": null,
             "output_weight": 72,
@@ -9922,6 +10232,7 @@
         },
         {
             "recipe_number": 153,
+            "ttk_code": "153.1",
             "dish_name": "Говядина отварная с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -9954,6 +10265,7 @@
         },
         {
             "recipe_number": 153,
+            "ttk_code": "153.2",
             "dish_name": "Свинина отварная с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -9986,6 +10298,7 @@
         },
         {
             "recipe_number": 153,
+            "ttk_code": "153.3",
             "dish_name": "Баранина отварная с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10018,6 +10331,7 @@
         },
         {
             "recipe_number": 153,
+            "ttk_code": "153.4",
             "dish_name": "Язык говяжий отварной с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10050,6 +10364,7 @@
         },
         {
             "recipe_number": 153,
+            "ttk_code": "153.5",
             "dish_name": "Язык бараний отварной с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10082,6 +10397,7 @@
         },
         {
             "recipe_number": 153,
+            "ttk_code": "153.6",
             "dish_name": "Язык свиной отварной с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10114,6 +10430,7 @@
         },
         {
             "recipe_number": 153,
+            "ttk_code": "153.7",
             "dish_name": "Курица отварная с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10146,6 +10463,7 @@
         },
         {
             "recipe_number": 153,
+            "ttk_code": "153.8",
             "dish_name": "Индейка отварная с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10178,6 +10496,7 @@
         },
         {
             "recipe_number": 153,
+            "ttk_code": "153.9",
             "dish_name": "Гусь отварной с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10210,6 +10529,7 @@
         },
         {
             "recipe_number": 153,
+            "ttk_code": "153.10",
             "dish_name": "Кролик отварной с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10242,6 +10562,7 @@
         },
         {
             "recipe_number": 154,
+            "ttk_code": "154",
             "dish_name": "Поросенок отварной с хреном",
             "variant_note": null,
             "output_weight": 140,
@@ -10274,6 +10595,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.1",
             "dish_name": "Говядина жареная с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10306,6 +10628,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.2",
             "dish_name": "Свинина жареная с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10338,6 +10661,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.3",
             "dish_name": "Баранина жареная с гарниром",
             "variant_note": null,
             "output_weight": 120,
@@ -10370,6 +10694,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.4",
             "dish_name": "Курица жареная с гарниром",
             "variant_note": null,
             "output_weight": 145,
@@ -10402,6 +10727,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.5",
             "dish_name": "Цыпленок жареный с гарниром",
             "variant_note": null,
             "output_weight": 145,
@@ -10434,6 +10760,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.6",
             "dish_name": "Индейка жареная с гарниром",
             "variant_note": null,
             "output_weight": 145,
@@ -10466,6 +10793,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.7",
             "dish_name": "Гусь жареный с гарниром",
             "variant_note": null,
             "output_weight": 145,
@@ -10498,6 +10826,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.8",
             "dish_name": "Кролик жареный с гарниром",
             "variant_note": null,
             "output_weight": 145,
@@ -10530,6 +10859,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.9",
             "dish_name": "Тетерев жареный с гарниром",
             "variant_note": null,
             "output_weight": 145,
@@ -10562,6 +10892,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.10",
             "dish_name": "Рябчик или куропатка жареные с гарниром",
             "variant_note": null,
             "output_weight": 145,
@@ -10594,6 +10925,7 @@
         },
         {
             "recipe_number": 155,
+            "ttk_code": "155.11",
             "dish_name": "Фазан жареный с гарниром",
             "variant_note": null,
             "output_weight": 145,
@@ -10626,6 +10958,7 @@
         },
         {
             "recipe_number": 156,
+            "ttk_code": "156",
             "dish_name": "Мясной хлеб в форме",
             "variant_note": null,
             "output_weight": 100,
@@ -10658,6 +10991,7 @@
         },
         {
             "recipe_number": 157,
+            "ttk_code": "157",
             "dish_name": "Ассорти мясное",
             "variant_note": null,
             "output_weight": 140,
@@ -10690,6 +11024,7 @@
         },
         {
             "recipe_number": 158,
+            "ttk_code": "158.1",
             "dish_name": "Говядина заливная",
             "variant_note": null,
             "output_weight": 190,
@@ -10722,6 +11057,7 @@
         },
         {
             "recipe_number": 158,
+            "ttk_code": "158.2",
             "dish_name": "Баранина заливная",
             "variant_note": null,
             "output_weight": 190,
@@ -10754,6 +11090,7 @@
         },
         {
             "recipe_number": 158,
+            "ttk_code": "158.3",
             "dish_name": "Свинина заливная",
             "variant_note": null,
             "output_weight": 190,
@@ -10786,6 +11123,7 @@
         },
         {
             "recipe_number": 158,
+            "ttk_code": "158.4",
             "dish_name": "Язык говяжий заливной",
             "variant_note": null,
             "output_weight": 190,
@@ -10818,6 +11156,7 @@
         },
         {
             "recipe_number": 158,
+            "ttk_code": "158.5",
             "dish_name": "Язык бараний заливной",
             "variant_note": null,
             "output_weight": 190,
@@ -10850,6 +11189,7 @@
         },
         {
             "recipe_number": 158,
+            "ttk_code": "158.6",
             "dish_name": "Язык свиной заливной",
             "variant_note": null,
             "output_weight": 190,
@@ -10882,6 +11222,7 @@
         },
         {
             "recipe_number": 158,
+            "ttk_code": "158.7",
             "dish_name": "Поросенок заливной",
             "variant_note": null,
             "output_weight": 190,
@@ -10914,6 +11255,7 @@
         },
         {
             "recipe_number": 158,
+            "ttk_code": "158.8",
             "dish_name": "Телятина заливная",
             "variant_note": null,
             "output_weight": 190,
@@ -10946,6 +11288,7 @@
         },
         {
             "recipe_number": 159,
+            "ttk_code": "159",
             "dish_name": "Рулет из курицы с омлетом",
             "variant_note": null,
             "output_weight": 1000,
@@ -10978,6 +11321,7 @@
         },
         {
             "recipe_number": 160,
+            "ttk_code": "160",
             "dish_name": "Паштет из печени",
             "variant_note": null,
             "output_weight": 100,
@@ -11010,6 +11354,7 @@
         },
         {
             "recipe_number": 161,
+            "ttk_code": "161",
             "dish_name": "Студень из свинины",
             "variant_note": null,
             "output_weight": 100,
@@ -11042,6 +11387,7 @@
         },
         {
             "recipe_number": 162,
+            "ttk_code": "162",
             "dish_name": "Бульон костный",
             "variant_note": null,
             "output_weight": 1000,
@@ -11074,6 +11420,7 @@
         },
         {
             "recipe_number": 163,
+            "ttk_code": "163",
             "dish_name": "Борщ с капустой и картофелем",
             "variant_note": null,
             "output_weight": "510/10",
@@ -11106,6 +11453,7 @@
         },
         {
             "recipe_number": 164,
+            "ttk_code": "164",
             "dish_name": "Борщ московский",
             "variant_note": null,
             "output_weight": "500/45/10",
@@ -11138,6 +11486,7 @@
         },
         {
             "recipe_number": 165,
+            "ttk_code": "165",
             "dish_name": "Борщ флотский",
             "variant_note": null,
             "output_weight": "500/25/10",
@@ -11170,6 +11519,7 @@
         },
         {
             "recipe_number": 166,
+            "ttk_code": "166",
             "dish_name": "Борщ с фасолью",
             "variant_note": null,
             "output_weight": "500/10",
