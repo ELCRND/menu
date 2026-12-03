@@ -259,11 +259,11 @@ function printCard() {
                                 >
                                     <th
                                         class="border border-[#2b394e] px-2 py-1.5 text-center w-20 font-medium print-border">
-                                        Брутто
+                                        Брутто г.
                                     </th>
                                     <th
                                         class="border border-[#2b394e] px-2 py-1.5 text-center w-20 font-medium print-border">
-                                        Нетто
+                                        Нетто г.
                                     </th>
                                 </template>
                             </tr>

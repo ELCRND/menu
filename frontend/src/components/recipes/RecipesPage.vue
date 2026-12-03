@@ -51,10 +51,38 @@ function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-// Отслеживание прокрутки для кнопки «Наверх»
-function handleScroll() {
-    showScrollTop.value = window.scrollY > 400
+// Показываем панель навигации, если страница достаточно длинная для прокрутки
+const showScrollNav = ref(false)
+const scrollPercent = ref(0)
+
+// Промежуточные точки навигации (в процентах от общей высоты)
+const scrollStops = [
+    { label: '25%', ratio: 0.25 },
+    { label: '50%', ratio: 0.50 },
+    { label: '75%', ratio: 0.75 }
+]
+
+// Плавная прокрутка на заданную долю высоты документа (от 0 до 1)
+function scrollToRatio(ratio) {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+    if (maxScroll <= 0) return
+
+    window.scrollTo({
+        top: Math.round(maxScroll * ratio),
+        behavior: 'smooth'
+    })
 }
+
+// Вычисляем текущую позицию скролла и видимость панели
+function handleScroll() {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+    showScrollNav.value = maxScroll > 300
+
+    if (maxScroll > 0) {
+        scrollPercent.value = Math.round((window.scrollY / maxScroll) * 100)
+    }
+}
+
 
 onMounted(() => {
     loadRecipes()
@@ -118,26 +146,53 @@ onUnmounted(() => {
             ></div>
         </div>
 
-        <!-- Плавающие кнопки управления в левом нижнем углу -->
+        <!-- Вертикальный столбик шорткатов навигации -->
         <div
-            v-if="showScrollTop || hasMoreRecipes"
-            class="fixed bottom-5 right-5 z-30 flex items-center gap-2"
+            v-if="showScrollNav"
+            class="fixed bottom-18 right-5 z-30 flex flex-col items-center gap-1 p-1.5 rounded-2xl bg-[#1c2636]/95 backdrop-blur-sm border border-[#364761] shadow-xl"
         >
-            <!-- Кнопка «Наверх» -->
+            <!-- В самое начало -->
             <button
-                v-if="showScrollTop"
                 type="button"
-                @click="scrollToTop"
-                title="Вернуться наверх"
-                class="h-10 px-3.5 rounded-full bg-[#1c2636] hover:bg-[#222e42] text-[#e2e8f0] hover:text-[#13b890] border border-[#364761] hover:border-[#10a37f] text-xs font-semibold flex items-center gap-1.5 shadow-lg cursor-pointer transition-colors"
+                @click="scrollToRatio(0)"
+                title="В начало страницы"
+                class="w-8 h-8 rounded-xl flex items-center justify-center text-[#e2e8f0] hover:bg-[#222e42] hover:text-[#13b890] transition-colors cursor-pointer"
             >
-                <i class="pi pi-arrow-up text-xs"></i>
-                <span>Наверх</span>
+                <i class="pi pi-angle-double-up text-xs"></i>
             </button>
 
-            <!-- Кнопка «Показать все» со счетчиком -->
+            <!-- Промежуточные точки (25%, 50%, 75%) -->
             <button
-                v-if="hasMoreRecipes"
+                v-for="stop in scrollStops"
+                :key="stop.label"
+                type="button"
+                @click="scrollToRatio(stop.ratio)"
+                :title="`Перейти к ${stop.label}`"
+                class="w-8 h-7 rounded-lg text-[10px] font-bold transition-colors cursor-pointer flex items-center justify-center"
+                :class="Math.abs(scrollPercent - stop.ratio * 100) < 12
+                    ? 'bg-[#10a37f]/20 text-[#13b890] border border-[#10a37f]/40'
+                    : 'text-[#94a3b8] hover:bg-[#222e42] hover:text-[#e2e8f0]'"
+            >
+                {{ stop.label }}
+            </button>
+
+            <!-- В самый конец -->
+            <button
+                type="button"
+                @click="scrollToRatio(1)"
+                title="В конец загруженного списка"
+                class="w-8 h-8 rounded-xl flex items-center justify-center text-[#e2e8f0] hover:bg-[#222e42] hover:text-[#13b890] transition-colors cursor-pointer"
+            >
+                <i class="pi pi-angle-double-down text-xs"></i>
+            </button>
+        </div>
+
+        <!-- Кнопка «Показать все» остается в правом нижнем углу -->
+        <div
+            v-if="hasMoreRecipes"
+            class="fixed bottom-5 right-5 z-30"
+        >
+            <button
                 type="button"
                 @click="showAllRecipes"
                 title="Отрисовать все найденные карточки сразу"
@@ -147,6 +202,7 @@ onUnmounted(() => {
                 <span>Показать все ({{ filteredRecipes.length }})</span>
             </button>
         </div>
+
     </div>
 
     <RecipeDetailModal v-model:recipe="activeRecipe" />
