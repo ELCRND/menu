@@ -66,9 +66,11 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
         print("Синхронизация прервана: список рецептов в JSON пуст.")
         return
 
-    # Группируем КБЖУ по ttk_code
+    # Группируем КБЖУ по ttk_code, пропуская записи с is_ignored
     nutrition_by_ttk = {}
     for item in nutrition_list:
+        if item.get("is_ignored"):
+            continue
         raw_code = item.get("ttk_code") or item.get("recipe_number")
         if raw_code is None:
             print(f"Предупреждение: пропущена запись КБЖУ без ttk_code в {item.get('_source_file')}")
@@ -83,7 +85,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
     with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
         cur.executescript(f.read())
 
-    stats = {"added": 0, "updated": 0, "deleted": 0, "locked": []}
+    stats = {"added": 0, "updated": 0, "deleted": 0, "ignored": 0, "locked": []}
     matched_nutrition_recipes = 0
     unmatched_recipes = []
 
@@ -96,6 +98,12 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
         seen_ttk_codes = set()
 
         for ttk in ttk_list:
+            # Если стоит флаг is_ignored, не добавляем в seen_ttk_codes.
+            # Если рецепт уже был в БД, он удалится на шаге 5.
+            if ttk.get("is_ignored"):
+                stats["ignored"] += 1
+                continue
+
             base_num = ttk.get("base_recipe_number") or ttk.get("recipe_number")
             if base_num is None:
                 raise ValueError(f"Отсутствует номер рецепта в файле {ttk.get('_source_file')}")
@@ -155,6 +163,9 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
             first_variant_id = None
 
             for idx, var in enumerate(ttk.get("variants", [])):
+                if var.get("is_ignored"):
+                    continue
+
                 cat = var["category"]
                 out_weight = float(var["output_weight"])
                 seen_categories.add(cat)
@@ -165,7 +176,6 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                         "UPDATE recipe_variants SET output_weight = ? WHERE id = ?;",
                         (out_weight, variant_id),
                     )
-                    # Очищаем старые ингредиенты этого варианта перед перезаписью
                     cur.execute("DELETE FROM ingredients WHERE variant_id = ?;", (variant_id,))
                 else:
                     cur.execute(
@@ -177,7 +187,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                     )
                     variant_id = cur.lastrowid
 
-                if idx == 0:
+                if first_variant_id is None:
                     first_variant_id = variant_id
                 variants_by_weight[out_weight] = variant_id
 
@@ -192,6 +202,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                         int(bool(ing.get("is_intermediate", False))),
                     )
                     for ing in var.get("ingredients", [])
+                    if not ing.get("is_ignored")
                 ]
                 if ingredients_rows:
                     cur.executemany(
@@ -203,7 +214,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                         ingredients_rows,
                     )
 
-            # Удаляем варианты, которые исчезли из JSON (если не заблокированы меню)
+            # Удаляем варианты, которые исчезли из JSON или получили is_ignored
             for old_cat, old_var_id in existing_variants.items():
                 if old_cat not in seen_categories:
                     try:
@@ -211,7 +222,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                     except sqlite3.IntegrityError:
                         stats["locked"].append(f"{ttk_code} (вариант {old_cat} используется в меню)")
 
-                        # 4. Полностью перезаписываем КБЖУ для рецепта по ttk_code
+            # 4. Полностью перезаписываем КБЖУ для рецепта по ttk_code
             cur.execute("DELETE FROM nutrition WHERE recipe_id = ?;", (recipe_id,))
             nut_records = nutrition_by_ttk.get(ttk_code, [])
 
@@ -276,7 +287,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
             else:
                 unmatched_recipes.append(f"{ttk_code} — {ttk['title']}")
 
-        # 5. Удаляем рецепты, которые были удалены из JSON-файлов
+                # 5. Удаляем рецепты, которые были удалены из JSON-файлов или помечены is_ignored
         for old_code, old_id in existing_recipes.items():
             if old_code not in seen_ttk_codes:
                 try:
@@ -289,7 +300,8 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
         print("=== Синхронизация завершена ===")
         print(f"Добавлено новых ТТК: {stats['added']}")
         print(f"Обновлено существующих ТТК: {stats['updated']}")
-        print(f"Удалено устаревших ТТК: {stats['deleted']}")
+        print(f"Удалено устаревших/игнорируемых ТТК: {stats['deleted']}")
+        print(f"Пропущено по флагу is_ignored: {stats['ignored']}")
         print(f"Привязано КБЖУ (для ТТК): {matched_nutrition_recipes}")
 
         if stats["locked"]:

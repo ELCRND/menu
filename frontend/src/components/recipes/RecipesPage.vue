@@ -74,7 +74,7 @@ function showAllRecipes() {
 
 
 // Показываем панель навигации, если страница достаточно длинная для прокрутки
-const showScrollNav = ref(false)
+// const showScrollNav = ref(false)
 const scrollPercent = ref(0)
 
 // Промежуточные точки навигации (в процентах от общей высоты)
@@ -96,14 +96,14 @@ function scrollToRatio(ratio) {
 }
 
 // Вычисляем текущую позицию скролла и видимость панели
-function handleScroll() {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-    showScrollNav.value = maxScroll > 300
+// function handleScroll() {
+//     const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+//     showScrollNav.value = maxScroll > 300
 
-    if (maxScroll > 0) {
-        scrollPercent.value = Math.round((window.scrollY / maxScroll) * 100)
-    }
-}
+//     if (maxScroll > 0) {
+//         scrollPercent.value = Math.round((window.scrollY / maxScroll) * 100)
+//     }
+// }
 
 
 onMounted(() => {
@@ -122,12 +122,12 @@ onMounted(() => {
         observer.observe(sentinelRef.value)
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
+    // window.addEventListener('scroll', handleScroll, { passive: true })
 })
 
 onUnmounted(() => {
     if (observer) observer.disconnect()
-    window.removeEventListener('scroll', handleScroll)
+    // window.removeEventListener('scroll', handleScroll)
 })
 </script>
 
@@ -175,9 +175,7 @@ onUnmounted(() => {
 
         <!-- Вертикальный столбик шорткатов навигации -->
         <div
-            v-if="showScrollNav"
-            class="fixed bottom-18 right-5 z-30 flex flex-col items-center gap-1 p-1.5 rounded-2xl bg-[#1c2636]/95 backdrop-blur-sm border border-[#364761] shadow-xl"
-        >
+            class="fixed bottom-18 right-5 z-30 flex flex-col items-center gap-1 p-1.5 rounded-2xl bg-[#1c2636]/95 backdrop-blur-sm border border-[#364761] shadow-xl">
             <!-- В самое начало -->
             <button
                 type="button"
