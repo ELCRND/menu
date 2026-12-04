@@ -149,7 +149,7 @@ function printCard() {
                         </span>
                         <span
                             v-if="recipe.section"
-                            class=" max-w-32 truncate px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#6366f1]/15 text-[#a5b4fc] border border-[#6366f1]/35 print-tag"
+                            class=" max-w-32 truncate px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#a855f7]/15 text-[#c084fc] border border-[#a855f7]/35 print-tag"
                         >
                             {{ recipe.section }}
                         </span>
@@ -175,7 +175,7 @@ function printCard() {
                             Проверено
                         </span>
                     </div>
-                    <h2 class="text-base sm:text-lg font-semibold text-white print-title">
+                    <h2 class="text-base sm:text-2xl font-semibold text-white print-title">
                         {{ recipe.title }}
                     </h2>
                 </div>

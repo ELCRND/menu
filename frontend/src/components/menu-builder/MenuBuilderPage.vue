@@ -117,7 +117,7 @@ function confirmClearDay() {
             />
 
             <DailyNutritionBar
-                v-if="currentDiet"
+                v-if="currentDiet && currentTemplate"
                 :diet="currentDiet"
                 :actual="dailyNutrition"
                 @save-targets="saveDietTargets"
@@ -125,7 +125,10 @@ function confirmClearDay() {
         </div>
 
         <!-- Сетка приемов пищи -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div
+            v-if="currentTemplate"
+            class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
             <MealTimeCard
                 v-for="meal in mealTimes"
                 :key="meal.id"

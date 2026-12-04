@@ -11,10 +11,11 @@ const onlyFavorites = defineModel('onlyFavorites', { type: Boolean, default: fal
 const props = defineProps({
     totalCount: { type: Number, default: 0 },
     foundCount: { type: Number, default: 0 },
+    currentCols: { type: Number, default: 4 },
     sections: { type: Array, default: () => [] }
 })
 
-const emit = defineEmits(['reset'])
+const emit = defineEmits(['reset', 'columns'])
 
 const hasActiveFilters = computed(() =>
     Boolean(search.value || section.value || onlyFavorites.value)
@@ -84,6 +85,15 @@ const hasActiveFilters = computed(() =>
     <!-- Панель поиска и фильтров -->
     <div class="bg-[#1c2636] border border-[#2b394e] rounded-xl px-3 py-2 mb-3 shadow-md">
         <div class="h-8 flex flex-wrap items-center gap-3">
+            <!-- Кнопка переключения -->
+
+            <Button
+                @click="emit('columns')"
+                class="xui-btn xui-btn-slate h-full "
+            >
+                Колонок: {{ currentCols }}
+            </Button>
+
             <Button
                 :label="onlyFavorites ? 'Избранное: Вкл' : 'Избранное: Выкл'"
                 :icon="onlyFavorites ? 'pi pi-star-fill' : 'pi pi-star'"

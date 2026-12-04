@@ -64,11 +64,13 @@ const emit = defineEmits([
 
             <!-- Выбор диеты (стола) -->
             <Select
+                v-if="currentTemplate"
                 v-model="dietId"
                 :options="diets"
                 optionValue="id"
                 placeholder="Выберите стол"
                 class="w-64 h-9 xui-select"
+                :disabled="!currentTemplate"
             >
                 <template #value>
                     <span
@@ -87,8 +89,19 @@ const emit = defineEmits([
             </Select>
         </div>
 
+        <div
+            v-if="!currentTemplate"
+            class="w-full my-3 text-[#fbbf24] flex items-center gap-1.5 "
+        >
+            <i class="pi pi-info-circle "></i>
+            <span>Выберите шаблон меню.</span>
+        </div>
+
         <!-- Переключатель дней цикла и действия над днем -->
-        <div class="min-w-full">
+        <div
+            v-if="currentTemplate"
+            class="min-w-full"
+        >
             <div
                 class="w-fit text-center py-2 px-2.5 border flex flex-wrap gap-2 items-center border-[#2b394e] rounded-lg">
                 <div
@@ -129,10 +142,15 @@ const emit = defineEmits([
         </div>
 
         <Button
+            v-if="currentTemplate"
             label="Приемы пищи"
             icon="pi pi-sliders-h"
             class="xui-btn xui-btn-slate h-9 "
             @click="emit('manage-meal-times')"
+            :disabled="!currentTemplate"
         />
+
+
+
     </div>
 </template>

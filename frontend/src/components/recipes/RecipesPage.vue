@@ -23,8 +23,34 @@ const {
 const BATCH_SIZE = 36
 const visibleCount = ref(BATCH_SIZE)
 const sentinelRef = ref(null)
-const showScrollTop = ref(false)
 let observer = null
+
+// Доступные варианты колонок
+const columnOptions = [3, 2, 4]
+const STORAGE_KEY = 'grid-columns-count'
+const savedCols = Number(localStorage.getItem(STORAGE_KEY))
+
+const gridClassesMap = {
+    1: 'grid-cols-1',
+    2: 'grid-cols-1 auto-rows-[360px] sm:grid-cols-2',
+    3: 'grid-cols-1 auto-rows-[300px] sm:grid-cols-2  lg:grid-cols-3',
+    4: 'grid-cols-1 auto-rows-[278px] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+}
+
+const currentCols = ref(savedCols in gridClassesMap ? savedCols : 4)
+
+// Вычисляем итоговый класс для контейнера
+const currentGridClass = computed(() => gridClassesMap[currentCols.value])
+
+// Функция для переключения по кругу
+const toggleColumns = () => {
+    const currentIndex = columnOptions.indexOf(currentCols.value)
+    const nextIndex = (currentIndex + 1) % columnOptions.length
+    const nextValue = columnOptions[nextIndex]
+
+    currentCols.value = nextValue
+    localStorage.setItem(STORAGE_KEY, String(nextValue))
+}
 
 // Ограничиваем массив для рендера в DOM
 const visibleRecipes = computed(() => {
@@ -46,10 +72,6 @@ function showAllRecipes() {
     visibleCount.value = filteredRecipes.value.length
 }
 
-// Плавная прокрутка к началу страницы
-function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-}
 
 // Показываем панель навигации, если страница достаточно длинная для прокрутки
 const showScrollNav = ref(false)
@@ -110,7 +132,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-[#151e29] text-[#e2e8f0] font-sans antialiased no-print">
+    <div class="min-h-screen  bg-[#151e29] text-[#e2e8f0] font-sans antialiased no-print">
         <!-- Липкая шапка всегда в зоне видимости -->
         <div class="sticky -top-6 z-20 bg-[#151e29]/95 border-b border-[#2b394e]/60">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 ">
@@ -120,14 +142,19 @@ onUnmounted(() => {
                     v-model:onlyFavorites="onlyFavorites"
                     :totalCount="recipes.length"
                     :foundCount="filteredRecipes.length"
+                    :current-cols="currentCols"
                     :sections="sections"
                     @reset="resetFilters"
+                    @columns="toggleColumns"
                 />
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto p-4 sm:p-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div class="max-w-7xl mx-auto px-4 pt-40 sm:px-6 sm:pt-6 ">
+            <div
+                class="grid gap-4"
+                :class="['grid gap-4', currentGridClass]"
+            >
                 <RecipeCard
                     v-for="recipe in visibleRecipes"
                     :key="recipe.id"

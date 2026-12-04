@@ -77,6 +77,7 @@ const numberInputPt = {
                     icon="pi pi-history"
                     class="h-10 xui-btn xui-btn-slate"
                     @click="emit('copy-yesterday')"
+                    :disabled="!currentTemplate"
                 />
 
                 <Button
@@ -85,12 +86,13 @@ const numberInputPt = {
                     icon="pi pi-users"
                     class="h-10 xui-btn xui-btn-teal"
                     @click="emit('save-headcount')"
+                    :disabled="!currentTemplate"
                 />
 
                 <Button
                     :label="hasDailyData ? 'Пересчитать меню' : 'Сформировать меню'"
                     icon="pi pi-bolt"
-                    :disabled="totalPeople === 0"
+                    :disabled="totalPeople === 0 || !currentTemplate"
                     class="h-10 xui-btn xui-btn-teal"
                     @click="emit('generate')"
                 />
@@ -98,11 +100,12 @@ const numberInputPt = {
         </div>
 
         <div
-            v-if="totalPeople === 0"
-            class="my-3 text-[#fbbf24] flex items-center gap-1.5 text-xs"
+            v-if="totalPeople === 0 || !currentTemplate"
+            class="my-3 text-[#fbbf24] flex items-center gap-1.5 "
         >
-            <i class="pi pi-info-circle"></i>
-            <span>Укажите количество питающихся хотя бы по одному столу, чтобы сформировать меню.</span>
+            <i class="pi pi-info-circle "></i>
+            <span>Выберите шаблон, укажите количество питающихся, чтобы сформировать
+                меню.</span>
         </div>
 
         <!-- Сетка ввода количества человек по столам -->
