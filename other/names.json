@@ -1,242 +1,422 @@
 [
     {
-        "recipe_number": 378,
-        "ttk_code": "378",
-        "dish_name": "Котлеты или биточки рыбные",
+        "recipe_number": 470,
+        "ttk_code": "470.1",
+        "dish_name": "Запеканка картофельная или рулет картофельный",
+        "variant_note": "с мясом"
+    },
+    {
+        "recipe_number": 470,
+        "ttk_code": "470.2",
+        "dish_name": "Запеканка картофельная или рулет картофельный",
+        "variant_note": "с субпродуктами"
+    },
+    {
+        "recipe_number": 471,
+        "ttk_code": "471.1",
+        "dish_name": "Макаронник",
+        "variant_note": "с мясом"
+    },
+    {
+        "recipe_number": 471,
+        "ttk_code": "471.2",
+        "dish_name": "Макаронник",
+        "variant_note": "с субпродуктами"
+    },
+    {
+        "recipe_number": 472,
+        "ttk_code": "472",
+        "dish_name": "Мясо, запеченное с сыром",
         "variant_note": null
     },
     {
-        "recipe_number": 379,
-        "ttk_code": "379",
-        "dish_name": "Рулет из рыбы",
+        "recipe_number": 473,
+        "ttk_code": "473",
+        "dish_name": "Солянка сборная на сковороде",
         "variant_note": null
     },
     {
-        "recipe_number": 380,
-        "ttk_code": "380",
-        "dish_name": "Зразы рыбные рубленые",
-        "variant_note": null
+        "recipe_number": 474,
+        "ttk_code": "474.1",
+        "dish_name": "Котлеты натуральные, запеченные в соусе",
+        "variant_note": "из баранины"
     },
     {
-        "recipe_number": 381,
-        "ttk_code": "381",
-        "dish_name": "Тельное из рыбы",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 382,
-        "ttk_code": "382",
-        "dish_name": "Хлебцы рыбные",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 383,
-        "ttk_code": "383.1",
-        "dish_name": "Тефтели рыбные из судака",
-        "variant_note": "из судака"
-    },
-    {
-        "recipe_number": 383,
-        "ttk_code": "383.2",
-        "dish_name": "Тефтели рыбные из трески",
-        "variant_note": "из трески"
-    },
-    {
-        "recipe_number": 384,
-        "ttk_code": "384",
-        "dish_name": "Фрикадельки рыбные с томатным соусом",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 385,
-        "ttk_code": "385",
-        "dish_name": "Галки рыбные",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 386,
-        "ttk_code": "386.1",
-        "dish_name": "Консервы рыбные с гарниром №526",
-        "variant_note": "гарнир №526"
-    },
-    {
-        "recipe_number": 386,
-        "ttk_code": "386.2",
-        "dish_name": "Консервы рыбные с гарниром №532",
-        "variant_note": "гарнир №532"
-    },
-    {
-        "recipe_number": 386,
-        "ttk_code": "386.3",
-        "dish_name": "Консервы рыбные с гарниром №533",
-        "variant_note": "гарнир №533"
-    },
-    {
-        "recipe_number": 386,
-        "ttk_code": "386.4",
-        "dish_name": "Консервы рыбные с гарниром №537",
-        "variant_note": "гарнир №537"
-    },
-    {
-        "recipe_number": 387,
-        "ttk_code": "387",
-        "dish_name": "Картофельная запеканка с рыбными консервами",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 388,
-        "ttk_code": "388",
-        "dish_name": "Солянка из рыбных консервов на сковороде",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 389,
-        "ttk_code": "389",
-        "dish_name": "Крабы с рисом и соусом",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 390,
-        "ttk_code": "390",
-        "dish_name": "Морской гребешок отварной с соусом",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 391,
-        "ttk_code": "391",
-        "dish_name": "Креветки отварные натуральные",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 392,
-        "ttk_code": "392.1",
-        "dish_name": "Креветки, запеченные под сметанным соусом",
-        "variant_note": "под сметанным соусом"
-    },
-    {
-        "recipe_number": 392,
-        "ttk_code": "392.2",
-        "dish_name": "Креветки, запеченные под молочным соусом",
-        "variant_note": "под молочным соусом"
-    },
-    {
-        "recipe_number": 393,
-        "ttk_code": "393.1",
-        "dish_name": "Кальмары",
-        "variant_note": "без соуса"
-    },
-    {
-        "recipe_number": 393,
-        "ttk_code": "393.2",
-        "dish_name": "Кальмары, соус №586",
-        "variant_note": "соус №586"
-    },
-    {
-        "recipe_number": 394,
-        "ttk_code": "394",
-        "dish_name": "Трепанги тушеные с мясом",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 395,
-        "ttk_code": "395",
-        "dish_name": "Лангусты с рисом и соусом",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 396,
-        "ttk_code": "396",
-        "dish_name": "Котлеты, биточки из рыбы и крабовых палочек",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 397,
-        "ttk_code": "397",
-        "dish_name": "Зразы картофельные с фаршем из крабовых палочек",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 398,
-        "ttk_code": "398",
-        "dish_name": "Фарш из крабовых палочек",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 399,
-        "ttk_code": "399",
-        "dish_name": "Раки отварные",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 400,
-        "ttk_code": "400",
-        "dish_name": "Раки в пиве или в хлебном квасе",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 401,
-        "ttk_code": "401.1",
-        "dish_name": "Мясо отварное говядина",
-        "variant_note": "говядина"
-    },
-    {
-        "recipe_number": 401,
-        "ttk_code": "401.2",
-        "dish_name": "Мясо отварное баранина",
-        "variant_note": "баранина"
-    },
-    {
-        "recipe_number": 401,
-        "ttk_code": "401.3",
-        "dish_name": "Мясо отварное свинина",
-        "variant_note": "свинина"
-    },
-    {
-        "recipe_number": 402,
-        "ttk_code": "402",
-        "dish_name": "Баранина, козлятина отварные с овощами",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 403,
-        "ttk_code": "403",
-        "dish_name": "Язык отварной",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 404,
-        "ttk_code": "404",
-        "dish_name": "Сосиски, сардельки отварные",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 405,
-        "ttk_code": "405",
-        "dish_name": "Рулет из рубца",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 406,
-        "ttk_code": "406",
-        "dish_name": "Вымя отварное в соусе",
-        "variant_note": null
-    },
-    {
-        "recipe_number": 407,
-        "ttk_code": "407.1",
-        "dish_name": "Котлеты натуральные паровые из свинины",
-        "variant_note": "из свинины"
-    },
-    {
-        "recipe_number": 407,
-        "ttk_code": "407.2",
-        "dish_name": "Котлеты натуральные паровые из телятины",
+        "recipe_number": 474,
+        "ttk_code": "474.2",
+        "dish_name": "Котлеты натуральные, запеченные в соусе",
         "variant_note": "из телятины"
     },
     {
-        "recipe_number": 408,
-        "ttk_code": "408",
-        "dish_name": "Бешбармак по-киргизски",
+        "recipe_number": 475,
+        "ttk_code": "475.1",
+        "dish_name": "Язык с картофелем, запеченный в соусе",
+        "variant_note": "№581"
+    },
+    {
+        "recipe_number": 475,
+        "ttk_code": "475.2",
+        "dish_name": "Язык с картофелем, запеченный в соусе",
+        "variant_note": "№589"
+    },
+    {
+        "recipe_number": 475,
+        "ttk_code": "475.3",
+        "dish_name": "Язык с картофелем, запеченный в соусе",
+        "variant_note": "№590"
+    },
+    {
+        "recipe_number": 476,
+        "ttk_code": "476",
+        "dish_name": "Почки с окороком, языком и грибами, запеченные в соусе",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 477,
+        "ttk_code": "477.1",
+        "dish_name": "Фаршированные рисом и мясом",
+        "variant_note": "кабачки"
+    },
+    {
+        "recipe_number": 477,
+        "ttk_code": "477.2",
+        "dish_name": "Фаршированные рисом и мясом",
+        "variant_note": "перец"
+    },
+    {
+        "recipe_number": 477,
+        "ttk_code": "477.3",
+        "dish_name": "Фаршированные рисом и мясом",
+        "variant_note": "помидоры"
+    },
+    {
+        "recipe_number": 477,
+        "ttk_code": "477.4",
+        "dish_name": "Фаршированные рисом и мясом",
+        "variant_note": "баклажаны"
+    },
+    {
+        "recipe_number": 478,
+        "ttk_code": "478",
+        "dish_name": "Голубцы с мясом и рисом",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 479,
+        "ttk_code": "479",
+        "dish_name": "Мясо отварное консервированное",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 480,
+        "ttk_code": "480",
+        "dish_name": "Мясо тушеное консервированное",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 481,
+        "ttk_code": "481",
+        "dish_name": "Картофельная запеканка с тушеным мясом консервированным",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 482,
+        "ttk_code": "482",
+        "dish_name": "Солянка с консервированной тушеной говядиной",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 483,
+        "ttk_code": "483.1",
+        "dish_name": "Птица отварная",
+        "variant_note": "курица"
+    },
+    {
+        "recipe_number": 483,
+        "ttk_code": "483.2",
+        "dish_name": "Птица отварная",
+        "variant_note": "цыплёнок"
+    },
+    {
+        "recipe_number": 483,
+        "ttk_code": "483.3",
+        "dish_name": "Птица отварная",
+        "variant_note": "бройлер-цыплёнок"
+    },
+    {
+        "recipe_number": 483,
+        "ttk_code": "483.4",
+        "dish_name": "Птица отварная",
+        "variant_note": "индейка"
+    },
+    {
+        "recipe_number": 483,
+        "ttk_code": "483.5",
+        "dish_name": "Птица отварная",
+        "variant_note": "гусь"
+    },
+    {
+        "recipe_number": 483,
+        "ttk_code": "483.6",
+        "dish_name": "Птица отварная",
+        "variant_note": "утка"
+    },
+    {
+        "recipe_number": 483,
+        "ttk_code": "483.7",
+        "dish_name": "Кролик отварной",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 484,
+        "ttk_code": "484.1",
+        "dish_name": "Котлеты натуральные из филе птицы",
+        "variant_note": "под соусом паровым"
+    },
+    {
+        "recipe_number": 484,
+        "ttk_code": "484.2",
+        "dish_name": "Котлеты натуральные из филе птицы",
+        "variant_note": "под соусом белым с яйцом"
+    },
+    {
+        "recipe_number": 485,
+        "ttk_code": "485.1",
+        "dish_name": "Сациви",
+        "variant_note": "из курицы"
+    },
+    {
+        "recipe_number": 485,
+        "ttk_code": "485.2",
+        "dish_name": "Сациви",
+        "variant_note": "из индейки"
+    },
+    {
+        "recipe_number": 485,
+        "ttk_code": "485.3",
+        "dish_name": "Рагу",
+        "variant_note": "из птицы"
+    },
+    {
+        "recipe_number": 486,
+        "ttk_code": "486",
+        "dish_name": "Рагу из кролика",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 487,
+        "ttk_code": "487.1",
+        "dish_name": "Птица, тушеная в соусе",
+        "variant_note": "№562"
+    },
+    {
+        "recipe_number": 487,
+        "ttk_code": "487.2",
+        "dish_name": "Птица, тушеная в соусе",
+        "variant_note": "№564"
+    },
+    {
+        "recipe_number": 487,
+        "ttk_code": "487.3",
+        "dish_name": "Кролик, тушеный в соусе",
+        "variant_note": "№562"
+    },
+    {
+        "recipe_number": 487,
+        "ttk_code": "487.4",
+        "dish_name": "Кролик, тушеный в соусе",
+        "variant_note": "№564"
+    },
+    {
+        "recipe_number": 489,
+        "ttk_code": "489.1",
+        "dish_name": "Жюльен",
+        "variant_note": "из птицы с орехами"
+    },
+    {
+        "recipe_number": 489,
+        "ttk_code": "489.2",
+        "dish_name": "Жюльен",
+        "variant_note": "из филе птицы с орехами"
+    },
+    {
+        "recipe_number": 490,
+        "ttk_code": "490.1",
+        "dish_name": "Плов",
+        "variant_note": "из птицы"
+    },
+    {
+        "recipe_number": 490,
+        "ttk_code": "490.2",
+        "dish_name": "Плов",
+        "variant_note": "из кролика"
+    },
+    {
+        "recipe_number": 491,
+        "ttk_code": "491.1",
+        "dish_name": "Птица по-домашнему",
+        "variant_note": "гусь"
+    },
+    {
+        "recipe_number": 491,
+        "ttk_code": "491.2",
+        "dish_name": "Птица по-домашнему",
+        "variant_note": "утка"
+    },
+    {
+        "recipe_number": 492,
+        "ttk_code": "492",
+        "dish_name": "Чахохбили",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 493,
+        "ttk_code": "493.1",
+        "dish_name": "Птица жареная",
+        "variant_note": "курица"
+    },
+    {
+        "recipe_number": 493,
+        "ttk_code": "493.2",
+        "dish_name": "Птица жареная",
+        "variant_note": "цыпленок"
+    },
+    {
+        "recipe_number": 493,
+        "ttk_code": "493.3",
+        "dish_name": "Птица жареная",
+        "variant_note": "бройлер-цыпленок"
+    },
+    {
+        "recipe_number": 493,
+        "ttk_code": "493.4",
+        "dish_name": "Птица жареная",
+        "variant_note": "индейка"
+    },
+    {
+        "recipe_number": 493,
+        "ttk_code": "493.5",
+        "dish_name": "Птица жареная",
+        "variant_note": "утка"
+    },
+    {
+        "recipe_number": 493,
+        "ttk_code": "493.6",
+        "dish_name": "Птица жареная",
+        "variant_note": "гусь"
+    },
+    {
+        "recipe_number": 493,
+        "ttk_code": "493.7",
+        "dish_name": "Кролик жареный",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 494,
+        "ttk_code": "494.1",
+        "dish_name": "Гусь, фаршированный",
+        "variant_note": "картофелем"
+    },
+    {
+        "recipe_number": 494,
+        "ttk_code": "494.2",
+        "dish_name": "Гусь, фаршированный",
+        "variant_note": "яблоками"
+    },
+    {
+        "recipe_number": 494,
+        "ttk_code": "494.3",
+        "dish_name": "Утка, фаршированная",
+        "variant_note": "картофелем"
+    },
+    {
+        "recipe_number": 494,
+        "ttk_code": "494.4",
+        "dish_name": "Утка, фаршированная",
+        "variant_note": "яблоками"
+    },
+    {
+        "recipe_number": 495,
+        "ttk_code": "495",
+        "dish_name": "Куриная грудка фаршированная",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 496,
+        "ttk_code": "496.1",
+        "dish_name": "Котлеты натуральные",
+        "variant_note": "из филе птицы"
+    },
+    {
+        "recipe_number": 496,
+        "ttk_code": "496.2",
+        "dish_name": "Котлеты натуральные",
+        "variant_note": "из филе кролика"
+    },
+    {
+        "recipe_number": 497,
+        "ttk_code": "497",
+        "dish_name": "Котлеты по-киевски",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 498,
+        "ttk_code": "498.1",
+        "dish_name": "По-столичному",
+        "variant_note": "птица"
+    },
+    {
+        "recipe_number": 498,
+        "ttk_code": "498.2",
+        "dish_name": "По-столичному",
+        "variant_note": "кролик"
+    },
+    {
+        "recipe_number": 499,
+        "ttk_code": "499",
+        "dish_name": "Кролик на вертеле",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 500,
+        "ttk_code": "500",
+        "dish_name": "Кролик по-любительски",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 501,
+        "ttk_code": "501",
+        "dish_name": "Шашлык куриный с беконом",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 502,
+        "ttk_code": "502",
+        "dish_name": "Крылья куриные жареные",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 503,
+        "ttk_code": "503",
+        "dish_name": "Куриные окорочка фаршированные",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 504,
+        "ttk_code": "504.1",
+        "dish_name": "Жареные во фритюре",
+        "variant_note": "птица"
+    },
+    {
+        "recipe_number": 504,
+        "ttk_code": "504.2",
+        "dish_name": "Жареные во фритюре",
+        "variant_note": "кролик"
+    },
+    {
+        "recipe_number": 505,
+        "ttk_code": "505",
+        "dish_name": "Волован с птицей и грибами",
         "variant_note": null
     }
 ]

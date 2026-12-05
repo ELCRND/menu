@@ -102,9 +102,8 @@ const linkedRecipe = ref(null)
 
 function handleOpenLinkedRecipe(code) {
     const cleanCode = String(code).trim()
-    // Ищем рецепт в уже загруженном массиве recipes (приводим к строке для надежности)
     const found = recipes.value.find(
-        r => String(r.ttk_code).trim() === cleanCode
+        r => r.base_recipe_number == cleanCode
     )
 
     if (!found) {
