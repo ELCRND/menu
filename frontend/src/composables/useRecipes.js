@@ -3,7 +3,9 @@ import { ref, computed } from "vue";
 export function useRecipes() {
   const recipes = ref([]);
   const search = ref("");
-  const selectedSection = ref(null);
+  const selectedSections = ref([]);
+  const recipeFrom = ref(null);
+  const recipeTo = ref(null);
   const onlyFavorites = ref(false);
   const activeRecipe = ref(null);
 
@@ -22,24 +24,43 @@ export function useRecipes() {
     const q = search.value.toLowerCase().replace("ё", "е").trim();
 
     return recipes.value.filter((r) => {
+      // 1. Фильтр по избранному
       if (onlyFavorites.value && !r.is_favorite) return false;
-      if (selectedSection.value && r.section !== selectedSection.value)
+
+      // 2. Множественный фильтр по разделам (массив)
+      if (
+        selectedSections.value.length > 0 &&
+        !selectedSections.value.includes(r.section)
+      ) {
         return false;
+      }
+
+      // 3. Фильтр-диапазон по полю base_recipe_number
+      const hasRange = recipeFrom.value !== null || recipeTo.value !== null;
+      if (hasRange) {
+        const num = Number(r.base_recipe_number);
+        // Если у карточки нет номера или он не является числом — исключаем
+        if (!r.base_recipe_number || Number.isNaN(num)) return false;
+        if (recipeFrom.value !== null && num < recipeFrom.value) return false;
+        if (recipeTo.value !== null && num > recipeTo.value) return false;
+      }
+
+      // 4. Текстовый поиск
       if (!q) return true;
 
-      // 1. Поиск по коду ТТК ("158.1") или базовому номеру ("158")
+      // Поиск по коду ТТК ("158.1") или базовому номеру ("158")
       const ttkCode = String(r.ttk_code || "").toLowerCase();
       const baseNum = String(r.base_recipe_number || "");
       const inNum =
         ttkCode === q || ttkCode.startsWith(`${q}.`) || baseNum === q;
 
-      // 2. Поиск по названию блюда (с нормализацией ё -> е)
+      // Поиск по названию блюда (с нормализацией ё -> е)
       const inTitle = (r.title || "")
         .toLowerCase()
         .replace("ё", "е")
         .includes(q);
 
-      // 3. Поиск по составу (ингредиентам)
+      // Поиск по составу (ингредиентам)
       const inIng = r.variants?.some((v) =>
         v.ingredients?.some((i) =>
           (i.name || "").toLowerCase().replace("ё", "е").includes(q),
@@ -52,8 +73,10 @@ export function useRecipes() {
 
   function resetFilters() {
     search.value = "";
-    selectedSection.value = null;
+    selectedSections.value = [];
     onlyFavorites.value = false;
+    recipeFrom.value = null;
+    recipeTo.value = null;
   }
 
   async function toggleFavorite(recipe) {
@@ -68,7 +91,9 @@ export function useRecipes() {
   return {
     recipes,
     search,
-    selectedSection,
+    selectedSections,
+    recipeFrom,
+    recipeTo,
     onlyFavorites,
     activeRecipe,
     sections,

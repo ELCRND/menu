@@ -9,7 +9,9 @@ import RecipeDetailModal from './modals/RecipeDetailModal.vue'
 const {
     recipes,
     search,
-    selectedSection,
+    selectedSections,
+    recipeFrom,
+    recipeTo,
     onlyFavorites,
     activeRecipe,
     sections,
@@ -24,6 +26,7 @@ const BATCH_SIZE = 36
 const visibleCount = ref(BATCH_SIZE)
 const sentinelRef = ref(null)
 let observer = null
+
 
 // Доступные варианты колонок
 const columnOptions = [3, 2, 4]
@@ -138,7 +141,9 @@ onUnmounted(() => {
             <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 ">
                 <RecipesHeader
                     v-model:search="search"
-                    v-model:section="selectedSection"
+                    v-model:selectedSections="selectedSections"
+                    v-model:recipeFrom="recipeFrom"
+                    v-model:recipeTo="recipeTo"
                     v-model:onlyFavorites="onlyFavorites"
                     :totalCount="recipes.length"
                     :foundCount="filteredRecipes.length"

@@ -1,566 +1,242 @@
 [
     {
-        "recipe_number": 288,
-        "ttk_code": 288.1,
-        "dish_name": "Каша гречневая рассыпчатая с маслом",
-        "variant_note": "гречневая"
-    },
-    {
-        "recipe_number": 288,
-        "ttk_code": 288.2,
-        "dish_name": "Каша пшенная рассыпчатая с маслом",
-        "variant_note": "пшенная"
-    },
-    {
-        "recipe_number": 288,
-        "ttk_code": 288.3,
-        "dish_name": "Каша рисовая рассыпчатая с маслом",
-        "variant_note": "рисовая"
-    },
-    {
-        "recipe_number": 288,
-        "ttk_code": 288.4,
-        "dish_name": "Каша перловая рассыпчатая с маслом",
-        "variant_note": "перловая"
-    },
-    {
-        "recipe_number": 288,
-        "ttk_code": 288.5,
-        "dish_name": "Каша ячневая рассыпчатая с маслом",
-        "variant_note": "ячневая"
-    },
-    {
-        "recipe_number": 288,
-        "ttk_code": 288.6,
-        "dish_name": "Каша пшеничная рассыпчатая с маслом",
-        "variant_note": "пшеничная"
-    },
-    {
-        "recipe_number": 288,
-        "ttk_code": 288.7,
-        "dish_name": "Каша кукурузная рассыпчатая с маслом",
-        "variant_note": "кукурузная"
-    },
-    {
-        "recipe_number": 288,
-        "ttk_code": 288.8,
-        "dish_name": "Каша из саго рассыпчатая с маслом",
-        "variant_note": "из саго"
-    },
-    {
-        "recipe_number": 289,
-        "ttk_code": 289.1,
-        "dish_name": "Каша гречневая рассыпчатая с грибами и луком",
-        "variant_note": "гречневая"
-    },
-    {
-        "recipe_number": 289,
-        "ttk_code": 289.2,
-        "dish_name": "Каша пшенная рассыпчатая с грибами и луком",
-        "variant_note": "пшенная"
-    },
-    {
-        "recipe_number": 289,
-        "ttk_code": 289.3,
-        "dish_name": "Каша рисовая рассыпчатая с грибами и луком",
-        "variant_note": "рисовая"
-    },
-    {
-        "recipe_number": 289,
-        "ttk_code": 289.4,
-        "dish_name": "Каша перловая рассыпчатая с грибами и луком",
-        "variant_note": "перловая"
-    },
-    {
-        "recipe_number": 289,
-        "ttk_code": 289.5,
-        "dish_name": "Каша ячневая рассыпчатая с грибами и луком",
-        "variant_note": "ячневая"
-    },
-    {
-        "recipe_number": 289,
-        "ttk_code": 289.6,
-        "dish_name": "Каша пшеничная рассыпчатая с грибами и луком",
-        "variant_note": "пшеничная"
-    },
-    {
-        "recipe_number": 289,
-        "ttk_code": 289.7,
-        "dish_name": "Каша кукурузная рассыпчатая с грибами и луком",
-        "variant_note": "кукурузная"
-    },
-    {
-        "recipe_number": 289,
-        "ttk_code": 289.8,
-        "dish_name": "Каша рассыпчатая из саго с грибами и луком",
-        "variant_note": "из саго"
-    },
-    {
-        "recipe_number": 290,
-        "ttk_code": 290,
-        "dish_name": "Хлопья с молоком",
+        "recipe_number": 378,
+        "ttk_code": "378",
+        "dish_name": "Котлеты или биточки рыбные",
         "variant_note": null
     },
     {
-        "recipe_number": 291,
-        "ttk_code": 291.1,
-        "dish_name": "Каша гречневая рассыпчатая из концентрата с маслом",
-        "variant_note": "гречневая"
-    },
-    {
-        "recipe_number": 291,
-        "ttk_code": 291.2,
-        "dish_name": "Каша пшенная рассыпчатая из концентрата с маслом",
-        "variant_note": "пшенная"
-    },
-    {
-        "recipe_number": 291,
-        "ttk_code": 291.3,
-        "dish_name": "Каша ячневая рассыпчатая из концентрата с маслом",
-        "variant_note": "ячневая"
-    },
-    {
-        "recipe_number": 291,
-        "ttk_code": 291.4,
-        "dish_name": "Каша перловая рассыпчатая из концентрата с маслом",
-        "variant_note": "перловая"
-    },
-    {
-        "recipe_number": 291,
-        "ttk_code": 291.5,
-        "dish_name": "Каша рисовая рассыпчатая из концентрата с маслом",
-        "variant_note": "рисовая"
-    },
-    {
-        "recipe_number": 292,
-        "ttk_code": 292,
-        "dish_name": "Каша рассыпчатая пшенная с фруктами",
+        "recipe_number": 379,
+        "ttk_code": "379",
+        "dish_name": "Рулет из рыбы",
         "variant_note": null
     },
     {
-        "recipe_number": 293,
-        "ttk_code": "293.1",
-        "dish_name": "Каша вязкая рисовая с маслом",
-        "variant_note": "рисовая"
-    },
-    {
-        "recipe_number": 293,
-        "ttk_code": "293.2",
-        "dish_name": "Каша вязкая перловая с маслом",
-        "variant_note": "перловая"
-    },
-    {
-        "recipe_number": 293,
-        "ttk_code": "293.3",
-        "dish_name": "Каша вязкая ячневая с маслом",
-        "variant_note": "ячневая"
-    },
-    {
-        "recipe_number": 293,
-        "ttk_code": "293.4",
-        "dish_name": "Каша вязкая овсяная с маслом",
-        "variant_note": "овсяная"
-    },
-    {
-        "recipe_number": 293,
-        "ttk_code": "293.5",
-        "dish_name": "Каша вязкая из хлопьев овсяных «Геркулес» с маслом",
-        "variant_note": "из хлопьев овсяных «Геркулес»"
-    },
-    {
-        "recipe_number": 293,
-        "ttk_code": "293.6",
-        "dish_name": "Каша вязкая манная с маслом",
-        "variant_note": "манная"
-    },
-    {
-        "recipe_number": 293,
-        "ttk_code": "293.7",
-        "dish_name": "Каша вязкая пшеничная с маслом",
-        "variant_note": "пшеничная"
-    },
-    {
-        "recipe_number": 293,
-        "ttk_code": "293.8",
-        "dish_name": "Каша вязкая кукурузная с маслом",
-        "variant_note": "кукурузная"
-    },
-    {
-        "recipe_number": 293,
-        "ttk_code": "293.9",
-        "dish_name": "Каша вязкая из саго с маслом",
-        "variant_note": "из саго"
-    },
-    {
-        "recipe_number": 294,
-        "ttk_code": "294.1",
-        "dish_name": "Каша вязкая из пшена с тыквой",
-        "variant_note": "из пшена"
-    },
-    {
-        "recipe_number": 294,
-        "ttk_code": "294.2",
-        "dish_name": "Каша вязкая пшеничная с тыквой",
-        "variant_note": "пшеничная"
-    },
-    {
-        "recipe_number": 294,
-        "ttk_code": "294.3",
-        "dish_name": "Каша вязкая рисовая с тыквой",
-        "variant_note": "рисовая"
-    },
-    {
-        "recipe_number": 295,
-        "ttk_code": "295.1",
-        "dish_name": "Каша вязкая пшеничная с черносливом",
-        "variant_note": "пшеничная"
-    },
-    {
-        "recipe_number": 295,
-        "ttk_code": "295.2",
-        "dish_name": "Каша вязкая из пшена с черносливом",
-        "variant_note": "из пшена"
-    },
-    {
-        "recipe_number": 295,
-        "ttk_code": "295.3",
-        "dish_name": "Каша вязкая рисовая с черносливом",
-        "variant_note": "рисовая"
-    },
-    {
-        "recipe_number": 295,
-        "ttk_code": "295.4",
-        "dish_name": "Каша вязкая из хлопьев «Геркулеса» с черносливом",
-        "variant_note": "из хлопьев «Геркулеса»"
-    },
-    {
-        "recipe_number": 296,
-        "ttk_code": "296.1",
-        "dish_name": "Каша вязкая овсяная с морковью",
-        "variant_note": "овсяная"
-    },
-    {
-        "recipe_number": 296,
-        "ttk_code": "296.2",
-        "dish_name": "Каша вязкая пшеничная с морковью",
-        "variant_note": "пшеничная"
-    },
-    {
-        "recipe_number": 296,
-        "ttk_code": "296.3",
-        "dish_name": "Каша вязкая пшенная с морковью",
-        "variant_note": "пшенная"
-    },
-    {
-        "recipe_number": 297,
-        "ttk_code": "297.1",
-        "dish_name": "Каша гречневая из концентрата, вязкая",
-        "variant_note": "гречневая"
-    },
-    {
-        "recipe_number": 297,
-        "ttk_code": "297.2",
-        "dish_name": "Каша из пшенного концентрата, вязкая",
-        "variant_note": "пшенная"
-    },
-    {
-        "recipe_number": 297,
-        "ttk_code": "297.3",
-        "dish_name": "Каша ячневая из концентрата, вязкая",
-        "variant_note": "ячневая"
-    },
-    {
-        "recipe_number": 297,
-        "ttk_code": "297.4",
-        "dish_name": "Каша перловая из концентрата, вязкая",
-        "variant_note": "перловая"
-    },
-    {
-        "recipe_number": 297,
-        "ttk_code": "297.5",
-        "dish_name": "Каша рисовая из концентрата, вязкая",
-        "variant_note": "рисовая"
-    },
-    {
-        "recipe_number": 298,
-        "ttk_code": "298.1",
-        "dish_name": "Каша жидкая пшенная с маслом",
-        "variant_note": "пшенная"
-    },
-    {
-        "recipe_number": 298,
-        "ttk_code": "298.2",
-        "dish_name": "Каша жидкая рисовая с маслом",
-        "variant_note": "рисовая"
-    },
-    {
-        "recipe_number": 298,
-        "ttk_code": "298.3",
-        "dish_name": "Каша жидкая овсяная с маслом",
-        "variant_note": "овсяная"
-    },
-    {
-        "recipe_number": 298,
-        "ttk_code": "298.4",
-        "dish_name": "Каша жидкая из хлопьев овсяных «Геркулес» с маслом",
-        "variant_note": "из хлопьев овсяных «Геркулес»"
-    },
-    {
-        "recipe_number": 298,
-        "ttk_code": "298.5",
-        "dish_name": "Каша жидкая манная с маслом",
-        "variant_note": "манная"
-    },
-    {
-        "recipe_number": 298,
-        "ttk_code": "298.6",
-        "dish_name": "Каша жидкая пшеничная с маслом",
-        "variant_note": "пшеничная"
-    },
-    {
-        "recipe_number": 298,
-        "ttk_code": "298.7",
-        "dish_name": "Каша жидкая кукурузная с маслом",
-        "variant_note": "кукурузная"
-    },
-    {
-        "recipe_number": 299,
-        "ttk_code": "299.1",
-        "dish_name": "Крупеник из гречки с маслом",
-        "variant_note": "из гречки"
-    },
-    {
-        "recipe_number": 299,
-        "ttk_code": "299.2",
-        "dish_name": "Крупеник пшеничный с маслом",
-        "variant_note": "пшеничный"
-    },
-    {
-        "recipe_number": 300,
-        "ttk_code": "300",
-        "dish_name": "Запеканка рисовая с творогом и маслом",
+        "recipe_number": 380,
+        "ttk_code": "380",
+        "dish_name": "Зразы рыбные рубленые",
         "variant_note": null
     },
     {
-        "recipe_number": 301,
-        "ttk_code": "301.1",
-        "dish_name": "Запеканка манная с яблоками",
-        "variant_note": "манная"
-    },
-    {
-        "recipe_number": 301,
-        "ttk_code": "301.2",
-        "dish_name": "Запеканка рисовая с яблоками",
-        "variant_note": "рисовая"
-    },
-    {
-        "recipe_number": 301,
-        "ttk_code": "301.3",
-        "dish_name": "Запеканка пшенная с яблоками",
-        "variant_note": "пшенная"
-    },
-    {
-        "recipe_number": 302,
-        "ttk_code": "302.1",
-        "dish_name": "Пудинг манный с консервированными плодами",
-        "variant_note": "манный"
-    },
-    {
-        "recipe_number": 302,
-        "ttk_code": "302.2",
-        "dish_name": "Пудинг рисовый с консервированными плодами",
-        "variant_note": "рисовый"
-    },
-    {
-        "recipe_number": 303,
-        "ttk_code": "303.1",
-        "dish_name": "Пудинг из гречневой муки с творогом и маслом",
-        "variant_note": "из гречневой муки"
-    },
-    {
-        "recipe_number": 303,
-        "ttk_code": "303.2",
-        "dish_name": "Пудинг из гречневой и рисовой муки с творогом и маслом",
-        "variant_note": "из гречневой и рисовой муки"
-    },
-    {
-        "recipe_number": 303,
-        "ttk_code": "303.3",
-        "dish_name": "Пудинг из гречневой и овсяной муки с творогом и маслом",
-        "variant_note": "из гречневой и овсяной муки"
-    },
-    {
-        "recipe_number": 304,
-        "ttk_code": "304.1",
-        "dish_name": "Биточки или котлеты пшенные со сметаной",
-        "variant_note": "пшенные"
-    },
-    {
-        "recipe_number": 304,
-        "ttk_code": "304.2",
-        "dish_name": "Биточки или котлеты пшеничные со сметаной",
-        "variant_note": "пшеничные"
-    },
-    {
-        "recipe_number": 304,
-        "ttk_code": "304.3",
-        "dish_name": "Биточки или котлеты перловые со сметаной",
-        "variant_note": "перловые"
-    },
-    {
-        "recipe_number": 304,
-        "ttk_code": "304.4",
-        "dish_name": "Биточки или котлеты ячневые со сметаной",
-        "variant_note": "ячневые"
-    },
-    {
-        "recipe_number": 305,
-        "ttk_code": "305.1",
-        "dish_name": "Биточки или котлеты манные со сметаной",
-        "variant_note": "манные"
-    },
-    {
-        "recipe_number": 305,
-        "ttk_code": "305.2",
-        "dish_name": "Биточки или котлеты рисовые со сметаной",
-        "variant_note": "рисовые"
-    },
-    {
-        "recipe_number": 306,
-        "ttk_code": "306",
-        "dish_name": "Плов с изюмом",
+        "recipe_number": 381,
+        "ttk_code": "381",
+        "dish_name": "Тельное из рыбы",
         "variant_note": null
     },
     {
-        "recipe_number": 307,
-        "ttk_code": "307",
-        "dish_name": "Ризотто с овощами",
+        "recipe_number": 382,
+        "ttk_code": "382",
+        "dish_name": "Хлебцы рыбные",
         "variant_note": null
     },
     {
-        "recipe_number": 308,
-        "ttk_code": "308",
-        "dish_name": "Горох отварной",
+        "recipe_number": 383,
+        "ttk_code": "383.1",
+        "dish_name": "Тефтели рыбные из судака",
+        "variant_note": "из судака"
+    },
+    {
+        "recipe_number": 383,
+        "ttk_code": "383.2",
+        "dish_name": "Тефтели рыбные из трески",
+        "variant_note": "из трески"
+    },
+    {
+        "recipe_number": 384,
+        "ttk_code": "384",
+        "dish_name": "Фрикадельки рыбные с томатным соусом",
         "variant_note": null
     },
     {
-        "recipe_number": 309,
-        "ttk_code": "309.1",
-        "dish_name": "Горох отварной с копченой грудинкой",
-        "variant_note": "с копченой грудинкой"
-    },
-    {
-        "recipe_number": 309,
-        "ttk_code": "309.2",
-        "dish_name": "Горох отварной с копченой корейкой",
-        "variant_note": "с копченой корейкой"
-    },
-    {
-        "recipe_number": 310,
-        "ttk_code": "310",
-        "dish_name": "Горох с тушеной капустой",
+        "recipe_number": 385,
+        "ttk_code": "385",
+        "dish_name": "Галки рыбные",
         "variant_note": null
     },
     {
-        "recipe_number": 311,
-        "ttk_code": "311.1",
-        "dish_name": "Пюре из фасоли",
-        "variant_note": "из фасоли"
+        "recipe_number": 386,
+        "ttk_code": "386.1",
+        "dish_name": "Консервы рыбные с гарниром №526",
+        "variant_note": "гарнир №526"
     },
     {
-        "recipe_number": 311,
-        "ttk_code": "311.2",
-        "dish_name": "Пюре из гороха",
-        "variant_note": "из гороха"
+        "recipe_number": 386,
+        "ttk_code": "386.2",
+        "dish_name": "Консервы рыбные с гарниром №532",
+        "variant_note": "гарнир №532"
     },
     {
-        "recipe_number": 311,
-        "ttk_code": "311.3",
-        "dish_name": "Пюре из чечевицы",
-        "variant_note": "из чечевицы"
+        "recipe_number": 386,
+        "ttk_code": "386.3",
+        "dish_name": "Консервы рыбные с гарниром №533",
+        "variant_note": "гарнир №533"
     },
     {
-        "recipe_number": 312,
-        "ttk_code": "312.1",
-        "dish_name": "Запеканка из гороха и картофеля",
-        "variant_note": "выход 300 г"
+        "recipe_number": 386,
+        "ttk_code": "386.4",
+        "dish_name": "Консервы рыбные с гарниром №537",
+        "variant_note": "гарнир №537"
     },
     {
-        "recipe_number": 312,
-        "ttk_code": "312.2",
-        "dish_name": "Запеканка из гороха и картофеля",
-        "variant_note": "выход 255 г"
-    },
-    {
-        "recipe_number": 313,
-        "ttk_code": "313",
-        "dish_name": "Фасоль с яйцом",
+        "recipe_number": 387,
+        "ttk_code": "387",
+        "dish_name": "Картофельная запеканка с рыбными консервами",
         "variant_note": null
     },
     {
-        "recipe_number": 314,
-        "ttk_code": "314",
-        "dish_name": "Макаронные изделия отварные",
+        "recipe_number": 388,
+        "ttk_code": "388",
+        "dish_name": "Солянка из рыбных консервов на сковороде",
         "variant_note": null
     },
     {
-        "recipe_number": 315,
-        "ttk_code": "315.1",
-        "dish_name": "Макаронные изделия отварные с сыром",
-        "variant_note": "с сыром"
-    },
-    {
-        "recipe_number": 315,
-        "ttk_code": "315.2",
-        "dish_name": "Макаронные изделия отварные с брынзой",
-        "variant_note": "с брынзой"
-    },
-    {
-        "recipe_number": 315,
-        "ttk_code": "315.3",
-        "dish_name": "Макаронные изделия отварные с творогом",
-        "variant_note": "с творогом"
-    },
-    {
-        "recipe_number": 316,
-        "ttk_code": "316",
-        "dish_name": "Макаронные изделия отварные с овощами",
+        "recipe_number": 389,
+        "ttk_code": "389",
+        "dish_name": "Крабы с рисом и соусом",
         "variant_note": null
     },
     {
-        "recipe_number": 317,
-        "ttk_code": "317",
-        "dish_name": "Макаронные изделия отварные с грибами",
+        "recipe_number": 390,
+        "ttk_code": "390",
+        "dish_name": "Морской гребешок отварной с соусом",
         "variant_note": null
     },
     {
-        "recipe_number": 318,
-        "ttk_code": "318",
-        "dish_name": "Макаронные изделия с ветчиной и томатом",
+        "recipe_number": 391,
+        "ttk_code": "391",
+        "dish_name": "Креветки отварные натуральные",
         "variant_note": null
     },
     {
-        "recipe_number": 319,
-        "ttk_code": "319",
-        "dish_name": "Макароны, запеченные с сыром",
+        "recipe_number": 392,
+        "ttk_code": "392.1",
+        "dish_name": "Креветки, запеченные под сметанным соусом",
+        "variant_note": "под сметанным соусом"
+    },
+    {
+        "recipe_number": 392,
+        "ttk_code": "392.2",
+        "dish_name": "Креветки, запеченные под молочным соусом",
+        "variant_note": "под молочным соусом"
+    },
+    {
+        "recipe_number": 393,
+        "ttk_code": "393.1",
+        "dish_name": "Кальмары",
+        "variant_note": "без соуса"
+    },
+    {
+        "recipe_number": 393,
+        "ttk_code": "393.2",
+        "dish_name": "Кальмары, соус №586",
+        "variant_note": "соус №586"
+    },
+    {
+        "recipe_number": 394,
+        "ttk_code": "394",
+        "dish_name": "Трепанги тушеные с мясом",
         "variant_note": null
     },
     {
-        "recipe_number": 320,
-        "ttk_code": "320",
-        "dish_name": "Макаронник",
+        "recipe_number": 395,
+        "ttk_code": "395",
+        "dish_name": "Лангусты с рисом и соусом",
         "variant_note": null
     },
     {
-        "recipe_number": 321,
-        "ttk_code": "321.1",
-        "dish_name": "Лапшевник с творогом, маслом сливочным",
-        "variant_note": "с маслом сливочным"
+        "recipe_number": 396,
+        "ttk_code": "396",
+        "dish_name": "Котлеты, биточки из рыбы и крабовых палочек",
+        "variant_note": null
     },
     {
-        "recipe_number": 321,
-        "ttk_code": "321.2",
-        "dish_name": "Лапшевник с творогом и сметаной",
-        "variant_note": "со сметаной"
+        "recipe_number": 397,
+        "ttk_code": "397",
+        "dish_name": "Зразы картофельные с фаршем из крабовых палочек",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 398,
+        "ttk_code": "398",
+        "dish_name": "Фарш из крабовых палочек",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 399,
+        "ttk_code": "399",
+        "dish_name": "Раки отварные",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 400,
+        "ttk_code": "400",
+        "dish_name": "Раки в пиве или в хлебном квасе",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 401,
+        "ttk_code": "401.1",
+        "dish_name": "Мясо отварное говядина",
+        "variant_note": "говядина"
+    },
+    {
+        "recipe_number": 401,
+        "ttk_code": "401.2",
+        "dish_name": "Мясо отварное баранина",
+        "variant_note": "баранина"
+    },
+    {
+        "recipe_number": 401,
+        "ttk_code": "401.3",
+        "dish_name": "Мясо отварное свинина",
+        "variant_note": "свинина"
+    },
+    {
+        "recipe_number": 402,
+        "ttk_code": "402",
+        "dish_name": "Баранина, козлятина отварные с овощами",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 403,
+        "ttk_code": "403",
+        "dish_name": "Язык отварной",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 404,
+        "ttk_code": "404",
+        "dish_name": "Сосиски, сардельки отварные",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 405,
+        "ttk_code": "405",
+        "dish_name": "Рулет из рубца",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 406,
+        "ttk_code": "406",
+        "dish_name": "Вымя отварное в соусе",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 407,
+        "ttk_code": "407.1",
+        "dish_name": "Котлеты натуральные паровые из свинины",
+        "variant_note": "из свинины"
+    },
+    {
+        "recipe_number": 407,
+        "ttk_code": "407.2",
+        "dish_name": "Котлеты натуральные паровые из телятины",
+        "variant_note": "из телятины"
+    },
+    {
+        "recipe_number": 408,
+        "ttk_code": "408",
+        "dish_name": "Бешбармак по-киргизски",
+        "variant_note": null
     }
 ]
