@@ -200,6 +200,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                         str(ing["gross_weight"]),
                         float(ing["net_weight"]),
                         int(bool(ing.get("is_intermediate", False))),
+                        int(bool(ing.get("is_accompaniment", False))),
                     )
                     for ing in var.get("ingredients", [])
                     if not ing.get("is_ignored")
@@ -208,8 +209,8 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                     cur.executemany(
                         """
                         INSERT INTO ingredients (
-                            variant_id, item_order, name, gross_weight, net_weight, is_intermediate
-                        ) VALUES (?, ?, ?, ?, ?, ?);
+                            variant_id, item_order, name, gross_weight, net_weight, is_intermediate, is_accompaniment
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?);
                         """,
                         ingredients_rows,
                     )

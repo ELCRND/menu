@@ -3,12 +3,50 @@ import { ref, computed } from 'vue'
 import Dialog from 'primevue/dialog'
 import Button from 'primevue/button'
 
+import {
+    Document,
+    Packer,
+    Paragraph,
+    Table,
+    TableRow,
+    TableCell,
+    WidthType,
+    BorderStyle,
+    AlignmentType,
+    TextRun
+} from 'docx'
+import { saveAs } from 'file-saver'
+
 const recipe = defineModel('recipe', { default: null })
-const emit = defineEmits(['verified'])
+
+// Добавлено событие open-recipe на случай, если родитель управляет стеком модалок
+const emit = defineEmits(['verified', 'open-recipe'])
 
 const isConfirming = ref(false)
 
-// Сбор строк таблицы закладки сырья с учетом флага is_intermediate
+
+// Разбивает название на обычный текст и кликабельные номера ТТК (например, "Соус № 123")
+function parseNameParts(name) {
+    if (!name) return []
+    const regex = /(№\s*[0-9А-Яа-яA-Za-z/-]+)/g
+    const parts = name.split(regex)
+    return parts.filter(Boolean).map(part => {
+        const isNumber = /^№\s*[0-9А-Яа-яA-Za-z/-]+$/.test(part)
+        return {
+            text: part,
+            isNumber,
+            code: isNumber ? part.replace(/^№\s*/, '').trim() : null
+        }
+    })
+}
+
+function handleCodeClick(code) {
+    if (!code) return
+    emit('open-recipe', code)
+}
+
+
+// Сбор строк таблицы закладки сырья с учетом флагов is_intermediate и is_accompaniment
 const rows = computed(() => {
     if (!recipe.value?.variants?.length) return []
     const variants = recipe.value.variants
@@ -18,15 +56,18 @@ const rows = computed(() => {
 
     for (const v of variants) {
         for (const ing of (v.ingredients || [])) {
-            // Используем составной ключ, чтобы одноименный продукт и подытог не склеивались
             const isInter = Boolean(ing.is_intermediate)
-            const key = `${ing.name}__${isInter}`
+            const isAccomp = Boolean(ing.is_accompaniment)
+            // Составной ключ учитывает оба флага
+            const key = `${ing.name}__${isInter}__${isAccomp}`
+
             if (!seen.has(key)) {
                 seen.add(key)
                 allRows.push({
                     name: ing.name,
                     order: ing.item_order ?? ing.order ?? 999,
-                    is_intermediate: isInter
+                    is_intermediate: isInter,
+                    is_accompaniment: isAccomp
                 })
             }
         }
@@ -36,10 +77,15 @@ const rows = computed(() => {
 
     return allRows.map(row => ({
         name: row.name,
+        nameParts: parseNameParts(row.name),
         is_intermediate: row.is_intermediate,
+        is_accompaniment: row.is_accompaniment,
         cells: variants.map(v => {
             const item = (v.ingredients || []).find(
-                ing => ing.name === row.name && Boolean(ing.is_intermediate) === row.is_intermediate
+                ing =>
+                    ing.name === row.name &&
+                    Boolean(ing.is_intermediate) === row.is_intermediate &&
+                    Boolean(ing.is_accompaniment) === row.is_accompaniment
             )
             return {
                 gross: item?.gross_weight ?? '—',
@@ -59,7 +105,6 @@ const nutritionRows = computed(() => {
     const fallbackWeight = Number(fallbackNut.output_weight) || 100
 
     return variants.map(v => {
-        // Ищем точное КБЖУ для текущей колонки или берем базовое для пересчета
         const exactNut = nutList.find(n => n.variant_id === v.id)
         const baseNut = exactNut || fallbackNut
         const baseWeight = Number(baseNut.output_weight) || fallbackWeight
@@ -121,6 +166,251 @@ function close() {
 function printCard() {
     window.print()
 }
+
+async function exportToWord() {
+    if (!recipe.value) return
+
+    const variants = recipe.value.variants || []
+
+    // Строгие черные границы (0.5 pt = size: 4)
+    const borders = {
+        top: { style: BorderStyle.SINGLE, size: 4, color: '000000' },
+        bottom: { style: BorderStyle.SINGLE, size: 4, color: '000000' },
+        left: { style: BorderStyle.SINGLE, size: 4, color: '000000' },
+        right: { style: BorderStyle.SINGLE, size: 4, color: '000000' }
+    }
+
+    // Вспомогательная функция создания ячейки таблицы
+    const createCell = (text, options = {}) => {
+        return new TableCell({
+            borders,
+            columnSpan: options.colSpan || 1,
+            rowSpan: options.rowSpan || 1,
+            verticalAlign: 'center',
+            margins: { top: 80, bottom: 80, left: 120, right: 120 },
+            children: [
+                new Paragraph({
+                    alignment: options.align || AlignmentType.LEFT,
+                    children: [
+                        new TextRun({
+                            text: String(text ?? '—'),
+                            bold: options.bold || false,
+                            italics: options.italic || false,
+                            font: 'Times New Roman',
+                            size: options.fontSize || 22 // 11 pt
+                        })
+                    ]
+                })
+            ]
+        })
+    }
+
+    // Вспомогательная функция для многострочного текста (сохраняет переносы строк \n)
+    const createTextParagraphs = (text, isItalic = false) => {
+        const content = text ? String(text).trim() : '—'
+        return content.split('\n').map(
+            line =>
+                new Paragraph({
+                    alignment: AlignmentType.JUSTIFIED,
+                    spacing: { after: 100 },
+                    children: [
+                        new TextRun({
+                            text: line.trim(),
+                            italics: isItalic,
+                            font: 'Times New Roman',
+                            size: 22
+                        })
+                    ]
+                })
+        )
+    }
+
+    // 1. Шапка таблицы закладки сырья (2 строки)
+    const headerRow1 = new TableRow({
+        tableHeader: true,
+        children: [
+            createCell('Наименование сырья и продуктов', { rowSpan: 2, bold: true }),
+            ...variants.map(v =>
+                createCell(`${v.category} колонка`, {
+                    colSpan: 2,
+                    bold: true,
+                    align: AlignmentType.CENTER
+                })
+            )
+        ]
+    })
+
+    const headerRow2 = new TableRow({
+        tableHeader: true,
+        children: variants.flatMap(() => [
+            createCell('Брутто, г', { bold: true, align: AlignmentType.CENTER, fontSize: 20 }),
+            createCell('Нетто, г', { bold: true, align: AlignmentType.CENTER, fontSize: 20 })
+        ])
+    })
+
+    // 2. Строки ингредиентов
+    const bodyRows = rows.value.map(row => {
+        const prefix = row.is_intermediate ? '   ' : ''
+        return new TableRow({
+            children: [
+                createCell(`${prefix}${row.name}`, { italic: row.is_intermediate }),
+                ...row.cells.flatMap(cell => [
+                    createCell(cell.gross, { align: AlignmentType.CENTER }),
+                    createCell(cell.net, { align: AlignmentType.CENTER })
+                ])
+            ]
+        })
+    })
+
+    // 3. Строка "Выход"
+    const outputRow = new TableRow({
+        children: [
+            createCell('Выход', { bold: true }),
+            ...variants.flatMap(v => [
+                createCell('—', { align: AlignmentType.CENTER }),
+                createCell(v.output_weight, { bold: true, align: AlignmentType.CENTER })
+            ])
+        ]
+    })
+
+    const ingredientsTable = new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        rows: [headerRow1, headerRow2, ...bodyRows, outputRow]
+    })
+
+    // Сборка элементов документа
+    const docChildren = [
+        new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { after: 120 },
+            children: [
+                new TextRun({
+                    text: `ТЕХНИКО-ТЕХНОЛОГИЧЕСКАЯ КАРТА № ${recipe.value.ttk_code}`,
+                    bold: true,
+                    font: 'Times New Roman',
+                    size: 22
+                })
+            ]
+        }),
+        new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { after: 240 },
+            children: [
+                new TextRun({
+                    text: recipe.value.title,
+                    bold: true,
+                    font: 'Times New Roman',
+                    size: 28
+                })
+            ]
+        }),
+        ingredientsTable
+    ]
+
+    // 4. Примечания / сноски (если заполнены)
+    if (recipe.value.footnotes) {
+        docChildren.push(
+            new Paragraph({ spacing: { before: 150 } }),
+            ...createTextParagraphs(recipe.value.footnotes, true)
+        )
+    }
+
+    // 5. Технология приготовления
+    docChildren.push(
+        new Paragraph({
+            spacing: { before: 240, after: 100 },
+            children: [
+                new TextRun({
+                    text: 'Технология приготовления:',
+                    bold: true,
+                    font: 'Times New Roman',
+                    size: 22
+                })
+            ]
+        }),
+        ...createTextParagraphs(recipe.value.technology)
+    )
+
+    // 6. Требования к качеству
+    docChildren.push(
+        new Paragraph({
+            spacing: { before: 200, after: 100 },
+            children: [
+                new TextRun({
+                    text: 'Требования к качеству:',
+                    bold: true,
+                    font: 'Times New Roman',
+                    size: 22
+                })
+            ]
+        }),
+        ...createTextParagraphs(recipe.value.quality_requirements)
+    )
+
+    // 7. Таблица КБЖУ (если есть)
+    if (nutritionRows.value.length) {
+        docChildren.push(
+            new Paragraph({
+                spacing: { before: 240, after: 120 },
+                children: [
+                    new TextRun({
+                        text: 'Пищевая и энергетическая ценность (на выход блюда):',
+                        bold: true,
+                        font: 'Times New Roman',
+                        size: 22
+                    })
+                ]
+            })
+        )
+
+        const nutHeader = new TableRow({
+            tableHeader: true,
+            children: ['Колонка', 'Выход', 'Белки', 'Жиры', 'Углеводы', 'Ккал'].map(title =>
+                createCell(title, { bold: true, align: AlignmentType.CENTER })
+            )
+        })
+
+        const nutBody = nutritionRows.value.map(
+            n =>
+                new TableRow({
+                    children: [
+                        createCell(`${n.category} колонка`, { align: AlignmentType.CENTER }),
+                        createCell(n.output_weight, { align: AlignmentType.CENTER }),
+                        createCell(n.proteins_total, { align: AlignmentType.CENTER }),
+                        createCell(n.fats_total, { align: AlignmentType.CENTER }),
+                        createCell(n.carbs_total, { align: AlignmentType.CENTER }),
+                        createCell(n.calories, { bold: true, align: AlignmentType.CENTER })
+                    ]
+                })
+        )
+
+        docChildren.push(
+            new Table({
+                width: { size: 100, type: WidthType.PERCENTAGE },
+                rows: [nutHeader, ...nutBody]
+            })
+        )
+    }
+
+    const doc = new Document({
+        sections: [
+            {
+                properties: {
+                    page: {
+                        margin: { top: 850, bottom: 850, left: 1134, right: 850 } // Поля по ГОСТ (1.5 см, слева 2 см)
+                    }
+                },
+                children: docChildren
+            }
+        ]
+    })
+
+    const blob = await Packer.toBlob(doc)
+    // Очистка имени файла от запрещенных символов (/, \, :, * и т.д.)
+    const safeTitle = String(recipe.value.title || 'Рецепт').replace(/[\\/:*?"<>|]/g, '_')
+    saveAs(blob, `ТТК_${recipe.value.ttk_code}_${safeTitle}.docx`)
+}
+
 </script>
 
 <template>
@@ -138,10 +428,9 @@ function printCard() {
             class="bg-[#1c2636] text-[#e2e8f0]"
         >
             <!-- Шапка модального окна -->
-            <div
-                class="flex flex-wrap items-start justify-between gap-4 border-b border-[#2b394e] px-6 py-4 bg-[#182130] print-header">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <div class=" gap-4 border-b border-[#2b394e] px-6 py-4 bg-[#182130] print-header">
+                <div class="flex ">
+                    <div class="flex h-fit flex-wrap gap-1.5">
                         <span
                             class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#10a37f]/15 text-[#13b890] border border-[#10a37f]/35 print-tag"
                         >
@@ -149,12 +438,12 @@ function printCard() {
                         </span>
                         <span
                             v-if="recipe.section"
-                            class=" max-w-32 truncate px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#a855f7]/15 text-[#c084fc] border border-[#a855f7]/35 print-tag"
+                            class="max-w-32 truncate px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#a855f7]/15 text-[#c084fc] border border-[#a855f7]/35 print-tag"
                         >
                             {{ recipe.section }}
                         </span>
                         <span
-                            class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#222e42] text-[#94a3b8] border border-[#364761] no-print"
+                            class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#10a37f]/15 text-[#13b890] border border-[#10a37f]/35 no-print"
                         >
                             Колонок: {{ recipe.variants?.length || 0 }}
                         </span>
@@ -167,6 +456,7 @@ function printCard() {
                             <i class="pi pi-exclamation-triangle text-[11px]"></i>
                             Не проверено
                         </span>
+
                         <span
                             v-else
                             class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#10a37f]/15 text-[#13b890] border border-[#10a37f]/35 flex items-center gap-1.5 no-print"
@@ -175,28 +465,41 @@ function printCard() {
                             Проверено
                         </span>
                     </div>
-                    <h2 class="text-base sm:text-2xl font-semibold text-white print-title">
-                        {{ recipe.title }}
-                    </h2>
+
+                    <div class="h-10 ml-auto flex items-center gap-3 no-print shrink-0">
+                        <Button
+                            label="В Word"
+                            icon="pi pi-file-word"
+                            class="h-full xui-btn xui-btn-teal"
+                            @click="exportToWord"
+                        />
+
+                        <Button
+                            label="Печать ТТК"
+                            icon="pi pi-print"
+                            class="h-full xui-btn xui-btn-teal"
+                            @click="printCard"
+                        />
+                        <button
+                            type="button"
+                            @click="close"
+                            class="px-3 h-full rounded-lg bg-[#222e42] hover:bg-[#ef4444]/20 border border-[#364761] hover:border-[#ef4444]/50 text-[#cbd5e1] hover:text-[#f87171] text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
+                        >
+                            <i class="pi pi-times text-xs"></i>
+                            <span>Закрыть</span>
+                        </button>
+                    </div>
+
+
                 </div>
 
-                <div class="h-10 flex items-center gap-3 no-print shrink-0">
-                    <Button
-                        label="Печать ТТК"
-                        icon="pi pi-print"
-                        class="h-full xui-btn xui-btn-teal"
-                        @click="printCard"
-                    />
-                    <button
-                        type="button"
-                        @click="close"
-                        class="px-3 h-full rounded-lg bg-[#222e42] hover:bg-[#ef4444]/20 border border-[#364761] hover:border-[#ef4444]/50 text-[#cbd5e1] hover:text-[#f87171] text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
-                    >
-                        <i class="pi pi-times text-xs"></i>
-                        <span>Закрыть</span>
-                    </button>
-                </div>
+                <h2 class="mt-6 text-base sm:text-2xl font-semibold text-white print-title">
+                    {{ recipe.title }}
+                </h2>
             </div>
+
+
+
 
             <!-- Предупреждающий баннер для непроверенной ТТК -->
             <div
@@ -272,14 +575,45 @@ function printCard() {
                             <tr
                                 v-for="(row, rIdx) in rows"
                                 :key="rIdx"
-                                :class="row.is_intermediate
-                                    ? 'bg-[#192334] font-semibold border-y border-[#364761]'
-                                    : 'hover:bg-[#1c2636] transition-colors'"
+                                :class="[
+                                    row.is_accompaniment
+                                        ? ''
+                                        : row.is_intermediate
+                                            ? 'italic '
+                                            : '',
+                                    row.is_intermediate ? 'text-[#888888]' : '',
+                                    ''
+                                ]"
+                                class="hover:bg-[#1c2636] transition-colors"
                             >
-                                <td class="border border-[#2b394e] px-3.5 py-2 print-border">
+                                <td
+                                    class="border border-[#2b394e] px-3.5 py-2 print-border"
+                                    :class="row.is_accompaniment ? '' : ''"
+                                >
                                     <div class="flex items-center justify-between gap-2">
-                                        <span :class="row.is_intermediate ? 'text-[#e2e8f0] pl-2' : 'text-white'">
-                                            {{ row.name }}
+                                        <span :class="[
+                                            row.is_intermediate ? 'pl-2' : '',
+                                            row.is_accompaniment
+                                                ? 'text-[#34d399]/80 print-text'
+                                                : row.is_intermediate
+                                                    ? ''
+                                                    : ''
+                                        ]">
+                                            <template
+                                                v-for="(part, pIdx) in row.nameParts"
+                                                :key="pIdx"
+                                            >
+                                                <button
+                                                    v-if="part.isNumber"
+                                                    type="button"
+                                                    @click.stop="handleCodeClick(part.code)"
+                                                    title="Открыть связанную ТТК"
+                                                    class="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded bg-[#10a37f]/20 hover:bg-[#10a37f]/35 text-[#34d399] border border-[#10a37f]/45 font-mono text-[11px] cursor-pointer print-tag transition-colors"
+                                                >
+                                                    {{ part.text }}
+                                                </button>
+                                                <span v-else>{{ part.text }}</span>
+                                            </template>
                                         </span>
                                     </div>
                                 </td>
@@ -288,18 +622,24 @@ function printCard() {
                                     :key="cIdx"
                                 >
                                     <td
-                                        class="border border-[#2b394e] px-2 py-2 text-center font-mono print-border print-text"
-                                        :class="row.is_intermediate ? 'text-[#64748b]' : 'text-[#94a3b8]'"
+                                        class="border border-[#2b394e] px-2 py-2 text-center font-mono print-border print-text text-[#94a3b8]"
+                                        :class="row.is_accompaniment
+                                            ? ''
+                                            : row.is_intermediate
+                                                ? 'text-[#64748b]'
+                                                : ''"
                                     >
                                         {{ cell.gross }}
                                     </td>
                                     <td
                                         class="border border-[#2b394e] px-2 py-2 text-center font-mono text-white print-border print-text">
                                         <span
-                                            class="px-2 py-0.5 rounded print-tag"
-                                            :class="row.is_intermediate
-                                                ? 'bg-[#6366f1]/15 text-[#a4b5fc] border border-[#6366f1]/40'
-                                                : 'bg-[#222e42] border border-[#364761]/60'"
+                                            class="px-2 py-0.5 rounded print-tag bg-[#222e42] border border-[#364761]/60"
+                                            :class="row.is_accompaniment
+                                                ? ''
+                                                : row.is_intermediate
+                                                    ? 'text-[#888] bg-transparent'
+                                                    : ''"
                                         >
                                             {{ cell.net }}
                                         </span>
@@ -369,9 +709,6 @@ function printCard() {
                         </div>
                     </div>
                 </div>
-
-
-
 
                 <!-- Таблица КБЖУ (рассчитанная для каждой колонки) -->
                 <div v-if="nutritionRows.length">

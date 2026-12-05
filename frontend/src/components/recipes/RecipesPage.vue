@@ -98,16 +98,23 @@ function scrollToRatio(ratio) {
     })
 }
 
-// Вычисляем текущую позицию скролла и видимость панели
-// function handleScroll() {
-//     const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-//     showScrollNav.value = maxScroll > 300
+const linkedRecipe = ref(null)
 
-//     if (maxScroll > 0) {
-//         scrollPercent.value = Math.round((window.scrollY / maxScroll) * 100)
-//     }
-// }
+function handleOpenLinkedRecipe(code) {
+    const cleanCode = String(code).trim()
+    // Ищем рецепт в уже загруженном массиве recipes (приводим к строке для надежности)
+    const found = recipes.value.find(
+        r => String(r.ttk_code).trim() === cleanCode
+    )
 
+    if (!found) {
+        alert(`Рецепт с номером ТТК № ${cleanCode} не найден.`)
+        return
+    }
+
+    // Открываем поверх текущей модалки
+    linkedRecipe.value = found
+}
 
 onMounted(() => {
     loadRecipes()
@@ -235,7 +242,17 @@ onUnmounted(() => {
 
     </div>
 
-    <RecipeDetailModal v-model:recipe="activeRecipe" />
+    <!-- Основное модальное окно -->
+    <RecipeDetailModal
+        v-model:recipe="activeRecipe"
+        @open-recipe="handleOpenLinkedRecipe"
+    />
+
+    <!-- Второе модальное окно (открывается поверх первого при клике на № ТТК) -->
+    <RecipeDetailModal
+        v-model:recipe="linkedRecipe"
+        @open-recipe="handleOpenLinkedRecipe"
+    />
 </template>
 
 <style scoped>

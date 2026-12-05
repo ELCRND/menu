@@ -12,6 +12,8 @@
     "@primeicons/vue": "^8.0.2",
     "@primeuix/themes": "^3.1.1",
     "@tailwindcss/vite": "^4.3.5",
+    "docx": "^9.16.2",
+    "file-saver": "^2.0.5",
     "pinia": "^4.0.3",
     "primeicons": "^8.0.2",
     "primevue": "^5.0.5",
