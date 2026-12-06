@@ -61,7 +61,6 @@ const emit = defineEmits(['select', 'toggle-favorite'])
         </div>
 
         <div>
-            <!-- Единый ряд тегов одинаковой высоты (h-6) -->
             <div class="flex flex-wrap items-center gap-1.5 my-3">
                 <span
                     v-if="recipe.section"
@@ -74,7 +73,7 @@ const emit = defineEmits(['select', 'toggle-favorite'])
                 <span
                     v-if="recipe.variants?.length"
                     :title="`Выход: ${recipe.variants[recipe.variants.length - 1]?.output_weight} г`"
-                    class="py-0.5 px-2.5 rounded-full text-[11px] @[360px]:text-[12px] @[450px]:text-[13px] font-mono bg-[#6366f1]/15 text-[#a5b4fc] border border-[#6366f1]/35 inline-flex items-center gap-1  "
+                    class="py-0.5 px-2.5 rounded-full text-[11px] @[360px]:text-[12px] @[450px]:text-[13px] font-mono bg-[#6366f1]/15 text-[#bbc3eb] border border-[#6366f1]/55 inline-flex items-center gap-1  "
                 >
                     <i class="pi pi-box text-[10px] shrink-0"></i>
                     <span class="truncate">{{ recipe.variants[recipe.variants.length - 1]?.output_weight }} г</span>

@@ -1,0 +1,104 @@
+{
+    "base_recipe_number": 297,
+    "ttk_code": "297.4",
+    "section": "Каши",
+    "title": "Каша перловая из концентрата, вязкая",
+    "footnotes": null,
+    "technology": "Брикеты концентрата каши разминают до исчезновения комочков, заливают холодной водой и доводят до кипения при помешивании, после чего варят при слабом нагревании в плотно закрытой посуде до тех пор, пока крупа не набухнет полностью. Кашу отпускают с жиром или посыпают сахаром.",
+    "quality_requirements": "Внешний вид – зерна крупы полностью набухшие и разварившиеся, каша положена горкой, сохраняет форму. Вкус, запах и цвет – характерные для каши из крупы данного вида, не допускается привкус подгоревшей каши. Консистенция – однородная, вязкая.",
+    "variants": [
+        {
+            "category": "I",
+            "output_weight": 360.0,
+            "ingredients": [
+                {
+                    "order": 1,
+                    "name": "Перловая каша (концентрат)",
+                    "gross_weight": "100",
+                    "net_weight": 100
+                },
+                {
+                    "order": 2,
+                    "name": "Вода",
+                    "gross_weight": "280",
+                    "net_weight": 280
+                },
+                {
+                    "order": 3,
+                    "name": "Масса каши",
+                    "gross_weight": "-",
+                    "net_weight": 350,
+                    "is_intermediate": true
+                },
+                {
+                    "order": 4,
+                    "name": "Маргарин столовый или масло сливочное",
+                    "gross_weight": "10",
+                    "net_weight": 10
+                }
+            ]
+        },
+        {
+            "category": "II",
+            "output_weight": 360.0,
+            "ingredients": [
+                {
+                    "order": 1,
+                    "name": "Перловая каша (концентрат)",
+                    "gross_weight": "100",
+                    "net_weight": 100
+                },
+                {
+                    "order": 2,
+                    "name": "Вода",
+                    "gross_weight": "280",
+                    "net_weight": 280
+                },
+                {
+                    "order": 3,
+                    "name": "Масса каши",
+                    "gross_weight": "-",
+                    "net_weight": 350,
+                    "is_intermediate": true
+                },
+                {
+                    "order": 4,
+                    "name": "Маргарин столовый или масло сливочное",
+                    "gross_weight": "10",
+                    "net_weight": 10
+                }
+            ]
+        },
+        {
+            "category": "III",
+            "output_weight": 360.0,
+            "ingredients": [
+                {
+                    "order": 1,
+                    "name": "Перловая каша (концентрат)",
+                    "gross_weight": "100",
+                    "net_weight": 100
+                },
+                {
+                    "order": 2,
+                    "name": "Вода",
+                    "gross_weight": "280",
+                    "net_weight": 280
+                },
+                {
+                    "order": 3,
+                    "name": "Масса каши",
+                    "gross_weight": "-",
+                    "net_weight": 350,
+                    "is_intermediate": true
+                },
+                {
+                    "order": 4,
+                    "name": "Маргарин столовый или масло сливочное",
+                    "gross_weight": "10",
+                    "net_weight": 10
+                }
+            ]
+        }
+    ]
+}

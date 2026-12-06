@@ -48,8 +48,10 @@ CREATE TABLE IF NOT EXISTS ingredients (
     variant_id INTEGER NOT NULL REFERENCES recipe_variants(id) ON DELETE CASCADE,
     item_order INTEGER NOT NULL,
     name TEXT NOT NULL,
-    gross_weight TEXT NOT NULL,
-    net_weight REAL NOT NULL
+    gross_weight REAL NOT NULL,
+    net_weight REAL NOT NULL,
+    is_intermediate INTEGER NOT NULL DEFAULT 0,
+    is_accompaniment INTEGER NOT NULL DEFAULT 0
 );
 
 -- 5. Таблица КБЖУ
