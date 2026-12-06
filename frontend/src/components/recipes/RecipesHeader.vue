@@ -46,6 +46,17 @@ const hasActiveFilters = computed(() =>
         onlyFavorites.value
     )
 )
+
+const sectionSearch = ref('')
+
+const filteredSections = computed(() => {
+    const q = sectionSearch.value.toLowerCase().replace(/ё/g, 'е').trim()
+    if (!q) return props.sections
+
+    return props.sections.filter((item) =>
+        item.toLowerCase().replace(/ё/g, 'е').includes(q)
+    )
+})
 </script>
 
 <template>
@@ -116,24 +127,46 @@ const hasActiveFilters = computed(() =>
     <!-- Всплывающая панель с плитками разделов -->
     <Popover
         ref="sectionPopover"
-        class="!bg-[#1c2636] !border-[#2b394e] !rounded-xl shadow-2xl "
+        @hide="sectionSearch = ''"
+        class="!bg-[#1c2636] !border-[#2b394e] !rounded-xl shadow-2xl"
     >
-        <div class="p-2 w-80 sm:w-160 ">
+        <div class="p-2 w-80 sm:w-160">
             <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-[#2b394e]">
                 <span class="text-[14px] font-medium text-[#13b890]">Выберите разделы</span>
-                <button
+                <Button
                     v-if="selectedSections.length"
                     @click="selectedSections = []"
-                    class="text-[11px] text-[#13b890] hover:underline cursor-pointer"
+                    class="h-6 text-xs px-2.5 xui-btn xui-btn-danger  cursor-pointer"
                 >
                     Очистить выбор
                 </button>
             </div>
 
-            <!-- Сетка плиток -->
-            <div class="flex flex-wrap gap-1.5 max-h-64 overflow-y-auto pr-1">
+            <!-- Строка поиска по разделам -->
+            <div class="relative mb-2.5 h-8">
+                <i class="pi pi-search absolute left-3 top-1/2 -translate-y-1/2 text-[#8a99ad] text-xs z-10"></i>
+                <InputText
+                    v-model="sectionSearch"
+                    placeholder="Найти раздел..."
+                    class="w-full h-full !pl-8 !pr-7 !py-1 text-xs xui-input"
+                />
                 <button
-                    v-for="item in sections"
+                    v-if="sectionSearch"
+                    type="button"
+                    @click="sectionSearch = ''"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8a99ad] hover:text-white cursor-pointer"
+                >
+                    <i class="pi pi-times text-[11px]"></i>
+                </button>
+            </div>
+
+            <!-- Сетка плиток -->
+            <div
+                v-if="filteredSections.length"
+                class="flex flex-wrap gap-1.5 max-h-64 overflow-y-auto pr-1"
+            >
+                <button
+                    v-for="item in filteredSections"
                     :key="item"
                     type="button"
                     @click="toggleSection(item)"
@@ -152,8 +185,17 @@ const hasActiveFilters = computed(() =>
                     ></i>
                 </button>
             </div>
+
+            <!-- Заглушка, если ничего не найдено -->
+            <div
+                v-else
+                class="py-6 text-center text-xs text-[#8a99ad]"
+            >
+                Разделы не найдены
+            </div>
         </div>
     </Popover>
+
 
 
 

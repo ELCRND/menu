@@ -1,422 +1,392 @@
 [
     {
-        "recipe_number": 470,
-        "ttk_code": "470.1",
-        "dish_name": "Запеканка картофельная или рулет картофельный",
-        "variant_note": "с мясом"
-    },
-    {
-        "recipe_number": 470,
-        "ttk_code": "470.2",
-        "dish_name": "Запеканка картофельная или рулет картофельный",
-        "variant_note": "с субпродуктами"
-    },
-    {
-        "recipe_number": 471,
-        "ttk_code": "471.1",
-        "dish_name": "Макаронник",
-        "variant_note": "с мясом"
-    },
-    {
-        "recipe_number": 471,
-        "ttk_code": "471.2",
-        "dish_name": "Макаронник",
-        "variant_note": "с субпродуктами"
-    },
-    {
-        "recipe_number": 472,
-        "ttk_code": "472",
-        "dish_name": "Мясо, запеченное с сыром",
+        "recipe_number": 603,
+        "ttk_code": 603,
+        "dish_name": "Соус майонез",
         "variant_note": null
     },
     {
-        "recipe_number": 473,
-        "ttk_code": "473",
-        "dish_name": "Солянка сборная на сковороде",
+        "recipe_number": 604,
+        "ttk_code": 604,
+        "dish_name": "Соус майонез со сметаной",
         "variant_note": null
     },
     {
-        "recipe_number": 474,
-        "ttk_code": "474.1",
-        "dish_name": "Котлеты натуральные, запеченные в соусе",
-        "variant_note": "из баранины"
-    },
-    {
-        "recipe_number": 474,
-        "ttk_code": "474.2",
-        "dish_name": "Котлеты натуральные, запеченные в соусе",
-        "variant_note": "из телятины"
-    },
-    {
-        "recipe_number": 475,
-        "ttk_code": "475.1",
-        "dish_name": "Язык с картофелем, запеченный в соусе",
-        "variant_note": "№581"
-    },
-    {
-        "recipe_number": 475,
-        "ttk_code": "475.2",
-        "dish_name": "Язык с картофелем, запеченный в соусе",
-        "variant_note": "№589"
-    },
-    {
-        "recipe_number": 475,
-        "ttk_code": "475.3",
-        "dish_name": "Язык с картофелем, запеченный в соусе",
-        "variant_note": "№590"
-    },
-    {
-        "recipe_number": 476,
-        "ttk_code": "476",
-        "dish_name": "Почки с окороком, языком и грибами, запеченные в соусе",
+        "recipe_number": 605,
+        "ttk_code": 605,
+        "dish_name": "Соус майонез с желе",
         "variant_note": null
     },
     {
-        "recipe_number": 477,
-        "ttk_code": "477.1",
-        "dish_name": "Фаршированные рисом и мясом",
-        "variant_note": "кабачки"
-    },
-    {
-        "recipe_number": 477,
-        "ttk_code": "477.2",
-        "dish_name": "Фаршированные рисом и мясом",
-        "variant_note": "перец"
-    },
-    {
-        "recipe_number": 477,
-        "ttk_code": "477.3",
-        "dish_name": "Фаршированные рисом и мясом",
-        "variant_note": "помидоры"
-    },
-    {
-        "recipe_number": 477,
-        "ttk_code": "477.4",
-        "dish_name": "Фаршированные рисом и мясом",
-        "variant_note": "баклажаны"
-    },
-    {
-        "recipe_number": 478,
-        "ttk_code": "478",
-        "dish_name": "Голубцы с мясом и рисом",
+        "recipe_number": 606,
+        "ttk_code": 606,
+        "dish_name": "Соус «Цезарь»",
         "variant_note": null
     },
     {
-        "recipe_number": 479,
-        "ttk_code": "479",
-        "dish_name": "Мясо отварное консервированное",
+        "recipe_number": 607,
+        "ttk_code": 607,
+        "dish_name": "Соус «Пикантный»",
         "variant_note": null
     },
     {
-        "recipe_number": 480,
-        "ttk_code": "480",
-        "dish_name": "Мясо тушеное консервированное",
+        "recipe_number": 608,
+        "ttk_code": 608,
+        "dish_name": "Соус-хрен",
         "variant_note": null
     },
     {
-        "recipe_number": 481,
-        "ttk_code": "481",
-        "dish_name": "Картофельная запеканка с тушеным мясом консервированным",
+        "recipe_number": 609,
+        "ttk_code": 609,
+        "dish_name": "Маринад овощной с томатом",
         "variant_note": null
     },
     {
-        "recipe_number": 482,
-        "ttk_code": "482",
-        "dish_name": "Солянка с консервированной тушеной говядиной",
+        "recipe_number": 610,
+        "ttk_code": 610,
+        "dish_name": "Маринад овощной со свеклой",
         "variant_note": null
     },
     {
-        "recipe_number": 483,
-        "ttk_code": "483.1",
-        "dish_name": "Птица отварная",
-        "variant_note": "курица"
-    },
-    {
-        "recipe_number": 483,
-        "ttk_code": "483.2",
-        "dish_name": "Птица отварная",
-        "variant_note": "цыплёнок"
-    },
-    {
-        "recipe_number": 483,
-        "ttk_code": "483.3",
-        "dish_name": "Птица отварная",
-        "variant_note": "бройлер-цыплёнок"
-    },
-    {
-        "recipe_number": 483,
-        "ttk_code": "483.4",
-        "dish_name": "Птица отварная",
-        "variant_note": "индейка"
-    },
-    {
-        "recipe_number": 483,
-        "ttk_code": "483.5",
-        "dish_name": "Птица отварная",
-        "variant_note": "гусь"
-    },
-    {
-        "recipe_number": 483,
-        "ttk_code": "483.6",
-        "dish_name": "Птица отварная",
-        "variant_note": "утка"
-    },
-    {
-        "recipe_number": 483,
-        "ttk_code": "483.7",
-        "dish_name": "Кролик отварной",
+        "recipe_number": 611,
+        "ttk_code": 611,
+        "dish_name": "Заправка горчичная",
         "variant_note": null
     },
     {
-        "recipe_number": 484,
-        "ttk_code": "484.1",
-        "dish_name": "Котлеты натуральные из филе птицы",
-        "variant_note": "под соусом паровым"
+        "recipe_number": 612,
+        "ttk_code": "612.1",
+        "dish_name": "Желе мясное",
+        "variant_note": "мясное"
     },
     {
-        "recipe_number": 484,
-        "ttk_code": "484.2",
-        "dish_name": "Котлеты натуральные из филе птицы",
-        "variant_note": "под соусом белым с яйцом"
+        "recipe_number": 612,
+        "ttk_code": "612.2",
+        "dish_name": "Желе рыбное",
+        "variant_note": "рыбное"
     },
     {
-        "recipe_number": 485,
-        "ttk_code": "485.1",
-        "dish_name": "Сациви",
-        "variant_note": "из курицы"
-    },
-    {
-        "recipe_number": 485,
-        "ttk_code": "485.2",
-        "dish_name": "Сациви",
-        "variant_note": "из индейки"
-    },
-    {
-        "recipe_number": 485,
-        "ttk_code": "485.3",
-        "dish_name": "Рагу",
-        "variant_note": "из птицы"
-    },
-    {
-        "recipe_number": 486,
-        "ttk_code": "486",
-        "dish_name": "Рагу из кролика",
+        "recipe_number": 613,
+        "ttk_code": 613,
+        "dish_name": "Соус шоколадный",
         "variant_note": null
     },
     {
-        "recipe_number": 487,
-        "ttk_code": "487.1",
-        "dish_name": "Птица, тушеная в соусе",
-        "variant_note": "№562"
-    },
-    {
-        "recipe_number": 487,
-        "ttk_code": "487.2",
-        "dish_name": "Птица, тушеная в соусе",
-        "variant_note": "№564"
-    },
-    {
-        "recipe_number": 487,
-        "ttk_code": "487.3",
-        "dish_name": "Кролик, тушеный в соусе",
-        "variant_note": "№562"
-    },
-    {
-        "recipe_number": 487,
-        "ttk_code": "487.4",
-        "dish_name": "Кролик, тушеный в соусе",
-        "variant_note": "№564"
-    },
-    {
-        "recipe_number": 489,
-        "ttk_code": "489.1",
-        "dish_name": "Жюльен",
-        "variant_note": "из птицы с орехами"
-    },
-    {
-        "recipe_number": 489,
-        "ttk_code": "489.2",
-        "dish_name": "Жюльен",
-        "variant_note": "из филе птицы с орехами"
-    },
-    {
-        "recipe_number": 490,
-        "ttk_code": "490.1",
-        "dish_name": "Плов",
-        "variant_note": "из птицы"
-    },
-    {
-        "recipe_number": 490,
-        "ttk_code": "490.2",
-        "dish_name": "Плов",
-        "variant_note": "из кролика"
-    },
-    {
-        "recipe_number": 491,
-        "ttk_code": "491.1",
-        "dish_name": "Птица по-домашнему",
-        "variant_note": "гусь"
-    },
-    {
-        "recipe_number": 491,
-        "ttk_code": "491.2",
-        "dish_name": "Птица по-домашнему",
-        "variant_note": "утка"
-    },
-    {
-        "recipe_number": 492,
-        "ttk_code": "492",
-        "dish_name": "Чахохбили",
+        "recipe_number": 614,
+        "ttk_code": 614,
+        "dish_name": "Соус ореховый (миндальный)",
         "variant_note": null
     },
     {
-        "recipe_number": 493,
-        "ttk_code": "493.1",
-        "dish_name": "Птица жареная",
-        "variant_note": "курица"
+        "recipe_number": 615,
+        "ttk_code": "615.1",
+        "dish_name": "Соус земляничный",
+        "variant_note": "земляничный"
     },
     {
-        "recipe_number": 493,
-        "ttk_code": "493.2",
-        "dish_name": "Птица жареная",
-        "variant_note": "цыпленок"
+        "recipe_number": 615,
+        "ttk_code": "615.2",
+        "dish_name": "Соус малиновый",
+        "variant_note": "малиновый"
     },
     {
-        "recipe_number": 493,
-        "ttk_code": "493.3",
-        "dish_name": "Птица жареная",
-        "variant_note": "бройлер-цыпленок"
+        "recipe_number": 615,
+        "ttk_code": "615.3",
+        "dish_name": "Соус вишневый",
+        "variant_note": "вишневый"
     },
     {
-        "recipe_number": 493,
-        "ttk_code": "493.4",
-        "dish_name": "Птица жареная",
-        "variant_note": "индейка"
-    },
-    {
-        "recipe_number": 493,
-        "ttk_code": "493.5",
-        "dish_name": "Птица жареная",
-        "variant_note": "утка"
-    },
-    {
-        "recipe_number": 493,
-        "ttk_code": "493.6",
-        "dish_name": "Птица жареная",
-        "variant_note": "гусь"
-    },
-    {
-        "recipe_number": 493,
-        "ttk_code": "493.7",
-        "dish_name": "Кролик жареный",
+        "recipe_number": 616,
+        "ttk_code": 616,
+        "dish_name": "Соус коньячный",
         "variant_note": null
     },
     {
-        "recipe_number": 494,
-        "ttk_code": "494.1",
-        "dish_name": "Гусь, фаршированный",
-        "variant_note": "картофелем"
-    },
-    {
-        "recipe_number": 494,
-        "ttk_code": "494.2",
-        "dish_name": "Гусь, фаршированный",
-        "variant_note": "яблоками"
-    },
-    {
-        "recipe_number": 494,
-        "ttk_code": "494.3",
-        "dish_name": "Утка, фаршированная",
-        "variant_note": "картофелем"
-    },
-    {
-        "recipe_number": 494,
-        "ttk_code": "494.4",
-        "dish_name": "Утка, фаршированная",
-        "variant_note": "яблоками"
-    },
-    {
-        "recipe_number": 495,
-        "ttk_code": "495",
-        "dish_name": "Куриная грудка фаршированная",
+        "recipe_number": 617,
+        "ttk_code": 617,
+        "dish_name": "Соус яблочный",
         "variant_note": null
     },
     {
-        "recipe_number": 496,
-        "ttk_code": "496.1",
-        "dish_name": "Котлеты натуральные",
-        "variant_note": "из филе птицы"
-    },
-    {
-        "recipe_number": 496,
-        "ttk_code": "496.2",
-        "dish_name": "Котлеты натуральные",
-        "variant_note": "из филе кролика"
-    },
-    {
-        "recipe_number": 497,
-        "ttk_code": "497",
-        "dish_name": "Котлеты по-киевски",
+        "recipe_number": 618,
+        "ttk_code": 618,
+        "dish_name": "Соус из экстракта ягодного",
         "variant_note": null
     },
     {
-        "recipe_number": 498,
-        "ttk_code": "498.1",
-        "dish_name": "По-столичному",
-        "variant_note": "птица"
-    },
-    {
-        "recipe_number": 498,
-        "ttk_code": "498.2",
-        "dish_name": "По-столичному",
-        "variant_note": "кролик"
-    },
-    {
-        "recipe_number": 499,
-        "ttk_code": "499",
-        "dish_name": "Кролик на вертеле",
+        "recipe_number": 619,
+        "ttk_code": 619,
+        "dish_name": "Сироп сахарный",
         "variant_note": null
     },
     {
-        "recipe_number": 500,
-        "ttk_code": "500",
-        "dish_name": "Кролик по-любительски",
+        "recipe_number": 620,
+        "ttk_code": 620,
+        "dish_name": "Сироп шоколадный",
         "variant_note": null
     },
     {
-        "recipe_number": 501,
-        "ttk_code": "501",
-        "dish_name": "Шашлык куриный с беконом",
+        "recipe_number": 621,
+        "ttk_code": "621.1",
+        "dish_name": "Яблоки свежие",
+        "variant_note": "яблоки"
+    },
+    {
+        "recipe_number": 621,
+        "ttk_code": "621.2",
+        "dish_name": "Груши свежие",
+        "variant_note": "груши"
+    },
+    {
+        "recipe_number": 621,
+        "ttk_code": "621.3",
+        "dish_name": "Персики свежие",
+        "variant_note": "персики"
+    },
+    {
+        "recipe_number": 621,
+        "ttk_code": "621.4",
+        "dish_name": "Абрикосы свежие",
+        "variant_note": "абрикосы"
+    },
+    {
+        "recipe_number": 621,
+        "ttk_code": "621.5",
+        "dish_name": "Бананы свежие",
+        "variant_note": "бананы"
+    },
+    {
+        "recipe_number": 621,
+        "ttk_code": "621.6",
+        "dish_name": "Виноград свежий",
+        "variant_note": "виноград"
+    },
+    {
+        "recipe_number": 622,
+        "ttk_code": "622.1",
+        "dish_name": "Вишня с сахаром",
+        "variant_note": "вишня"
+    },
+    {
+        "recipe_number": 622,
+        "ttk_code": "622.2",
+        "dish_name": "Земляника (садовая), или малина с сахаром",
+        "variant_note": "земляника (садовая) или малина"
+    },
+    {
+        "recipe_number": 623,
+        "ttk_code": "623.1",
+        "dish_name": "Арбуз свежий",
+        "variant_note": "арбуз"
+    },
+    {
+        "recipe_number": 623,
+        "ttk_code": "623.2",
+        "dish_name": "Ананас свежий",
+        "variant_note": "ананас"
+    },
+    {
+        "recipe_number": 623,
+        "ttk_code": "623.3",
+        "dish_name": "Дыня свежая",
+        "variant_note": "дыня"
+    },
+    {
+        "recipe_number": 624,
+        "ttk_code": 624,
+        "dish_name": "Апельсины с сахаром",
         "variant_note": null
     },
     {
-        "recipe_number": 502,
-        "ttk_code": "502",
-        "dish_name": "Крылья куриные жареные",
+        "recipe_number": 625,
+        "ttk_code": 625,
+        "dish_name": "Лимоны с сахаром",
         "variant_note": null
     },
     {
-        "recipe_number": 503,
-        "ttk_code": "503",
-        "dish_name": "Куриные окорочка фаршированные",
+        "recipe_number": 626,
+        "ttk_code": 626,
+        "dish_name": "Плоды или ягоды быстрозамороженные с сиропом",
         "variant_note": null
     },
     {
-        "recipe_number": 504,
-        "ttk_code": "504.1",
-        "dish_name": "Жареные во фритюре",
-        "variant_note": "птица"
+        "recipe_number": 627,
+        "ttk_code": "627.1",
+        "dish_name": "Малина с молоком",
+        "variant_note": "малина с молоком"
     },
     {
-        "recipe_number": 504,
-        "ttk_code": "504.2",
-        "dish_name": "Жареные во фритюре",
-        "variant_note": "кролик"
+        "recipe_number": 627,
+        "ttk_code": "627.2",
+        "dish_name": "Земляника с молоком",
+        "variant_note": "земляника с молоком"
     },
     {
-        "recipe_number": 505,
-        "ttk_code": "505",
-        "dish_name": "Волован с птицей и грибами",
+        "recipe_number": 627,
+        "ttk_code": "627.3",
+        "dish_name": "Малина со сметаной",
+        "variant_note": "малина со сметаной"
+    },
+    {
+        "recipe_number": 627,
+        "ttk_code": "627.4",
+        "dish_name": "Малина со сливками",
+        "variant_note": "малина со сливками"
+    },
+    {
+        "recipe_number": 627,
+        "ttk_code": "627.5",
+        "dish_name": "Малина со взбитыми сливками",
+        "variant_note": "малина со взбитыми сливками"
+    },
+    {
+        "recipe_number": 627,
+        "ttk_code": "627.6",
+        "dish_name": "Земляника с молоком",
+        "variant_note": "земляника с молоком"
+    },
+    {
+        "recipe_number": 627,
+        "ttk_code": "627.7",
+        "dish_name": "Земляника со сметаной",
+        "variant_note": "земляника со сметаной"
+    },
+    {
+        "recipe_number": 627,
+        "ttk_code": "627.8",
+        "dish_name": "Земляника со сливками",
+        "variant_note": "земляника со сливками"
+    },
+    {
+        "recipe_number": 627,
+        "ttk_code": "627.9",
+        "dish_name": "Земляника со взбитыми сливками",
+        "variant_note": "земляника со взбитыми сливками"
+    },
+    {
+        "recipe_number": 628,
+        "ttk_code": 628,
+        "dish_name": "Чернослив со сливками или сметаной взбитыми",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 629,
+        "ttk_code": 629,
+        "dish_name": "Салат фруктовый со сладким соусом",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 630,
+        "ttk_code": 630,
+        "dish_name": "Компот из свежих плодов",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 631,
+        "ttk_code": 631,
+        "dish_name": "Компот из крыжовника и черной смородины",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 632,
+        "ttk_code": 632,
+        "dish_name": "Компот из земляники или малины",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 634,
+        "ttk_code": 634,
+        "dish_name": "Компоты-ассорти (консервы)",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 635,
+        "ttk_code": 635,
+        "dish_name": "Компот из плодов или ягод сушеных",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 636,
+        "ttk_code": "636.1",
+        "dish_name": "Кисель из черной смородины",
+        "variant_note": "из черной смородины"
+    },
+    {
+        "recipe_number": 636,
+        "ttk_code": "636.2",
+        "dish_name": "Кисель из вишни",
+        "variant_note": "из вишни"
+    },
+    {
+        "recipe_number": 637,
+        "ttk_code": 637,
+        "dish_name": "Кисель из земляники",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 638,
+        "ttk_code": 638,
+        "dish_name": "Кисель из ревеня",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 639,
+        "ttk_code": 639,
+        "dish_name": "Кисель из яблок сушеных",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 640,
+        "ttk_code": 640,
+        "dish_name": "Кисель из кураги",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 641,
+        "ttk_code": 641,
+        "dish_name": "Кисель из плодов шиповника",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 642,
+        "ttk_code": 642,
+        "dish_name": "Кисель из сиропа плодового или ягодного натурального",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 643,
+        "ttk_code": 643,
+        "dish_name": "Кисель из сока плодового и пюре плодового",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 644,
+        "ttk_code": 644,
+        "dish_name": "Кисель из повидла, джема, варенья",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 645,
+        "ttk_code": 645,
+        "dish_name": "Кисель из экстракта плодового или ягодного",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 646,
+        "ttk_code": 646,
+        "dish_name": "Кисель из концентрата",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 647,
+        "ttk_code": 647,
+        "dish_name": "Кисель из клюквы (густой)",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 648,
+        "ttk_code": 648,
+        "dish_name": "Кисель молочный",
         "variant_note": null
     }
 ]
