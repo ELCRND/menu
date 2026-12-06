@@ -594,10 +594,7 @@ async function exportToWord() {
                                         <span :class="[
                                             row.is_intermediate ? 'pl-2' : '',
                                             row.is_accompaniment
-                                                ? 'text-[#34d399]/80 print-text'
-                                                : row.is_intermediate
-                                                    ? ''
-                                                    : ''
+                                                ? 'text-[#34d399]/80 print-text' : ''
                                         ]">
                                             <template
                                                 v-for="(part, pIdx) in row.nameParts"
@@ -629,7 +626,7 @@ async function exportToWord() {
                                                 ? 'text-[#64748b]'
                                                 : ''"
                                     >
-                                        {{ cell.gross }}
+                                        {{ cell.gross == 0 ? '-' : cell.gross }}
                                     </td>
                                     <td
                                         class="border border-[#2b394e] px-2 py-2 text-center font-mono text-white print-border print-text">
@@ -641,7 +638,7 @@ async function exportToWord() {
                                                     ? 'text-[#888] bg-transparent'
                                                     : ''"
                                         >
-                                            {{ cell.net }}
+                                            {{ cell.net == 0 ? '-' : cell.net }}
                                         </span>
                                     </td>
                                 </template>

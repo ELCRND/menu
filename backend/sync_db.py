@@ -197,7 +197,7 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                         variant_id,
                         int(ing["order"]),
                         ing["name"],
-                        str(ing["gross_weight"]),
+                        float(ing["gross_weight"]),
                         float(ing["net_weight"]),
                         int(bool(ing.get("is_intermediate", False))),
                         int(bool(ing.get("is_accompaniment", False))),

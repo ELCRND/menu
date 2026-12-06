@@ -1,392 +1,560 @@
 [
     {
-        "recipe_number": 603,
-        "ttk_code": 603,
-        "dish_name": "Соус майонез",
+        "recipe_number": 738,
+        "ttk_code": "738",
+        "dish_name": "Пончики",
         "variant_note": null
     },
     {
-        "recipe_number": 604,
-        "ttk_code": 604,
-        "dish_name": "Соус майонез со сметаной",
+        "recipe_number": 739,
+        "ttk_code": "739",
+        "dish_name": "Чебуреки",
         "variant_note": null
     },
     {
-        "recipe_number": 605,
-        "ttk_code": 605,
-        "dish_name": "Соус майонез с желе",
+        "recipe_number": 740,
+        "ttk_code": "740",
+        "dish_name": "Беляши",
         "variant_note": null
     },
     {
-        "recipe_number": 606,
-        "ttk_code": 606,
-        "dish_name": "Соус «Цезарь»",
+        "recipe_number": 741,
+        "ttk_code": "741.1",
+        "dish_name": "Ватрушки из дрожжевого теста",
         "variant_note": null
     },
     {
-        "recipe_number": 607,
-        "ttk_code": 607,
-        "dish_name": "Соус «Пикантный»",
+        "recipe_number": 741,
+        "ttk_code": "741.2",
+        "dish_name": "Ватрушки из пресного слоеного теста",
         "variant_note": null
     },
     {
-        "recipe_number": 608,
-        "ttk_code": 608,
-        "dish_name": "Соус-хрен",
+        "recipe_number": 742,
+        "ttk_code": "742",
+        "dish_name": "Ватрушки венгерские",
         "variant_note": null
     },
     {
-        "recipe_number": 609,
-        "ttk_code": 609,
-        "dish_name": "Маринад овощной с томатом",
+        "recipe_number": 743,
+        "ttk_code": "743.1",
+        "dish_name": "Расстегаи с мясом",
+        "variant_note": "с мясом"
+    },
+    {
+        "recipe_number": 743,
+        "ttk_code": "743.2",
+        "dish_name": "Расстегаи с рыбой",
+        "variant_note": "с рыбой"
+    },
+    {
+        "recipe_number": 744,
+        "ttk_code": "744.1",
+        "dish_name": "Расстегаи закусочные с мясом",
+        "variant_note": "с мясом"
+    },
+    {
+        "recipe_number": 744,
+        "ttk_code": "744.2",
+        "dish_name": "Расстегаи закусочные с рыбой",
+        "variant_note": "с рыбой"
+    },
+    {
+        "recipe_number": 745,
+        "ttk_code": "745.1",
+        "dish_name": "Расстегаи московские с мясом",
+        "variant_note": "с мясом"
+    },
+    {
+        "recipe_number": 745,
+        "ttk_code": "745.2",
+        "dish_name": "Расстегаи московские с рыбой",
+        "variant_note": "с рыбой"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.1",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №767",
+        "variant_note": "с фаршем №767"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.2",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №768",
+        "variant_note": "с фаршем №768"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.3",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №769",
+        "variant_note": "с фаршем №769"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.4",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №770",
+        "variant_note": "с фаршем №770"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.5",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №771",
+        "variant_note": "с фаршем №771"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.6",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №772",
+        "variant_note": "с фаршем №772"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.7",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №773",
+        "variant_note": "с фаршем №773"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.8",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №774",
+        "variant_note": "с фаршем №774"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.9",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №775",
+        "variant_note": "с фаршем №775"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.10",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №776",
+        "variant_note": "с фаршем №776"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.11",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №777",
+        "variant_note": "с фаршем №777"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.12",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №778",
+        "variant_note": "с фаршем №778"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.13",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №779",
+        "variant_note": "с фаршем №779"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.14",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №780",
+        "variant_note": "с фаршем №780"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.15",
+        "dish_name": "Кулебяка из дрожжевого теста с фаршем №781",
+        "variant_note": "с фаршем №781"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.16",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №767",
+        "variant_note": "с фаршем №767"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.17",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №768",
+        "variant_note": "с фаршем №768"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.18",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №769",
+        "variant_note": "с фаршем №769"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.19",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №770",
+        "variant_note": "с фаршем №770"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.20",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №771",
+        "variant_note": "с фаршем №771"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.21",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №772",
+        "variant_note": "с фаршем №772"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.22",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №773",
+        "variant_note": "с фаршем №773"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.23",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №774",
+        "variant_note": "с фаршем №774"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.24",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №775",
+        "variant_note": "с фаршем №775"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.25",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №776",
+        "variant_note": "с фаршем №776"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.26",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №777",
+        "variant_note": "с фаршем №777"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.27",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №778",
+        "variant_note": "с фаршем №778"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.28",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №779",
+        "variant_note": "с фаршем №779"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.29",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №780",
+        "variant_note": "с фаршем №780"
+    },
+    {
+        "recipe_number": 746,
+        "ttk_code": "746.30",
+        "dish_name": "Кулебяки из пресного слоеного теста с фаршем №781",
+        "variant_note": "с фаршем №781"
+    },
+    {
+        "recipe_number": 747,
+        "ttk_code": "747",
+        "dish_name": "Сосиски, запеченные в тесте",
         "variant_note": null
     },
     {
-        "recipe_number": 610,
-        "ttk_code": 610,
-        "dish_name": "Маринад овощной со свеклой",
+        "recipe_number": 748,
+        "ttk_code": "748",
+        "dish_name": "Шанежки наливные с яйцами",
         "variant_note": null
     },
     {
-        "recipe_number": 611,
-        "ttk_code": 611,
-        "dish_name": "Заправка горчичная",
+        "recipe_number": 749,
+        "ttk_code": "749",
+        "dish_name": "Пицца «Вентричина»",
         "variant_note": null
     },
     {
-        "recipe_number": 612,
-        "ttk_code": "612.1",
-        "dish_name": "Желе мясное",
-        "variant_note": "мясное"
-    },
-    {
-        "recipe_number": 612,
-        "ttk_code": "612.2",
-        "dish_name": "Желе рыбное",
-        "variant_note": "рыбное"
-    },
-    {
-        "recipe_number": 613,
-        "ttk_code": 613,
-        "dish_name": "Соус шоколадный",
+        "recipe_number": 750,
+        "ttk_code": "750",
+        "dish_name": "Пицца «Верде»",
         "variant_note": null
     },
     {
-        "recipe_number": 614,
-        "ttk_code": 614,
-        "dish_name": "Соус ореховый (миндальный)",
+        "recipe_number": 751,
+        "ttk_code": "751",
+        "dish_name": "Пицца «Монтанара»",
         "variant_note": null
     },
     {
-        "recipe_number": 615,
-        "ttk_code": "615.1",
-        "dish_name": "Соус земляничный",
-        "variant_note": "земляничный"
-    },
-    {
-        "recipe_number": 615,
-        "ttk_code": "615.2",
-        "dish_name": "Соус малиновый",
-        "variant_note": "малиновый"
-    },
-    {
-        "recipe_number": 615,
-        "ttk_code": "615.3",
-        "dish_name": "Соус вишневый",
-        "variant_note": "вишневый"
-    },
-    {
-        "recipe_number": 616,
-        "ttk_code": 616,
-        "dish_name": "Соус коньячный",
+        "recipe_number": 752,
+        "ttk_code": "752",
+        "dish_name": "Пицца «Сицилия»",
         "variant_note": null
     },
     {
-        "recipe_number": 617,
-        "ttk_code": 617,
-        "dish_name": "Соус яблочный",
+        "recipe_number": 753,
+        "ttk_code": "753",
+        "dish_name": "Пицца «Палермо»",
         "variant_note": null
     },
     {
-        "recipe_number": 618,
-        "ttk_code": 618,
-        "dish_name": "Соус из экстракта ягодного",
+        "recipe_number": 754,
+        "ttk_code": "754",
+        "dish_name": "Пицца «Пепперони»",
         "variant_note": null
     },
     {
-        "recipe_number": 619,
-        "ttk_code": 619,
-        "dish_name": "Сироп сахарный",
+        "recipe_number": 755,
+        "ttk_code": "755",
+        "dish_name": "Пицца «Сан-Даниэле»",
         "variant_note": null
     },
     {
-        "recipe_number": 620,
-        "ttk_code": 620,
-        "dish_name": "Сироп шоколадный",
+        "recipe_number": 756,
+        "ttk_code": "756",
+        "dish_name": "Пицца «Сан-Феличе»",
         "variant_note": null
     },
     {
-        "recipe_number": 621,
-        "ttk_code": "621.1",
-        "dish_name": "Яблоки свежие",
-        "variant_note": "яблоки"
-    },
-    {
-        "recipe_number": 621,
-        "ttk_code": "621.2",
-        "dish_name": "Груши свежие",
-        "variant_note": "груши"
-    },
-    {
-        "recipe_number": 621,
-        "ttk_code": "621.3",
-        "dish_name": "Персики свежие",
-        "variant_note": "персики"
-    },
-    {
-        "recipe_number": 621,
-        "ttk_code": "621.4",
-        "dish_name": "Абрикосы свежие",
-        "variant_note": "абрикосы"
-    },
-    {
-        "recipe_number": 621,
-        "ttk_code": "621.5",
-        "dish_name": "Бананы свежие",
-        "variant_note": "бананы"
-    },
-    {
-        "recipe_number": 621,
-        "ttk_code": "621.6",
-        "dish_name": "Виноград свежий",
-        "variant_note": "виноград"
-    },
-    {
-        "recipe_number": 622,
-        "ttk_code": "622.1",
-        "dish_name": "Вишня с сахаром",
-        "variant_note": "вишня"
-    },
-    {
-        "recipe_number": 622,
-        "ttk_code": "622.2",
-        "dish_name": "Земляника (садовая), или малина с сахаром",
-        "variant_note": "земляника (садовая) или малина"
-    },
-    {
-        "recipe_number": 623,
-        "ttk_code": "623.1",
-        "dish_name": "Арбуз свежий",
-        "variant_note": "арбуз"
-    },
-    {
-        "recipe_number": 623,
-        "ttk_code": "623.2",
-        "dish_name": "Ананас свежий",
-        "variant_note": "ананас"
-    },
-    {
-        "recipe_number": 623,
-        "ttk_code": "623.3",
-        "dish_name": "Дыня свежая",
-        "variant_note": "дыня"
-    },
-    {
-        "recipe_number": 624,
-        "ttk_code": 624,
-        "dish_name": "Апельсины с сахаром",
+        "recipe_number": 757,
+        "ttk_code": "757",
+        "dish_name": "Пицца «Неополитана»",
         "variant_note": null
     },
     {
-        "recipe_number": 625,
-        "ttk_code": 625,
-        "dish_name": "Лимоны с сахаром",
+        "recipe_number": 758,
+        "ttk_code": "758",
+        "dish_name": "Пицца «Скампи»",
         "variant_note": null
     },
     {
-        "recipe_number": 626,
-        "ttk_code": 626,
-        "dish_name": "Плоды или ягоды быстрозамороженные с сиропом",
+        "recipe_number": 759,
+        "ttk_code": "759",
+        "dish_name": "Пицца «Фруктовое ассорти»",
         "variant_note": null
     },
     {
-        "recipe_number": 627,
-        "ttk_code": "627.1",
-        "dish_name": "Малина с молоком",
-        "variant_note": "малина с молоком"
-    },
-    {
-        "recipe_number": 627,
-        "ttk_code": "627.2",
-        "dish_name": "Земляника с молоком",
-        "variant_note": "земляника с молоком"
-    },
-    {
-        "recipe_number": 627,
-        "ttk_code": "627.3",
-        "dish_name": "Малина со сметаной",
-        "variant_note": "малина со сметаной"
-    },
-    {
-        "recipe_number": 627,
-        "ttk_code": "627.4",
-        "dish_name": "Малина со сливками",
-        "variant_note": "малина со сливками"
-    },
-    {
-        "recipe_number": 627,
-        "ttk_code": "627.5",
-        "dish_name": "Малина со взбитыми сливками",
-        "variant_note": "малина со взбитыми сливками"
-    },
-    {
-        "recipe_number": 627,
-        "ttk_code": "627.6",
-        "dish_name": "Земляника с молоком",
-        "variant_note": "земляника с молоком"
-    },
-    {
-        "recipe_number": 627,
-        "ttk_code": "627.7",
-        "dish_name": "Земляника со сметаной",
-        "variant_note": "земляника со сметаной"
-    },
-    {
-        "recipe_number": 627,
-        "ttk_code": "627.8",
-        "dish_name": "Земляника со сливками",
-        "variant_note": "земляника со сливками"
-    },
-    {
-        "recipe_number": 627,
-        "ttk_code": "627.9",
-        "dish_name": "Земляника со взбитыми сливками",
-        "variant_note": "земляника со взбитыми сливками"
-    },
-    {
-        "recipe_number": 628,
-        "ttk_code": 628,
-        "dish_name": "Чернослив со сливками или сметаной взбитыми",
+        "recipe_number": 760,
+        "ttk_code": "760",
+        "dish_name": "Клецки",
         "variant_note": null
     },
     {
-        "recipe_number": 629,
-        "ttk_code": 629,
-        "dish_name": "Салат фруктовый со сладким соусом",
+        "recipe_number": 761,
+        "ttk_code": "761",
+        "dish_name": "Лапша домашняя",
         "variant_note": null
     },
     {
-        "recipe_number": 630,
-        "ttk_code": 630,
-        "dish_name": "Компот из свежих плодов",
+        "recipe_number": 762,
+        "ttk_code": "762",
+        "dish_name": "Гренки из пшеничного хлеба",
         "variant_note": null
     },
     {
-        "recipe_number": 631,
-        "ttk_code": 631,
-        "dish_name": "Компот из крыжовника и черной смородины",
+        "recipe_number": 763,
+        "ttk_code": "763",
+        "dish_name": "Вертута с брынзой",
         "variant_note": null
     },
     {
-        "recipe_number": 632,
-        "ttk_code": 632,
-        "dish_name": "Компот из земляники или малины",
+        "recipe_number": 764,
+        "ttk_code": "764",
+        "dish_name": "Профитроли",
         "variant_note": null
     },
     {
-        "recipe_number": 634,
-        "ttk_code": 634,
-        "dish_name": "Компоты-ассорти (консервы)",
+        "recipe_number": 765,
+        "ttk_code": "765",
+        "dish_name": "Волованы",
         "variant_note": null
     },
     {
-        "recipe_number": 635,
-        "ttk_code": 635,
-        "dish_name": "Компот из плодов или ягод сушеных",
+        "recipe_number": 766,
+        "ttk_code": "766",
+        "dish_name": "Корзиночки для закусок",
         "variant_note": null
     },
     {
-        "recipe_number": 636,
-        "ttk_code": "636.1",
-        "dish_name": "Кисель из черной смородины",
-        "variant_note": "из черной смородины"
+        "recipe_number": 767,
+        "ttk_code": "767.1",
+        "dish_name": "Фарш мясной с луком из говядины",
+        "variant_note": "из говядины"
     },
     {
-        "recipe_number": 636,
-        "ttk_code": "636.2",
-        "dish_name": "Кисель из вишни",
-        "variant_note": "из вишни"
+        "recipe_number": 767,
+        "ttk_code": "767.2",
+        "dish_name": "Фарш мясной с луком из свинины",
+        "variant_note": "из свинины"
     },
     {
-        "recipe_number": 637,
-        "ttk_code": 637,
-        "dish_name": "Кисель из земляники",
+        "recipe_number": 767,
+        "ttk_code": "767.3",
+        "dish_name": "Фарш мясной с луком из баранины",
+        "variant_note": "из баранины"
+    },
+    {
+        "recipe_number": 767,
+        "ttk_code": "767.4",
+        "dish_name": "Фарш мясной с луком из козлятины",
+        "variant_note": "из козлятины"
+    },
+    {
+        "recipe_number": 768,
+        "ttk_code": "768",
+        "dish_name": "Фарш мясной с яйцом",
         "variant_note": null
     },
     {
-        "recipe_number": 638,
-        "ttk_code": 638,
-        "dish_name": "Кисель из ревеня",
+        "recipe_number": 769,
+        "ttk_code": "769.1",
+        "dish_name": "Фарш мясной из говядины с рисом",
+        "variant_note": "из говядины с рисом"
+    },
+    {
+        "recipe_number": 769,
+        "ttk_code": "769.2",
+        "dish_name": "Фарш мясной из свинины с рисом",
+        "variant_note": "из свинины с рисом"
+    },
+    {
+        "recipe_number": 769,
+        "ttk_code": "769.3",
+        "dish_name": "Фарш мясной из баранины с рисом",
+        "variant_note": "из баранины с рисом"
+    },
+    {
+        "recipe_number": 769,
+        "ttk_code": "769.4",
+        "dish_name": "Фарш мясной из козлятины с рисом",
+        "variant_note": "из козлятины с рисом"
+    },
+    {
+        "recipe_number": 770,
+        "ttk_code": "770.1",
+        "dish_name": "Фарш мясной из говядины с рисом и яйцом",
+        "variant_note": "из говядины с рисом и яйцом"
+    },
+    {
+        "recipe_number": 770,
+        "ttk_code": "770.2",
+        "dish_name": "Фарш мясной из свинины с рисом и яйцом",
+        "variant_note": "из свинины с рисом и яйцом"
+    },
+    {
+        "recipe_number": 770,
+        "ttk_code": "770.3",
+        "dish_name": "Фарш мясной из баранины с рисом и яйцом",
+        "variant_note": "из баранины с рисом и яйцом"
+    },
+    {
+        "recipe_number": 770,
+        "ttk_code": "770.4",
+        "dish_name": "Фарш мясной из козлятины с рисом и яйцом",
+        "variant_note": "из козлятины с рисом и яйцом"
+    },
+    {
+        "recipe_number": 771,
+        "ttk_code": "771",
+        "dish_name": "Фарш ливерный",
         "variant_note": null
     },
     {
-        "recipe_number": 639,
-        "ttk_code": 639,
-        "dish_name": "Кисель из яблок сушеных",
+        "recipe_number": 772,
+        "ttk_code": "772",
+        "dish_name": "Фарш рыбный",
         "variant_note": null
     },
     {
-        "recipe_number": 640,
-        "ttk_code": 640,
-        "dish_name": "Кисель из кураги",
+        "recipe_number": 773,
+        "ttk_code": "773",
+        "dish_name": "Фарш рыбный с рисом",
         "variant_note": null
     },
     {
-        "recipe_number": 641,
-        "ttk_code": 641,
-        "dish_name": "Кисель из плодов шиповника",
+        "recipe_number": 774,
+        "ttk_code": "774",
+        "dish_name": "Фарш рыбный с рисом и визигой",
         "variant_note": null
     },
     {
-        "recipe_number": 642,
-        "ttk_code": 642,
-        "dish_name": "Кисель из сиропа плодового или ягодного натурального",
+        "recipe_number": 775,
+        "ttk_code": "775.1",
+        "dish_name": "Фарш картофельный",
         "variant_note": null
     },
     {
-        "recipe_number": 643,
-        "ttk_code": 643,
-        "dish_name": "Кисель из сока плодового и пюре плодового",
+        "recipe_number": 775,
+        "ttk_code": "775.2",
+        "dish_name": "Фарш картофельный с грибами или луком",
+        "variant_note": "с грибами или луком"
+    },
+    {
+        "recipe_number": 776,
+        "ttk_code": "776",
+        "dish_name": "Фарш из свежей капусты",
         "variant_note": null
     },
     {
-        "recipe_number": 644,
-        "ttk_code": 644,
-        "dish_name": "Кисель из повидла, джема, варенья",
+        "recipe_number": 777,
+        "ttk_code": "777",
+        "dish_name": "Фарш из квашеной капусты",
         "variant_note": null
     },
     {
-        "recipe_number": 645,
-        "ttk_code": 645,
-        "dish_name": "Кисель из экстракта плодового или ягодного",
+        "recipe_number": 778,
+        "ttk_code": "778",
+        "dish_name": "Фарш из зеленого лука с яйцом",
         "variant_note": null
     },
     {
-        "recipe_number": 646,
-        "ttk_code": 646,
-        "dish_name": "Кисель из концентрата",
+        "recipe_number": 779,
+        "ttk_code": "779",
+        "dish_name": "Фарш грибной",
         "variant_note": null
     },
     {
-        "recipe_number": 647,
-        "ttk_code": 647,
-        "dish_name": "Кисель из клюквы (густой)",
+        "recipe_number": 780,
+        "ttk_code": "780",
+        "dish_name": "Фарш рисовый с яйцом",
         "variant_note": null
     },
     {
-        "recipe_number": 648,
-        "ttk_code": 648,
-        "dish_name": "Кисель молочный",
+        "recipe_number": 781,
+        "ttk_code": "781",
+        "dish_name": "Фарш рисовый с грибами",
         "variant_note": null
+    },
+    {
+        "recipe_number": 782,
+        "ttk_code": "782",
+        "dish_name": "Фарш творожный (для ватрушек и др.)",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 783,
+        "ttk_code": "783",
+        "dish_name": "Фарш творожный (для блинчиков)",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 784,
+        "ttk_code": "784",
+        "dish_name": "Фарш яблочный",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 785,
+        "ttk_code": "785",
+        "dish_name": "Фарш вишневый",
+        "variant_note": null
+    },
+    {
+        "recipe_number": 786,
+        "ttk_code": "786.1",
+        "dish_name": "Суп с макаронными изделиями",
+        "variant_note": "9 г смеси"
+    },
+    {
+        "recipe_number": 786,
+        "ttk_code": "786.2",
+        "dish_name": "Суп с макаронными изделиями",
+        "variant_note": "18 г смеси"
     }
 ]
