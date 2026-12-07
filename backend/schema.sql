@@ -50,8 +50,9 @@ CREATE TABLE IF NOT EXISTS ingredients (
     name TEXT NOT NULL,
     gross_weight REAL NOT NULL,
     net_weight REAL NOT NULL,
-    is_intermediate INTEGER NOT NULL DEFAULT 0,
-    is_accompaniment INTEGER NOT NULL DEFAULT 0
+    is_intermediate INTEGER DEFAULT 0,
+    is_accompaniment INTEGER DEFAULT 0,
+    exclude_from_requisition INTEGER DEFAULT 0
 );
 
 -- 5. Таблица КБЖУ

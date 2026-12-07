@@ -88,8 +88,8 @@ const rows = computed(() => {
                     Boolean(ing.is_accompaniment) === row.is_accompaniment
             )
             return {
-                gross: item?.gross_weight ?? '—',
-                net: item?.net_weight ?? '—'
+                gross: item?.gross_weight || '—',
+                net: item?.net_weight || '—'
             }
         })
     }))
@@ -626,7 +626,7 @@ async function exportToWord() {
                                                 ? 'text-[#64748b]'
                                                 : ''"
                                     >
-                                        {{ cell.gross == 0 ? '-' : cell.gross }}
+                                        {{ cell.gross }}
                                     </td>
                                     <td
                                         class="border border-[#2b394e] px-2 py-2 text-center font-mono text-white print-border print-text">
@@ -638,7 +638,7 @@ async function exportToWord() {
                                                     ? 'text-[#888] bg-transparent'
                                                     : ''"
                                         >
-                                            {{ cell.net == 0 ? '-' : cell.net }}
+                                            {{ cell.net }}
                                         </span>
                                     </td>
                                 </template>
