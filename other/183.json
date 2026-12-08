@@ -1,0 +1,1382 @@
+[
+    {
+        "base_recipe_number": 183,
+        "ttk_code": "183.1",
+        "section": "Супы картофельные с овощами, крупой, бобовыми и макаронными изделиями",
+        "title": "Суп картофельный с консервами из гороха с мясом",
+        "footnotes": null,
+        "technology": "Картофель нарезают крупными кубиками, морковь и петрушку – мелкими кубиками, лук мелко рубят. В кипящий бульон или воду добавляют картофель и варят до полуготовности. За 10–15 мин до окончания варки кладут консервы «Горох с мясом», специи, соль, пассерованные морковь и лук. При отпуске посыпают зеленью.",
+        "quality_requirements": "Внешний вид – на поверхности блестки жира и зелень, овощи нарезаны кубиками. Вкус и запах – вареного гороха с мясом, пассерованных овощей и специй. Цвет – бульон светло-коричневый, немного мутноватый. Консистенция – овощи и горох мягкие, но не разваренные.",
+        "variants": [
+            {
+                "category": "I",
+                "output_weight": 300.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 100,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Горох с мясом»",
+                        "gross_weight": 75,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 3,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 195,
+                        "net_weight": 195,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 14.4,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 15,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 3.9,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.03,
+                        "net_weight": 0.03
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.012,
+                        "net_weight": 0.012
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 2,
+                        "net_weight": 2
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "II",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 166.5,
+                        "net_weight": 125
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Горох с мясом»",
+                        "gross_weight": 100,
+                        "net_weight": 100
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "III",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 133.5,
+                        "net_weight": 100
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Горох с мясом»",
+                        "gross_weight": 75,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "base_recipe_number": 183,
+        "ttk_code": "183.2",
+        "section": "Супы картофельные с овощами, крупой, бобовыми и макаронными изделиями",
+        "title": "Суп картофельный с консервами из фасоли с мясом",
+        "footnotes": null,
+        "technology": "Картофель нарезают крупными кубиками, морковь и петрушку – мелкими кубиками, лук мелко рубят. В кипящий бульон или воду добавляют картофель и варят до полуготовности. За 10–15 мин до окончания варки кладут консервы «Фасоль с мясом», специи, соль, пассерованные морковь и лук. При отпуске посыпают зеленью.",
+        "quality_requirements": "Внешний вид – на поверхности блестки жира и зелень, овощи нарезаны кубиками. Вкус и запах – вареной фасоли с мясом, пассерованных овощей и специй. Цвет – бульон светло-коричневый, немного мутноватый. Консистенция – овощи и фасоль мягкие, но не разваренные.",
+        "variants": [
+            {
+                "category": "I",
+                "output_weight": 300.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 100,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасоль с мясом»",
+                        "gross_weight": 75,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 3,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 195,
+                        "net_weight": 195,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 14.4,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 15,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 3.9,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.03,
+                        "net_weight": 0.03
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.012,
+                        "net_weight": 0.012
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 2,
+                        "net_weight": 2
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "II",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 166.5,
+                        "net_weight": 125
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасоль с мясом»",
+                        "gross_weight": 100,
+                        "net_weight": 100
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "III",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 133.5,
+                        "net_weight": 100
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасоль с мясом»",
+                        "gross_weight": 75,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "base_recipe_number": 183,
+        "ttk_code": "183.3",
+        "section": "Супы картофельные с овощами, крупой, бобовыми и макаронными изделиями",
+        "title": "Суп картофельный с консервами из чечевицы с мясом",
+        "footnotes": null,
+        "technology": "Картофель нарезают крупными кубиками, морковь и петрушку – мелкими кубиками, лук мелко рубят. В кипящий бульон или воду добавляют картофель и варят до полуготовности. За 10–15 мин до окончания варки кладут консервы «Чечевица с мясом», специи, соль, пассерованные морковь и лук. При отпуске посыпают зеленью.",
+        "quality_requirements": "Внешний вид – на поверхности блестки жира и зелень, овощи нарезаны кубиками. Вкус и запах – вареной чечевицы с мясом, пассерованных овощей и специй. Цвет – бульон светло-коричневый, немного мутноватый. Консистенция – овощи и чечевица мягкие, но не разваренные.",
+        "variants": [
+            {
+                "category": "I",
+                "output_weight": 300.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 100,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Чечевица с мясом»",
+                        "gross_weight": 75,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 3,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 195,
+                        "net_weight": 195,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 14.4,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 15,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 3.9,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.03,
+                        "net_weight": 0.03
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.012,
+                        "net_weight": 0.012
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 2,
+                        "net_weight": 2
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "II",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 166.5,
+                        "net_weight": 125
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Чечевица с мясом»",
+                        "gross_weight": 100,
+                        "net_weight": 100
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "III",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 133.5,
+                        "net_weight": 100
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Чечевица с мясом»",
+                        "gross_weight": 75,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "base_recipe_number": 183,
+        "ttk_code": "183.4",
+        "section": "Супы картофельные с овощами, крупой, бобовыми и макаронными изделиями",
+        "title": "Суп картофельный с консервами «Фасочечевица с мясом»",
+        "footnotes": null,
+        "technology": "Картофель нарезают крупными кубиками, морковь и петрушку – мелкими кубиками, лук мелко рубят. В кипящий бульон или воду добавляют картофель и варят до полуготовности. За 10–15 мин до окончания варки кладут консервы «Фасочечевица с мясом», специи, соль, пассерованные морковь и лук. При отпуске посыпают зеленью.",
+        "quality_requirements": "Внешний вид – на поверхности блестки жира и зелень, овощи нарезаны кубиками. Вкус и запах – вареных бобовых с мясом, пассерованных овощей и специй. Цвет – бульон светло-коричневый, немного мутноватый. Консистенция – овощи и бобовые мягкие, но не разваренные.",
+        "variants": [
+            {
+                "category": "I",
+                "output_weight": 300.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 100,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасочечевица с мясом»",
+                        "gross_weight": 50,
+                        "net_weight": 50
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 3,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 195,
+                        "net_weight": 195,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 14.4,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 15,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 3.9,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.03,
+                        "net_weight": 0.03
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.012,
+                        "net_weight": 0.012
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 2,
+                        "net_weight": 2
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "II",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 166.5,
+                        "net_weight": 125
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасочечевица с мясом»",
+                        "gross_weight": 75,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "III",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 133.5,
+                        "net_weight": 100
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасочечевица с мясом»",
+                        "gross_weight": 50,
+                        "net_weight": 50
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "base_recipe_number": 183,
+        "ttk_code": "183.5",
+        "section": "Супы картофельные с овощами, крупой, бобовыми и макаронными изделиями",
+        "title": "Суп картофельный с консервами «Фасогорох со шпиком в томатном соусе»",
+        "footnotes": null,
+        "technology": "Картофель нарезают крупными кубиками, морковь и петрушку – мелкими кубиками, лук мелко рубят. В кипящий бульон или воду добавляют картофель и варят до полуготовности. За 10–15 мин до окончания варки кладут консервы «Фасогорох со шпиком в томатном соусе», специи, соль, пассерованные морковь и лук. При отпуске посыпают зеленью.",
+        "quality_requirements": "Внешний вид – на поверхности блестки жира и зелень, овощи нарезаны кубиками. Вкус и запах – вареных бобовых со шпиком в томатном соусе, пассерованных овощей и специй. Цвет – бульон светло-коричневый с красноватым оттенком, немного мутноватый. Консистенция – овощи и бобовые мягкие, но не разваренные.",
+        "variants": [
+            {
+                "category": "I",
+                "output_weight": 300.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 100,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасогорох со шпиком в томатном соусе»",
+                        "gross_weight": 50,
+                        "net_weight": 50
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 3,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 195,
+                        "net_weight": 195,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 14.4,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 15,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 3.9,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.03,
+                        "net_weight": 0.03
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.012,
+                        "net_weight": 0.012
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 2,
+                        "net_weight": 2
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "II",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 166.5,
+                        "net_weight": 125
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасогорох со шпиком в томатном соусе»",
+                        "gross_weight": 75,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "III",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 133.5,
+                        "net_weight": 100
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасогорох со шпиком в томатном соусе»",
+                        "gross_weight": 50,
+                        "net_weight": 50
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "base_recipe_number": 183,
+        "ttk_code": "183.6",
+        "section": "Супы картофельные с овощами, крупой, бобовыми и макаронными изделиями",
+        "title": "Суп картофельный с консервами «Фасогорох со свиным жиром в томатном соусе»",
+        "footnotes": null,
+        "technology": "Картофель нарезают крупными кубиками, морковь и петрушку – мелкими кубиками, лук мелко рубят. В кипящий бульон или воду добавляют картофель и варят до полуготовности. За 10–15 мин до окончания варки кладут консервы «Фасогорох со свиным жиром в томатном соусе», специи, соль, пассерованные морковь и лук. При отпуске посыпают зеленью.",
+        "quality_requirements": "Внешний вид – на поверхности блестки жира и зелень, овощи нарезаны кубиками. Вкус и запах – вареных бобовых со свиным жиром в томатном соусе, пассерованных овощей и специй. Цвет – бульон светло-коричневый с красноватым оттенком, немного мутноватый. Консистенция – овощи и бобовые мягкие, но не разваренные.",
+        "variants": [
+            {
+                "category": "I",
+                "output_weight": 300.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 100,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасогорох со свиным жиром в томатном соусе»",
+                        "gross_weight": 50,
+                        "net_weight": 50
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 3,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 195,
+                        "net_weight": 195,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 14.4,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 15,
+                        "net_weight": 12
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 3.9,
+                        "net_weight": 3
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.03,
+                        "net_weight": 0.03
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.012,
+                        "net_weight": 0.012
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 2,
+                        "net_weight": 2
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "II",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 166.5,
+                        "net_weight": 125
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасогорох со свиным жиром в томатном соусе»",
+                        "gross_weight": 75,
+                        "net_weight": 75
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            },
+            {
+                "category": "III",
+                "output_weight": 500.0,
+                "ingredients": [
+                    {
+                        "order": 1,
+                        "name": "Картофель",
+                        "gross_weight": 133.5,
+                        "net_weight": 100
+                    },
+                    {
+                        "order": 2,
+                        "name": "Консервы «Фасогорох со свиным жиром в томатном соусе»",
+                        "gross_weight": 50,
+                        "net_weight": 50
+                    },
+                    {
+                        "order": 3,
+                        "name": "Кулинарный жир (или маргарин)",
+                        "gross_weight": 5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 4,
+                        "name": "Вода",
+                        "gross_weight": 350,
+                        "net_weight": 350,
+                        "exclude_from_requisition": true
+                    },
+                    {
+                        "order": 5,
+                        "name": "Лук репчатый",
+                        "gross_weight": 24,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 6,
+                        "name": "Морковь",
+                        "gross_weight": 25,
+                        "net_weight": 20
+                    },
+                    {
+                        "order": 7,
+                        "name": "Петрушка (корень)",
+                        "gross_weight": 6.5,
+                        "net_weight": 5
+                    },
+                    {
+                        "order": 8,
+                        "name": "Перец черный горошком",
+                        "gross_weight": 0.05,
+                        "net_weight": 0.05
+                    },
+                    {
+                        "order": 9,
+                        "name": "Лавровый лист",
+                        "gross_weight": 0.02,
+                        "net_weight": 0.02
+                    },
+                    {
+                        "order": 10,
+                        "name": "Соль",
+                        "gross_weight": 4,
+                        "net_weight": 4
+                    },
+                    {
+                        "order": 11,
+                        "name": "Петрушка (зелень)",
+                        "gross_weight": 4,
+                        "net_weight": 3
+                    }
+                ]
+            }
+        ]
+    }
+]
