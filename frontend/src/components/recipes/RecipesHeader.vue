@@ -62,7 +62,7 @@ const filteredSections = computed(() => {
 <template>
     <!-- Верхний статус-бар со статистикой -->
     <div
-        class="bg-[#1c2636] border border-[#2b394e] rounded-xl px-3 py-2 mb-4 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+        class="bg-[#1c2636]  border border-[#2b394e] rounded-xl px-3 py-2 mb-4 flex flex-wrap items-center justify-between gap-4 shadow-lg">
         <div class="flex items-center gap-3.5">
             <div
                 class="w-10 h-10 rounded-lg bg-[#10a37f] text-white flex items-center justify-center shadow-md shadow-[#10a37f]/20">
@@ -119,19 +119,14 @@ const filteredSections = computed(() => {
         </div>
     </div>
 
-    <!-- Панель поиска и фильтров -->
-    <!-- <div class="bg-[#1c2636] border border-[#2b394e] rounded-xl px-3 py-2 mb-3 shadow-md"> -->
-
-
-
     <!-- Всплывающая панель с плитками разделов -->
     <Popover
         ref="sectionPopover"
         @hide="sectionSearch = ''"
-        class="!bg-[#1c2636] !border-[#2b394e] !rounded-xl shadow-2xl"
+        class="!bg-[#1c2636] !border-[#2b394e] !rounded-xl shadow-2xl !fixed !top-30"
     >
-        <div class="p-2 w-80 sm:w-160">
-            <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-[#2b394e]">
+        <div class="p-2 w-80 sm:w-160 ">
+            <div class=" flex items-center justify-between mb-2 pb-1.5 border-b border-[#2b394e]">
                 <span class="text-[14px] font-medium text-[#13b890]">Выберите разделы</span>
                 <Button
                     v-if="selectedSections.length"
@@ -195,12 +190,6 @@ const filteredSections = computed(() => {
             </div>
         </div>
     </Popover>
-
-
-
-
-
-
 
     <!-- Панель поиска и фильтров -->
     <div class="bg-[#1c2636] border border-[#2b394e] rounded-xl px-3 py-2 mb-3 shadow-md">
@@ -273,11 +262,4 @@ const filteredSections = computed(() => {
         </div>
     </div>
 
-
-
-
-
-
-
-    <!-- </div> -->
 </template>
