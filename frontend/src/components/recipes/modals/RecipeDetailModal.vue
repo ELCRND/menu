@@ -470,7 +470,7 @@ async function exportToWord() {
                         <Button
                             label="В Word"
                             icon="pi pi-file-word"
-                            class="h-full xui-btn xui-btn-teal"
+                            class="h-full !bg-[#1f57ac] !border-[#206fe6] hover:!bg-[#306cc5] !text-[#F3F4F6]"
                             @click="exportToWord"
                         />
 
