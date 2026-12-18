@@ -14,12 +14,48 @@ const {
     recipeTo,
     onlyFavorites,
     activeRecipe,
+    linkedRecipe,
     sections,
     filteredRecipes,
     loadRecipes,
     resetFilters,
     toggleFavorite
 } = useRecipes()
+
+const recipeStack = ref([])
+
+function openRecipe(recipe) {
+    if (!recipe) return
+    // Не дублируем ту же самую ТТК, если она уже сверху
+    const top = recipeStack.value[recipeStack.value.length - 1]
+    if (top?.id === recipe.id) return
+
+    recipeStack.value.push(recipe)
+}
+
+function handleOpenLinkedRecipe(code) {
+    const cleanCode = String(code).trim()
+    const found = recipes.value.find(
+        r => r.ttk_code == cleanCode
+    )
+
+    if (!found) {
+        alert(`Рецепт с номером ТТК № ${cleanCode} не найден.`)
+        return
+    }
+
+    openRecipe(found)
+}
+
+function handleUpdateStackRecipe(index, value) {
+    // Когда RecipeDetailModal вызывает close(), он ставит recipe.value = null
+    if (!value) {
+        recipeStack.value.splice(index, 1)
+    } else {
+        recipeStack.value[index] = value
+    }
+}
+
 
 // Количество карточек, отрисованных за один раз
 const BATCH_SIZE = 36
@@ -98,22 +134,9 @@ function scrollToRatio(ratio) {
     })
 }
 
-const linkedRecipe = ref(null)
 
-function handleOpenLinkedRecipe(code) {
-    const cleanCode = String(code).trim()
-    const found = recipes.value.find(
-        r => r.base_recipe_number == cleanCode
-    )
 
-    if (!found) {
-        alert(`Рецепт с номером ТТК № ${cleanCode} не найден.`)
-        return
-    }
 
-    // Открываем поверх текущей модалки
-    linkedRecipe.value = found
-}
 
 onMounted(() => {
     loadRecipes()
@@ -172,7 +195,7 @@ onUnmounted(() => {
                     v-memo="[recipe.id, recipe.is_favorite, recipe.is_checked]"
                     :recipe="recipe"
                     class="recipe-card-optimized"
-                    @select="activeRecipe = recipe"
+                    @select="openRecipe(recipe)"
                     @toggle-favorite="toggleFavorite(recipe)"
                 />
             </div>
@@ -241,15 +264,12 @@ onUnmounted(() => {
 
     </div>
 
-    <!-- Основное модальное окно -->
     <RecipeDetailModal
-        v-model:recipe="activeRecipe"
-        @open-recipe="handleOpenLinkedRecipe"
-    />
-
-    <!-- Второе модальное окно (открывается поверх первого при клике на № ТТК) -->
-    <RecipeDetailModal
-        v-model:recipe="linkedRecipe"
+        v-for="(item, index) in recipeStack"
+        :key="`${item.id}-${index}`"
+        :recipe="item"
+        :close-on-escape="index === recipeStack.length - 1"
+        @update:recipe="val => handleUpdateStackRecipe(index, val)"
         @open-recipe="handleOpenLinkedRecipe"
     />
 </template>

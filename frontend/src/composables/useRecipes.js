@@ -8,6 +8,7 @@ export function useRecipes() {
   const recipeTo = ref(null);
   const onlyFavorites = ref(false);
   const activeRecipe = ref(null);
+  const linkedRecipe = ref(null)
 
   async function loadRecipes() {
     const res = await fetch("/api/recipes");
@@ -96,6 +97,7 @@ export function useRecipes() {
     recipeTo,
     onlyFavorites,
     activeRecipe,
+    linkedRecipe,
     sections,
     filteredRecipes,
     loadRecipes,

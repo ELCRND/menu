@@ -17,6 +17,13 @@ import {
 } from 'docx'
 import { saveAs } from 'file-saver'
 
+defineProps({
+    closeOnEscape: {
+        type: Boolean,
+        default: true
+    }
+})
+
 const recipe = defineModel('recipe', { default: null })
 
 // Добавлено событие open-recipe на случай, если родитель управляет стеком модалок
@@ -28,16 +35,22 @@ const isConfirming = ref(false)
 // Разбивает название на обычный текст и кликабельные номера ТТК (например, "Соус № 123")
 function parseNameParts(name) {
     if (!name) return []
-    const regex = /(№\s*[0-9А-Яа-яA-Za-z/-]+)/g
-    const parts = name.split(regex)
-    return parts.filter(Boolean).map(part => {
-        const isNumber = /^№\s*[0-9А-Яа-яA-Za-z/-]+$/.test(part)
-        return {
-            text: part,
-            isNumber,
-            code: isNumber ? part.replace(/^№\s*/, '').trim() : null
-        }
-    })
+
+    const tokenPattern = '[0-9А-Яа-яЁёA-Za-z/-]+(?:[.,][0-9А-Яа-яЁёA-Za-z/-]+)*'
+    const regex = new RegExp(`(№\\s*${tokenPattern})`, 'g')
+    const isNumberRegex = new RegExp(`^№\\s*${tokenPattern}$`)
+
+    return name
+        .split(regex)
+        .filter(Boolean)
+        .map(part => {
+            const isNumber = isNumberRegex.test(part)
+            return {
+                text: part,
+                isNumber,
+                code: isNumber ? part.replace(/^№\s*/, '').trim() : null
+            }
+        })
 }
 
 function handleCodeClick(code) {
@@ -54,16 +67,27 @@ const rows = computed(() => {
     const allRows = []
     const seen = new Set()
 
-    for (const v of variants) {
+    // Предварительно разбиваем ингредиенты каждого варианта по ключу с индексом вхождения
+    const variantMaps = variants.map(v => {
+        const map = new Map()
+        const counters = new Map()
+
         for (const ing of (v.ingredients || [])) {
             const isInter = Boolean(ing.is_intermediate)
             const isAccomp = Boolean(ing.is_accompaniment)
-            // Составной ключ учитывает оба флага
-            const key = `${ing.name}__${isInter}__${isAccomp}`
+            const baseKey = `${ing.name}__${isInter}__${isAccomp}`
 
-            if (!seen.has(key)) {
-                seen.add(key)
+            // Считаем, какое по счету это вхождение данного ингредиента (0, 1, 2...)
+            const occurrence = counters.get(baseKey) || 0
+            counters.set(baseKey, occurrence + 1)
+
+            const uniqueKey = `${baseKey}__${occurrence}`
+            map.set(uniqueKey, ing)
+
+            if (!seen.has(uniqueKey)) {
+                seen.add(uniqueKey)
                 allRows.push({
+                    uniqueKey,
                     name: ing.name,
                     order: ing.item_order ?? ing.order ?? 999,
                     is_intermediate: isInter,
@@ -71,8 +95,10 @@ const rows = computed(() => {
                 })
             }
         }
-    }
+        return map
+    })
 
+    // Сортируем строки по порядку (order)
     allRows.sort((a, b) => a.order - b.order)
 
     return allRows.map(row => ({
@@ -80,16 +106,12 @@ const rows = computed(() => {
         nameParts: parseNameParts(row.name),
         is_intermediate: row.is_intermediate,
         is_accompaniment: row.is_accompaniment,
-        cells: variants.map(v => {
-            const item = (v.ingredients || []).find(
-                ing =>
-                    ing.name === row.name &&
-                    Boolean(ing.is_intermediate) === row.is_intermediate &&
-                    Boolean(ing.is_accompaniment) === row.is_accompaniment
-            )
+        cells: variantMaps.map(map => {
+            const item = map.get(row.uniqueKey)
             return {
-                gross: item?.gross_weight || '—',
-                net: item?.net_weight || '—'
+                // Используем ??, чтобы 0 отображался как 0, а не превращался в '—'
+                gross: item?.gross_weight ?? '—',
+                net: item?.net_weight ?? '—'
             }
         })
     }))
@@ -417,6 +439,7 @@ async function exportToWord() {
     <Dialog
         v-if="recipe"
         :visible="!!recipe"
+        :closeOnEscape="closeOnEscape"
         @update:visible="close"
         modal
         :showHeader="false"
@@ -592,7 +615,7 @@ async function exportToWord() {
                                 >
                                     <div class="flex items-center justify-between gap-2">
                                         <span :class="[
-                                            row.is_intermediate ? 'pl-2' : '',
+                                            row.is_intermediate && !row.is_accompaniment ? 'pl-2' : '',
                                             row.is_accompaniment
                                                 ? 'text-[#34d399]/80 print-text' : ''
                                         ]">
