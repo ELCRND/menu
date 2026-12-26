@@ -6,6 +6,24 @@ const router = Router();
 // Получить все рецепты -> GET /api/recipes
 router.get("/", (req, res) => {
   try {
+    const { from, to } = req.query;
+    const conditions = [];
+    const params = [];
+
+    // Фильтруем по базовому номеру рецепта (или замените на r.id, если нужен диапазон ID)
+    if (from !== undefined && from !== "") {
+      conditions.push("r.base_recipe_number >= ?");
+      params.push(Number(from));
+    }
+
+    if (to !== undefined && to !== "") {
+      conditions.push("r.base_recipe_number <= ?");
+      params.push(Number(to));
+    }
+
+    const whereClause =
+      conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
     const query = `
       SELECT 
         r.*,
@@ -64,18 +82,19 @@ router.get("/", (req, res) => {
         ) AS nutrition
       FROM recipes r
       LEFT JOIN favorites f ON f.recipe_id = r.id
+      ${whereClause}
       ORDER BY 
         r.base_recipe_number ASC,
         CASE WHEN INSTR(r.ttk_code, '.') > 0 THEN 1 ELSE 0 END ASC,
         CAST(SUBSTR(r.ttk_code, INSTR(r.ttk_code, '.') + 1) AS INTEGER) ASC;
     `;
 
-    const rawRows = db.query(query).all();
+    // Передаём массив параметров в .all()
+    const rawRows = db.query(query).all(...params);
 
     const rows = rawRows.map((row) => {
       const parsedVariants = JSON.parse(row.variants).map((variant) => ({
         ...variant,
-        // Парсим вложенную строку ингредиентов в настоящий массив
         ingredients:
           typeof variant.ingredients === "string"
             ? JSON.parse(variant.ingredients)

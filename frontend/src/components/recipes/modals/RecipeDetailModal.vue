@@ -110,8 +110,8 @@ const rows = computed(() => {
             const item = map.get(row.uniqueKey)
             return {
                 // Используем ??, чтобы 0 отображался как 0, а не превращался в '—'
-                gross: item?.gross_weight ?? '—',
-                net: item?.net_weight ?? '—'
+                gross: item?.gross_weight || '—',
+                net: item?.net_weight || '—'
             }
         })
     }))
@@ -719,7 +719,7 @@ async function exportToWord() {
                     <div class="p-4 rounded-xl bg-[#151e29] border border-[#2b394e] print-box">
                         <div class="mb-2">
                             <span
-                                class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#6366f1]/15 text-[#a5b4fc] border border-[#6366f1]/35 print-tag"
+                                class="px-2.5 py-0.5 rounded-full text-[11px]  font-semibold uppercase tracking-wider bg-[#6366f1]/15 text-[#a5b4fc] border border-[#6366f1]/35 print-tag"
                             >
                                 Требования к качеству
                             </span>

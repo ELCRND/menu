@@ -8,10 +8,11 @@ export function useRecipes() {
   const recipeTo = ref(null);
   const onlyFavorites = ref(false);
   const activeRecipe = ref(null);
-  const linkedRecipe = ref(null)
+  const linkedRecipe = ref(null);
 
   async function loadRecipes() {
-    const res = await fetch("/api/recipes");
+    const res = await fetch("/api/recipes/?from=340&to=350");
+    // const res = await fetch("/api/recipes");
     if (!res.ok) throw new Error("Не удалось загрузить сборник ТТК");
     recipes.value = await res.json();
   }
