@@ -3,114 +3,167 @@ import db from "../db.js";
 
 const router = Router();
 
-// Получить все рецепты -> GET /api/recipes
 router.get("/", (req, res) => {
   try {
     const { from, to } = req.query;
     const conditions = [];
     const params = [];
 
-    // Фильтруем по базовому номеру рецепта (или замените на r.id, если нужен диапазон ID)
     if (from !== undefined && from !== "") {
       conditions.push("r.base_recipe_number >= ?");
       params.push(Number(from));
     }
-
     if (to !== undefined && to !== "") {
       conditions.push("r.base_recipe_number <= ?");
       params.push(Number(to));
     }
 
-    const whereClause =
-      conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+    const whereClause = conditions.length
+      ? `WHERE ${conditions.join(" AND ")}`
+      : "";
 
-    const query = `
+    // 1. Получаем сами рецепты + избранное
+    const recipes = db
+      .query(
+        `
       SELECT 
         r.*,
-        CASE WHEN f.recipe_id IS NOT NULL THEN 1 ELSE 0 END AS is_favorite,
-        COALESCE(
-          (
-            SELECT json_group_array(
-              json_object(
-                'id', v.id,
-                'recipe_id', v.recipe_id,
-                'category', v.category,
-                'output_weight', v.output_weight,
-                'ingredients', COALESCE(
-                  (
-                    SELECT json_group_array(
-                      json_object(
-                        'id', i.id,
-                        'variant_id', i.variant_id,
-                        'order', i.item_order,
-                        'name', i.name,
-                        'gross_weight', i.gross_weight,
-                        'net_weight', i.net_weight,
-                        'is_intermediate', i.is_intermediate,
-                        'is_accompaniment', i.is_accompaniment,
-                        'exclude_from_requisition', i.exclude_from_requisition
-                      )
-                    )
-                    FROM (SELECT * FROM ingredients WHERE variant_id = v.id ORDER BY item_order) i
-                  ),
-                  json('[]')
-                )
-              )
-            )
-            FROM (SELECT * FROM recipe_variants WHERE recipe_id = r.id ORDER BY id) v
-          ),
-          json('[]')
-        ) AS variants,
-        COALESCE(
-          (
-            SELECT json_group_array(
-              json_object(
-                'id', n.id,
-                'variant_id', n.variant_id,
-                'output_weight', n.output_weight,
-                'proteins_total', n.proteins_total,
-                'fats_total', n.fats_total,
-                'carbs_total', n.carbs_total,
-                'calories', n.calories
-              )
-            )
-            FROM nutrition n
-            LEFT JOIN recipe_variants nv ON n.variant_id = nv.id
-            WHERE n.recipe_id = r.id
-          ),
-          json('[]')
-        ) AS nutrition
+        CASE WHEN f.recipe_id IS NOT NULL THEN 1 ELSE 0 END AS is_favorite
       FROM recipes r
       LEFT JOIN favorites f ON f.recipe_id = r.id
       ${whereClause}
       ORDER BY 
         r.base_recipe_number ASC,
         CASE WHEN INSTR(r.ttk_code, '.') > 0 THEN 1 ELSE 0 END ASC,
-        CAST(SUBSTR(r.ttk_code, INSTR(r.ttk_code, '.') + 1) AS INTEGER) ASC;
-    `;
+        CAST(SUBSTR(r.ttk_code, INSTR(r.ttk_code, '.') + 1) AS INTEGER) ASC
+    `,
+      )
+      .all(...params);
 
-    // Передаём массив параметров в .all()
-    const rawRows = db.query(query).all(...params);
+    if (recipes.length === 0) return res.json([]);
 
-    const rows = rawRows.map((row) => {
-      const parsedVariants = JSON.parse(row.variants).map((variant) => ({
-        ...variant,
-        ingredients:
-          typeof variant.ingredients === "string"
-            ? JSON.parse(variant.ingredients)
-            : variant.ingredients || [],
-      }));
+    // Фильтр по нужным рецептам (если переданы from/to, не тянем всю базу)
+    const recipeIds = recipes.map((r) => r.id);
+    const placeholders = recipeIds.map(() => "?").join(",");
 
-      return {
-        ...row,
-        is_favorite: Boolean(row.is_favorite),
-        is_checked: Boolean(row.is_checked),
-        variants: parsedVariants,
-        nutrition: JSON.parse(row.nutrition),
+    // 2. Получаем все связанные сущности плоскими запросами
+    const variants = db
+      .query(
+        `
+      SELECT * FROM recipe_variants 
+      WHERE recipe_id IN (${placeholders}) 
+      ORDER BY id ASC
+    `,
+      )
+      .all(...recipeIds);
+
+    const nutritionList = db
+      .query(
+        `
+      SELECT n.* FROM nutrition n
+      LEFT JOIN recipe_variants nv ON n.variant_id = nv.id
+      WHERE n.recipe_id IN (${placeholders})
+      ORDER BY nv.id ASC, n.id ASC
+    `,
+      )
+      .all(...recipeIds);
+
+    const variantIds = variants.map((v) => v.id);
+    let slots = [];
+    let options = [];
+
+    if (variantIds.length > 0) {
+      const vPlaceholders = variantIds.map(() => "?").join(",");
+      slots = db
+        .query(
+          `
+        SELECT * FROM ingredient_slots 
+        WHERE variant_id IN (${vPlaceholders}) 
+        ORDER BY item_order ASC
+      `,
+        )
+        .all(...variantIds);
+
+      const slotIds = slots.map((s) => s.id);
+      if (slotIds.length > 0) {
+        const sPlaceholders = slotIds.map(() => "?").join(",");
+        options = db
+          .query(
+            `
+          SELECT * FROM ingredient_options 
+          WHERE slot_id IN (${sPlaceholders}) 
+          ORDER BY option_order ASC
+        `,
+          )
+          .all(...slotIds);
+      }
+    }
+
+    // 3. Собираем дерево за O(N) с помощью Map
+    const optionsBySlot = new Map();
+    const defaultOptBySlot = new Map();
+
+    for (const opt of options) {
+      const formattedOpt = {
+        ...opt,
+        order: opt.option_order,
+        is_default: Boolean(opt.is_default),
       };
-    });
+      if (!optionsBySlot.has(opt.slot_id)) optionsBySlot.set(opt.slot_id, []);
+      optionsBySlot.get(opt.slot_id).push(formattedOpt);
+      if (opt.is_default === 1) defaultOptBySlot.set(opt.slot_id, opt);
+    }
 
-    res.json(rows);
+    const slotsByVariant = new Map();
+    for (const s of slots) {
+      const defOpt = defaultOptBySlot.get(s.id);
+      const formattedSlot = {
+        id: s.id,
+        variant_id: s.variant_id,
+        order: s.item_order,
+        slot_name: s.slot_name,
+        name: defOpt?.name ?? s.slot_name ?? "",
+        gross_weight: defOpt?.gross_weight ?? 0,
+        net_weight: defOpt?.net_weight ?? 0,
+        default_option_id: defOpt?.id ?? null,
+        is_intermediate: Boolean(s.is_intermediate),
+        is_accompaniment: Boolean(s.is_accompaniment),
+        exclude_from_requisition: Boolean(s.exclude_from_requisition),
+        options: optionsBySlot.get(s.id) || [],
+      };
+      if (!slotsByVariant.has(s.variant_id))
+        slotsByVariant.set(s.variant_id, []);
+      slotsByVariant.get(s.variant_id).push(formattedSlot);
+    }
+
+    const variantsByRecipe = new Map();
+    for (const v of variants) {
+      const formattedVariant = {
+        ...v,
+        ingredients: slotsByVariant.get(v.id) || [],
+      };
+      if (!variantsByRecipe.has(v.recipe_id))
+        variantsByRecipe.set(v.recipe_id, []);
+      variantsByRecipe.get(v.recipe_id).push(formattedVariant);
+    }
+
+    const nutritionByRecipe = new Map();
+    for (const n of nutritionList) {
+      if (!nutritionByRecipe.has(n.recipe_id))
+        nutritionByRecipe.set(n.recipe_id, []);
+      nutritionByRecipe.get(n.recipe_id).push(n);
+    }
+
+    // 4. Финальная сборка
+    const result = recipes.map((r) => ({
+      ...r,
+      is_favorite: Boolean(r.is_favorite),
+      is_checked: Boolean(r.is_checked),
+      variants: variantsByRecipe.get(r.id) || [],
+      nutrition: nutritionByRecipe.get(r.id) || [],
+    }));
+
+    res.json(result);
   } catch (err) {
     console.error("Ошибка при получении списка ТТК:", err);
     res.status(500).json({ error: "Ошибка сервера при загрузке рецептов" });
@@ -151,7 +204,6 @@ router.patch("/:id/verify", (req, res) => {
   }
 
   try {
-    // Проверяем, существует ли рецепт с таким ID
     const existing = db
       .query("SELECT id FROM recipes WHERE id = ?")
       .get(recipeId);
@@ -159,7 +211,6 @@ router.patch("/:id/verify", (req, res) => {
       return res.status(404).json({ error: "Рецепт не найден" });
     }
 
-    // Обновляем статус проверки в БД
     db.run("UPDATE recipes SET is_checked = 1 WHERE id = ?", [recipeId]);
 
     res.json({ id: recipeId, is_checked: true });
@@ -170,39 +221,3 @@ router.patch("/:id/verify", (req, res) => {
 });
 
 export default router;
-
-//  json_object(
-//                 'id', n.id,
-//                 'recipe_id', n.recipe_id,
-//                 'variant_id', n.variant_id,
-//                 'var_cat', nv.category,
-//                 'dish_name', n.dish_name,
-//                 'variant_note', n.variant_note,
-//                 'output_weight', n.output_weight,
-//                 'proteins_total', n.proteins_total,
-//                 'proteins_animal', n.proteins_animal,
-//                 'fats_total', n.fats_total,
-//                 'fats_vegetable', n.fats_vegetable,
-//                 'saturated_fatty_acids', n.saturated_fatty_acids,
-//                 'cholesterol', n.cholesterol,
-//                 'mono_disaccharides', n.mono_disaccharides,
-//                 'starch', n.starch,
-//                 'carbs_total', n.carbs_total,
-//                 'dietary_fiber', n.dietary_fiber,
-//                 'na', n.na,
-//                 'k', n.k,
-//                 'ca', n.ca,
-//                 'mg', n.mg,
-//                 'p', n.p,
-//                 'fe', n.fe,
-//                 'vit_a', n.vit_a,
-//                 'carotene', n.carotene,
-//                 'retinol_equiv', n.retinol_equiv,
-//                 'tocopherol_equiv', n.tocopherol_equiv,
-//                 'vit_b1', n.vit_b1,
-//                 'vit_b2', n.vit_b2,
-//                 'vit_pp', n.vit_pp,
-//                 'niacin_equiv', n.niacin_equiv,
-//                 'vit_c', n.vit_c,
-//                 'calories', n.calories
-//               )

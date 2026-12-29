@@ -11,7 +11,7 @@ export function useRecipes() {
   const linkedRecipe = ref(null);
 
   async function loadRecipes() {
-    const res = await fetch("/api/recipes/?from=340&to=350");
+    const res = await fetch("/api/recipes/");
     // const res = await fetch("/api/recipes");
     if (!res.ok) throw new Error("Не удалось загрузить сборник ТТК");
     recipes.value = await res.json();
@@ -62,11 +62,20 @@ export function useRecipes() {
         .replace("ё", "е")
         .includes(q);
 
-      // Поиск по составу (ингредиентам)
+      // Поиск по составу (включая все альтернативные варианты в слоте)
       const inIng = r.variants?.some((v) =>
-        v.ingredients?.some((i) =>
-          (i.name || "").toLowerCase().replace("ё", "е").includes(q),
-        ),
+        v.ingredients?.some((slot) => {
+          const matchMain = (slot.name || "")
+            .toLowerCase()
+            .replace("ё", "е")
+            .includes(q);
+
+          const matchOption = slot.options?.some((opt) =>
+            (opt.name || "").toLowerCase().replace("ё", "е").includes(q),
+          );
+
+          return matchMain || matchOption;
+        }),
       );
 
       return inNum || inTitle || inIng;

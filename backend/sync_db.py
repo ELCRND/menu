@@ -1,9 +1,53 @@
 import glob
 import json
+import re
 import sqlite3
 
 DB_PATH = "ttk.sqlite"
 SCHEMA_PATH = "schema.sql"
+
+
+def get_word_tokens(text: str) -> set:
+    if not text:
+        return set()
+    text = re.sub(r"\(.*?\)", "", text)
+    text = text.lower().replace("ё", "е")
+    words = re.findall(r"[а-яa-z0-9]+", text)
+    stop_words = {"с", "со", "и", "или", "либо", "на", "в", "из", "под", "для", "по", "без", "кроме"}
+    tokens = set()
+    for w in words:
+        if w in stop_words:
+            continue
+        stem = w[:-2] if len(w) > 5 else (w[:-1] if len(w) > 3 else w)
+        tokens.add(stem)
+    return tokens
+
+
+def find_best_nutrition(ttk_title: str, candidates: list):
+    if not candidates:
+        return None
+    if len(candidates) == 1:
+        return candidates[0]
+
+    ttk_tokens = get_word_tokens(ttk_title)
+    if not ttk_tokens:
+        return None
+
+    best_cand = None
+    best_score = -1.0
+
+    for cand in candidates:
+        cand_tokens = cand["_tokens"]
+        if not cand_tokens:
+            continue
+        intersection = len(ttk_tokens & cand_tokens)
+        union = len(ttk_tokens | cand_tokens)
+        score = intersection / union
+        if score > best_score:
+            best_score = score
+            best_cand = cand
+
+    return best_cand if best_score >= 0.25 else None
 
 
 def seed_dictionaries(cur):
@@ -58,6 +102,36 @@ def load_json_files(paths_pattern: str) -> list:
     return records
 
 
+def normalize_slot_options(ing: dict, context: str = "") -> list[dict]:
+    """Приводит описание ингредиента к списку опций с гарантированным одним is_default = True."""
+    raw_options = ing.get("options")
+    if isinstance(raw_options, list):
+        valid_options = [opt for opt in raw_options if not opt.get("is_ignored")]
+    elif "name" in ing:
+        valid_options = [{
+            "name": ing["name"],
+            "gross_weight": ing["gross_weight"],
+            "net_weight": ing["net_weight"],
+            "is_default": True,
+        }]
+    else:
+        raise ValueError(f"Отсутствует массив 'options' или поле 'name' ({context})")
+
+    if not valid_options:
+        return []
+
+    has_default = any(bool(opt.get("is_default")) for opt in valid_options)
+    default_assigned = False
+    for idx, opt in enumerate(valid_options):
+        if (not has_default and idx == 0) or (opt.get("is_default") and not default_assigned):
+            opt["is_default"] = True
+            default_assigned = True
+        else:
+            opt["is_default"] = False
+
+    return valid_options
+
+
 def sync_database(recipes_pattern: str, nutrition_pattern: str):
     ttk_list = load_json_files(recipes_pattern)
     nutrition_list = load_json_files(nutrition_pattern)
@@ -66,17 +140,25 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
         print("Синхронизация прервана: список рецептов в JSON пуст.")
         return
 
-    # Группируем КБЖУ по ttk_code, пропуская записи с is_ignored
+    # Группируем КБЖУ по ttk_code и по базовому номеру
     nutrition_by_ttk = {}
+    nutrition_by_base = {}
     for item in nutrition_list:
         if item.get("is_ignored"):
             continue
-        raw_code = item.get("ttk_code") or item.get("recipe_number")
+        raw_code = item.get("ttk_code") or item.get("recipe_number") or item.get("base_recipe_number")
         if raw_code is None:
-            print(f"Предупреждение: пропущена запись КБЖУ без ttk_code в {item.get('_source_file')}")
+            print(f"Предупреждение: пропущена запись КБЖУ без кода в {item.get('_source_file')}")
             continue
+
         code = str(raw_code).strip()
+        full_name = f"{item.get('dish_name', '')} {item.get('variant_note') or ''}".strip()
+        item["_tokens"] = get_word_tokens(full_name)
+
         nutrition_by_ttk.setdefault(code, []).append(item)
+        base_part = code.split(".")[0]
+        if base_part.isdigit():
+            nutrition_by_base.setdefault(int(base_part), []).append(item)
 
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
@@ -92,14 +174,12 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
     try:
         seed_dictionaries(cur)
 
-        # Получаем словарь существующих рецептов в БД: {ttk_code: id}
+        # Словарь существующих рецептов в БД: {ttk_code: id}
         cur.execute("SELECT ttk_code, id FROM recipes;")
         existing_recipes = dict(cur.fetchall())
         seen_ttk_codes = set()
 
         for ttk in ttk_list:
-            # Если стоит флаг is_ignored, не добавляем в seen_ttk_codes.
-            # Если рецепт уже был в БД, он удалится на шаге 5.
             if ttk.get("is_ignored"):
                 stats["ignored"] += 1
                 continue
@@ -154,15 +234,13 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                 recipe_id = cur.lastrowid
                 stats["added"] += 1
 
-            # 2. Синхронизируем варианты (I, II, III), сохраняя их id, если категория уже была
+            # 2. Синхронизируем варианты закладки (I, II, III)
             cur.execute("SELECT category, id FROM recipe_variants WHERE recipe_id = ?;", (recipe_id,))
             existing_variants = dict(cur.fetchall())
             seen_categories = set()
+            variants_list = []
 
-            variants_by_weight = {}
-            first_variant_id = None
-
-            for idx, var in enumerate(ttk.get("variants", [])):
+            for var in ttk.get("variants", []):
                 if var.get("is_ignored"):
                     continue
 
@@ -176,7 +254,6 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                         "UPDATE recipe_variants SET output_weight = ? WHERE id = ?;",
                         (out_weight, variant_id),
                     )
-                    cur.execute("DELETE FROM ingredients WHERE variant_id = ?;", (variant_id,))
                 else:
                     cur.execute(
                         """
@@ -187,52 +264,141 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                     )
                     variant_id = cur.lastrowid
 
-                if first_variant_id is None:
-                    first_variant_id = variant_id
-                variants_by_weight[out_weight] = variant_id
+                variants_list.append((variant_id, out_weight))
 
-                # 3. Записываем свежие ингредиенты с учетом флага is_intermediate
-                ingredients_rows = [
-                    (
-                        variant_id,
-                        int(ing["order"]),
-                        ing["name"],
-                        float(ing["gross_weight"]),
-                        float(ing["net_weight"]),
-                        int(bool(ing.get("is_intermediate", False))),
-                        int(bool(ing.get("is_accompaniment", False))),
-                        int(bool(ing.get("exclude_from_requisition", False))),
-                    )
-                    for ing in var.get("ingredients", [])
-                    if not ing.get("is_ignored")
-                ]
-                if ingredients_rows:
-                    cur.executemany(
-                        """
-                        INSERT INTO ingredients (
-                            variant_id, item_order, name, gross_weight, net_weight, is_intermediate, is_accompaniment, exclude_from_requisition
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
-                        """,
-                        ingredients_rows,
-                    )
+                # 3. Синхронизируем слоты ингредиентов
+                cur.execute(
+                    "SELECT item_order, id FROM ingredient_slots WHERE variant_id = ?;",
+                    (variant_id,),
+                )
+                existing_slots = dict(cur.fetchall())
+                seen_slot_orders = set()
 
-            # Удаляем варианты, которые исчезли из JSON или получили is_ignored
+                for ing in var.get("ingredients", []):
+                    if ing.get("is_ignored"):
+                        continue
+
+                    context = f"ТТК {ttk_code}, вариант {cat}, слот {ing.get('order')}"
+                    options = normalize_slot_options(ing, context)
+                    if not options:
+                        continue
+
+                    item_order = int(ing["order"])
+                    seen_slot_orders.add(item_order)
+
+                    slot_name = ing.get("slot_name")
+                    is_intermediate = int(bool(ing.get("is_intermediate", False)))
+                    is_accompaniment = int(bool(ing.get("is_accompaniment", False)))
+                    exclude_req = int(bool(ing.get("exclude_from_requisition", False)))
+
+                    if item_order in existing_slots:
+                        slot_id = existing_slots[item_order]
+                        cur.execute(
+                            """
+                            UPDATE ingredient_slots
+                            SET slot_name = ?, is_intermediate = ?,
+                                is_accompaniment = ?, exclude_from_requisition = ?
+                            WHERE id = ?;
+                            """,
+                            (slot_name, is_intermediate, is_accompaniment, exclude_req, slot_id),
+                        )
+                    else:
+                        cur.execute(
+                            """
+                            INSERT INTO ingredient_slots (
+                                variant_id, item_order, slot_name,
+                                is_intermediate, is_accompaniment, exclude_from_requisition
+                            ) VALUES (?, ?, ?, ?, ?, ?);
+                            """,
+                            (variant_id, item_order, slot_name, is_intermediate, is_accompaniment, exclude_req),
+                        )
+                        slot_id = cur.lastrowid
+
+                    # 4. Синхронизируем опции внутри слота
+                    cur.execute(
+                        "SELECT option_order, id FROM ingredient_options WHERE slot_id = ?;",
+                        (slot_id,),
+                    )
+                    existing_options = dict(cur.fetchall())
+                    seen_option_orders = set()
+
+                    cur.execute("UPDATE ingredient_options SET is_default = 0 WHERE slot_id = ?;", (slot_id,))
+
+                    for opt_idx, opt in enumerate(options, start=1):
+                        opt_order = int(opt.get("order", opt_idx))
+                        seen_option_orders.add(opt_order)
+
+                        opt_name = opt["name"]
+                        gross_w = float(opt["gross_weight"])
+                        net_w = float(opt["net_weight"])
+                        is_def = int(bool(opt.get("is_default", False)))
+
+                        if opt_order in existing_options:
+                            opt_id = existing_options[opt_order]
+                            cur.execute(
+                                """
+                                UPDATE ingredient_options
+                                SET name = ?, gross_weight = ?, net_weight = ?, is_default = ?
+                                WHERE id = ?;
+                                """,
+                                (opt_name, gross_w, net_w, is_def, opt_id),
+                            )
+                        else:
+                            cur.execute(
+                                """
+                                INSERT INTO ingredient_options (
+                                    slot_id, option_order, name, gross_weight, net_weight, is_default
+                                ) VALUES (?, ?, ?, ?, ?, ?);
+                                """,
+                                (slot_id, opt_order, opt_name, gross_w, net_w, is_def),
+                            )
+
+                    for old_opt_order, old_opt_id in existing_options.items():
+                        if old_opt_order not in seen_option_orders:
+                            try:
+                                cur.execute("DELETE FROM ingredient_options WHERE id = ?;", (old_opt_id,))
+                            except sqlite3.IntegrityError:
+                                stats["locked"].append(
+                                    f"ТТК {ttk_code} (вариант {cat}, слот {item_order}, опция {old_opt_order} выбрана в меню)"
+                                )
+
+                for old_order, old_slot_id in existing_slots.items():
+                    if old_order not in seen_slot_orders:
+                        try:
+                            cur.execute("DELETE FROM ingredient_slots WHERE id = ?;", (old_slot_id,))
+                        except sqlite3.IntegrityError:
+                            stats["locked"].append(
+                                f"ТТК {ttk_code} (вариант {cat}, слот {old_order} используется в меню)"
+                            )
+
             for old_cat, old_var_id in existing_variants.items():
                 if old_cat not in seen_categories:
                     try:
                         cur.execute("DELETE FROM recipe_variants WHERE id = ?;", (old_var_id,))
                     except sqlite3.IntegrityError:
-                        stats["locked"].append(f"{ttk_code} (вариант {old_cat} используется в меню)")
+                        stats["locked"].append(f"ТТК {ttk_code} (вариант {old_cat} используется в меню)")
 
-            # 4. Полностью перезаписываем КБЖУ для рецепта по ttk_code
+            # 5. Перезаписываем КБЖУ для рецепта без дублирования на один вариант
             cur.execute("DELETE FROM nutrition WHERE recipe_id = ?;", (recipe_id,))
-            nut_records = nutrition_by_ttk.get(ttk_code, [])
+            candidates = nutrition_by_ttk.get(ttk_code) or nutrition_by_base.get(base_num, [])
+            recipe_has_nutrition = False
+            used_nut_ids = set()
 
-            if nut_records:
-                for nut in nut_records:
-                    target_weight = float(nut["output_weight"])
-                    linked_variant_id = variants_by_weight.get(target_weight, first_variant_id)
+            for variant_id, out_weight in variants_list:
+                available = [c for c in candidates if id(c) not in used_nut_ids]
+                if not available:
+                    break
 
+                weight_candidates = [c for c in available if float(c["output_weight"]) == out_weight]
+                pool = weight_candidates or available
+
+                if ttk_code in nutrition_by_ttk and len(pool) == 1:
+                    nut = pool[0]
+                else:
+                    nut = find_best_nutrition(ttk["title"], pool)
+
+                if nut:
+                    used_nut_ids.add(id(nut))
                     cur.execute(
                         """
                         INSERT INTO nutrition (
@@ -253,10 +419,10 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                         """,
                         (
                             recipe_id,
-                            linked_variant_id,
+                            variant_id,
                             nut.get("dish_name"),
                             nut.get("variant_note"),
-                            target_weight,
+                            float(nut["output_weight"]),
                             nut.get("proteins_total"),
                             nut.get("proteins_animal"),
                             nut.get("fats_total"),
@@ -285,18 +451,21 @@ def sync_database(recipes_pattern: str, nutrition_pattern: str):
                             nut.get("calories"),
                         ),
                     )
+                    recipe_has_nutrition = True
+
+            if recipe_has_nutrition:
                 matched_nutrition_recipes += 1
             else:
                 unmatched_recipes.append(f"{ttk_code} — {ttk['title']}")
 
-                # 5. Удаляем рецепты, которые были удалены из JSON-файлов или помечены is_ignored
+        # 6. Удаляем рецепты, которых больше нет в JSON
         for old_code, old_id in existing_recipes.items():
             if old_code not in seen_ttk_codes:
                 try:
                     cur.execute("DELETE FROM recipes WHERE id = ?;", (old_id,))
                     stats["deleted"] += 1
                 except sqlite3.IntegrityError:
-                    stats["locked"].append(f"{old_code} (используется в составленном меню)")
+                    stats["locked"].append(f"ТТК {old_code} (используется в составленном меню)")
 
         conn.commit()
         print("=== Синхронизация завершена ===")
@@ -330,3 +499,5 @@ if __name__ == "__main__":
         recipes_pattern="./data/recipes/*.json",
         nutrition_pattern="./data/nutrition/*.json",
     )
+
+

@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS meal_times (
     sort_order INTEGER NOT NULL DEFAULT 0
 );
 
--- 2. Справочник ТТК (индивидуальные неделимые блюда)
+-- 2. Справочник ТТК
 CREATE TABLE IF NOT EXISTS recipes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     base_recipe_number INTEGER NOT NULL,
@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS recipes (
     title TEXT NOT NULL,
     technology TEXT,
     quality_requirements TEXT,
-    footnotes TEXT
+    footnotes TEXT,
+    is_checked INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE INDEX IF NOT EXISTS idx_recipes_base_num ON recipes(base_recipe_number);
@@ -42,24 +43,36 @@ CREATE TABLE IF NOT EXISTS recipe_variants (
     UNIQUE(recipe_id, category)
 );
 
--- 4. Ингредиенты (чистый список без альтернатив)
-CREATE TABLE IF NOT EXISTS ingredients (
+-- 4. Позиции (слоты) закладки внутри рецепта
+CREATE TABLE IF NOT EXISTS ingredient_slots (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     variant_id INTEGER NOT NULL REFERENCES recipe_variants(id) ON DELETE CASCADE,
     item_order INTEGER NOT NULL,
+    slot_name TEXT,
+    is_intermediate INTEGER NOT NULL DEFAULT 0,
+    is_accompaniment INTEGER NOT NULL DEFAULT 0,
+    exclude_from_requisition INTEGER NOT NULL DEFAULT 0
+);
+
+-- 5. Конкретные продукты (альтернативы) для каждого слота
+CREATE TABLE IF NOT EXISTS ingredient_options (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slot_id INTEGER NOT NULL REFERENCES ingredient_slots(id) ON DELETE CASCADE,
+    option_order INTEGER NOT NULL DEFAULT 1,
     name TEXT NOT NULL,
     gross_weight REAL NOT NULL,
     net_weight REAL NOT NULL,
-    is_intermediate INTEGER DEFAULT 0,
-    is_accompaniment INTEGER DEFAULT 0,
-    exclude_from_requisition INTEGER DEFAULT 0
+    is_default INTEGER NOT NULL DEFAULT 0
 );
 
--- 5. Таблица КБЖУ
+CREATE UNIQUE INDEX IF NOT EXISTS idx_one_default_option_per_slot 
+ON ingredient_options(slot_id) WHERE is_default = 1;
+
+-- 6. Таблица КБЖУ
 CREATE TABLE IF NOT EXISTS nutrition (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     recipe_id INTEGER NOT NULL REFERENCES recipes(id) ON DELETE CASCADE,
-    variant_id INTEGER REFERENCES recipe_variants(id) ON DELETE SET NULL,
+    variant_id INTEGER REFERENCES recipe_variants(id) ON DELETE CASCADE,
     dish_name TEXT,
     variant_note TEXT,
     output_weight REAL NOT NULL,
@@ -89,10 +102,10 @@ CREATE TABLE IF NOT EXISTS nutrition (
     niacin_equiv REAL,
     vit_c REAL,
     calories REAL,
-    UNIQUE(recipe_id)
+    UNIQUE(recipe_id, variant_id)
 );
 
--- 6. Шаблоны цикличного меню
+-- 7. Шаблоны цикличного меню
 CREATE TABLE IF NOT EXISTS menu_templates (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -112,7 +125,7 @@ CREATE TABLE IF NOT EXISTS menu_template_items (
     sort_order INTEGER NOT NULL DEFAULT 0
 );
 
--- 7. Ежедневное меню и контингент (количество питающихся)
+-- 8. Ежедневное меню и контингент (количество питающихся)
 CREATE TABLE IF NOT EXISTS daily_menus (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     menu_date TEXT NOT NULL,
@@ -140,6 +153,16 @@ CREATE TABLE IF NOT EXISTS daily_menu_items (
     portion_multiplier REAL NOT NULL DEFAULT 1.0
 );
 
+-- 9. Выбор конкретных альтернатив в ежедневном меню
+CREATE TABLE IF NOT EXISTS daily_menu_item_choices (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    daily_menu_item_id INTEGER NOT NULL REFERENCES daily_menu_items(id) ON DELETE CASCADE,
+    slot_id INTEGER NOT NULL REFERENCES ingredient_slots(id) ON DELETE CASCADE,
+    chosen_option_id INTEGER NOT NULL REFERENCES ingredient_options(id) ON DELETE RESTRICT,
+    UNIQUE(daily_menu_item_id, slot_id)
+);
+
+-- 10. Избранные рецепты
 CREATE TABLE IF NOT EXISTS favorites (
     recipe_id INTEGER PRIMARY KEY REFERENCES recipes(id) ON DELETE CASCADE,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP

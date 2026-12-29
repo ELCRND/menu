@@ -59,7 +59,7 @@ function handleCodeClick(code) {
 }
 
 
-// Сбор строк таблицы закладки сырья с учетом флагов is_intermediate и is_accompaniment
+// Сбор строк таблицы закладки сырья с поддержкой альтернатив (options)
 const rows = computed(() => {
     if (!recipe.value?.variants?.length) return []
     const variants = recipe.value.variants
@@ -67,29 +67,29 @@ const rows = computed(() => {
     const allRows = []
     const seen = new Set()
 
-    // Предварительно разбиваем ингредиенты каждого варианта по ключу с индексом вхождения
     const variantMaps = variants.map(v => {
         const map = new Map()
         const counters = new Map()
 
-        for (const ing of (v.ingredients || [])) {
-            const isInter = Boolean(ing.is_intermediate)
-            const isAccomp = Boolean(ing.is_accompaniment)
-            const baseKey = `${ing.name}__${isInter}__${isAccomp}`
+        for (const slot of (v.ingredients || [])) {
+            const isInter = Boolean(slot.is_intermediate)
+            const isAccomp = Boolean(slot.is_accompaniment)
+            // Ключ строим по слоту и базовому имени, чтобы одинаковые позиции в колонках I, II, III склеивались
+            const baseKey = `${slot.slot_name || slot.name}__${isInter}__${isAccomp}`
 
-            // Считаем, какое по счету это вхождение данного ингредиента (0, 1, 2...)
             const occurrence = counters.get(baseKey) || 0
             counters.set(baseKey, occurrence + 1)
 
             const uniqueKey = `${baseKey}__${occurrence}`
-            map.set(uniqueKey, ing)
+            map.set(uniqueKey, slot)
 
             if (!seen.has(uniqueKey)) {
                 seen.add(uniqueKey)
                 allRows.push({
                     uniqueKey,
-                    name: ing.name,
-                    order: ing.item_order ?? ing.order ?? 999,
+                    slot_name: slot.slot_name,
+                    name: slot.name,
+                    order: slot.item_order ?? slot.order ?? 999,
                     is_intermediate: isInter,
                     is_accompaniment: isAccomp
                 })
@@ -98,24 +98,53 @@ const rows = computed(() => {
         return map
     })
 
-    // Сортируем строки по порядку (order)
     allRows.sort((a, b) => a.order - b.order)
 
-    return allRows.map(row => ({
-        name: row.name,
-        nameParts: parseNameParts(row.name),
-        is_intermediate: row.is_intermediate,
-        is_accompaniment: row.is_accompaniment,
-        cells: variantMaps.map(map => {
-            const item = map.get(row.uniqueKey)
-            return {
-                // Используем ??, чтобы 0 отображался как 0, а не превращался в '—'
-                gross: item?.gross_weight || '—',
-                net: item?.net_weight || '—'
-            }
-        })
-    }))
+    return allRows.map(row => {
+        // Берем список опций из первого варианта, где этот слот заполнен
+        const sampleSlot = variantMaps.map(m => m.get(row.uniqueKey)).find(Boolean)
+        const baseOptions = sampleSlot?.options?.length
+            ? sampleSlot.options
+            : [{ id: 'single', name: row.name, gross_weight: sampleSlot?.gross_weight, net_weight: sampleSlot?.net_weight, is_default: true }]
+
+        // Формируем строки опций для названия
+        const optionItems = baseOptions.map((opt, idx) => ({
+            id: opt.id ?? idx,
+            name: opt.name,
+            nameParts: parseNameParts(opt.name),
+            is_default: Boolean(opt.is_default),
+            isAlternative: idx > 0
+        }))
+
+        return {
+            name: row.name,
+            slot_name: row.slot_name,
+            hasAlternatives: optionItems.length > 1,
+            optionItems,
+            is_intermediate: row.is_intermediate,
+            is_accompaniment: row.is_accompaniment,
+            cells: variantMaps.map(map => {
+                const slot = map.get(row.uniqueKey)
+                if (!slot) {
+                    return optionItems.map(() => ({ gross: '—', net: '—' }))
+                }
+
+                const slotOptions = slot.options?.length
+                    ? slot.options
+                    : [{ gross_weight: slot.gross_weight, net_weight: slot.net_weight }]
+
+                return optionItems.map((_, idx) => {
+                    const opt = slotOptions[idx]
+                    return {
+                        gross: opt?.gross_weight ?? '—',
+                        net: opt?.net_weight ?? '—'
+                    }
+                })
+            })
+        }
+    })
 })
+
 
 // Расчет КБЖУ для каждой колонки (I, II, III)
 const nutritionRows = computed(() => {
@@ -270,17 +299,80 @@ async function exportToWord() {
         ])
     })
 
-    // 2. Строки ингредиентов
+    // 2. Строки ингредиентов (с выводом альтернатив через "или")
     const bodyRows = rows.value.map(row => {
         const prefix = row.is_intermediate ? '   ' : ''
-        return new TableRow({
-            children: [
-                createCell(`${prefix}${row.name}`, { italic: row.is_intermediate }),
-                ...row.cells.flatMap(cell => [
-                    createCell(cell.gross, { align: AlignmentType.CENTER }),
-                    createCell(cell.net, { align: AlignmentType.CENTER })
-                ])
+
+        const nameParagraphs = row.optionItems.map((opt, idx) => {
+            const altPrefix = idx > 0 ? 'или ' : prefix
+            return new Paragraph({
+                alignment: AlignmentType.LEFT,
+                spacing: { after: idx < row.optionItems.length - 1 ? 40 : 0 },
+                children: [
+                    new TextRun({
+                        text: `${altPrefix}${opt.name}`,
+                        italics: row.is_intermediate || idx > 0,
+                        font: 'Times New Roman',
+                        size: 22
+                    })
+                ]
+            })
+        })
+
+        const nameCell = new TableCell({
+            borders,
+            verticalAlign: 'center',
+            margins: { top: 80, bottom: 80, left: 120, right: 120 },
+            children: nameParagraphs
+        })
+
+        const weightCells = row.cells.flatMap(variantWeights => {
+            const grossParagraphs = variantWeights.map((w, idx) =>
+                new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { after: idx < variantWeights.length - 1 ? 40 : 0 },
+                    children: [
+                        new TextRun({
+                            text: String(w.gross ?? '—'),
+                            font: 'Times New Roman',
+                            size: 22
+                        })
+                    ]
+                })
+            )
+
+            const netParagraphs = variantWeights.map((w, idx) =>
+                new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { after: idx < variantWeights.length - 1 ? 40 : 0 },
+                    children: [
+                        new TextRun({
+                            text: String(w.net ?? '—'),
+                            font: 'Times New Roman',
+                            size: 22
+                        })
+                    ]
+                })
+            )
+
+            return [
+                new TableCell({
+                    borders,
+                    verticalAlign: 'center',
+                    margins: { top: 80, bottom: 80, left: 120, right: 120 },
+                    children: grossParagraphs
+                }),
+                new TableCell({
+                    borders,
+                    verticalAlign: 'center',
+                    margins: { top: 80, bottom: 80, left: 120, right: 120 },
+                    children: netParagraphs
+                })
             ]
+        })
+
+        return new TableRow({
+            children: [nameCell, ...weightCells]
         })
     })
 
@@ -594,75 +686,96 @@ async function exportToWord() {
                                 </template>
                             </tr>
                         </thead>
+
                         <tbody>
                             <tr
                                 v-for="(row, rIdx) in rows"
                                 :key="rIdx"
                                 :class="[
-                                    row.is_accompaniment
-                                        ? ''
-                                        : row.is_intermediate
-                                            ? 'italic '
-                                            : '',
-                                    row.is_intermediate ? 'text-[#888888]' : '',
-                                    ''
+                                    row.is_intermediate ? 'italic text-[#888888]' : ''
                                 ]"
-                                class="hover:bg-[#1c2636] transition-colors"
+                                class="hover:bg-[#1c2636] transition-colors align-top"
                             >
-                                <td
-                                    class="border border-[#2b394e] px-3.5 py-2 print-border"
-                                    :class="row.is_accompaniment ? '' : ''"
-                                >
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span :class="[
-                                            row.is_intermediate && !row.is_accompaniment ? 'pl-2' : '',
-                                            row.is_accompaniment
-                                                ? 'text-[#34d399]/80 print-text' : ''
-                                        ]">
-                                            <template
-                                                v-for="(part, pIdx) in row.nameParts"
-                                                :key="pIdx"
+                                <td class="border border-[#2b394e]  py-2 print-border">
+                                    <div class="flex flex-col gap-1">
+                                        <div
+                                            v-for="(opt, oIdx) in row.optionItems"
+                                            :key="opt.id"
+                                            class="min-h-[22px] flex items-center gap-1.5 pl-4"
+                                            :class="[
+                                                row.is_intermediate && !row.is_accompaniment ? 'pl-2' : '',
+                                                row.is_accompaniment ? 'text-[#34d399]/80 print-text' : '',
+                                                oIdx > 0 ? 'text-[#cbd5e1] pl-3 border-t border-[#2b394e]/50 pt-1' : ''
+                                            ]"
+                                        >
+                                            <span
+                                                v-if="oIdx > 0"
+                                                class="text-[11px] pl-2.5 italic text-[#64748b] shrink-0"
                                             >
-                                                <button
-                                                    v-if="part.isNumber"
-                                                    type="button"
-                                                    @click.stop="handleCodeClick(part.code)"
-                                                    title="Открыть связанную ТТК"
-                                                    class="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded bg-[#10a37f]/20 hover:bg-[#10a37f]/35 text-[#34d399] border border-[#10a37f]/45 font-mono text-[11px] cursor-pointer print-tag transition-colors"
+                                                или
+                                            </span>
+                                            <span>
+                                                <template
+                                                    v-for="(part, pIdx) in opt.nameParts"
+                                                    :key="pIdx"
                                                 >
-                                                    {{ part.text }}
-                                                </button>
-                                                <span v-else>{{ part.text }}</span>
-                                            </template>
-                                        </span>
+                                                    <button
+                                                        v-if="part.isNumber"
+                                                        type="button"
+                                                        @click.stop="handleCodeClick(part.code)"
+                                                        title="Открыть связанную ТТК"
+                                                        class="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded bg-[#10a37f]/20 hover:bg-[#10a37f]/35 text-[#34d399] border border-[#10a37f]/45 font-mono text-[11px] cursor-pointer print-tag transition-colors"
+                                                    >
+                                                        {{ part.text }}
+                                                    </button>
+                                                    <span v-else>{{ part.text }}</span>
+                                                </template>
+                                            </span>
+                                        </div>
                                     </div>
                                 </td>
+
                                 <template
-                                    v-for="(cell, cIdx) in row.cells"
+                                    v-for="(variantWeights, cIdx) in row.cells"
                                     :key="cIdx"
                                 >
+                                    <!-- Колонка Брутто -->
                                     <td
-                                        class="border border-[#2b394e] px-2 py-2 text-center font-mono print-border print-text text-[#94a3b8]"
-                                        :class="row.is_accompaniment
-                                            ? ''
-                                            : row.is_intermediate
-                                                ? 'text-[#64748b]'
-                                                : ''"
+                                        class="border border-[#2b394e] py-2 text-center font-mono print-border print-text text-[#94a3b8]"
+                                        :class="row.is_intermediate && !row.is_accompaniment ? 'text-[#64748b]' : ''"
                                     >
-                                        {{ cell.gross }}
+                                        <div class="flex flex-col gap-1">
+                                            <div
+                                                v-for="(w, wIdx) in variantWeights"
+                                                :key="wIdx"
+                                                class="min-h-[22px] flex items-center justify-center"
+                                                :class="wIdx > 0 ? 'border-t border-[#2b394e]/50 pt-1' : ''"
+                                            >
+
+                                                {{ w.gross }}
+
+                                            </div>
+                                        </div>
                                     </td>
+
+                                    <!-- Колонка Нетто -->
                                     <td
-                                        class="border border-[#2b394e] px-2 py-2 text-center font-mono text-white print-border print-text">
-                                        <span
-                                            class="px-2 py-0.5 rounded print-tag bg-[#222e42] border border-[#364761]/60"
-                                            :class="row.is_accompaniment
-                                                ? ''
-                                                : row.is_intermediate
-                                                    ? 'text-[#888] bg-transparent'
-                                                    : ''"
-                                        >
-                                            {{ cell.net }}
-                                        </span>
+                                        class="border border-[#2b394e]  py-2 text-center font-mono text-white print-border print-text">
+                                        <div class="flex flex-col gap-1 relative">
+
+
+
+                                            <div
+                                                v-for="(w, wIdx) in variantWeights"
+                                                :key="wIdx"
+                                                class="min-h-[22px] flex items-center justify-center before:absolute  before:w-7 before:h-5  before:print-tag before:bg-[#222e42] before:rounded before:border before:border-[#364761]/60"
+                                                :class="wIdx > 0 ? 'border-t border-[#2b394e]/50 pt-1' : '', row.is_intermediate && !row.is_accompaniment ? 'text-[#888] bg-transparent' : ''"
+                                            >
+                                                <span class="relative z-1">
+                                                    {{ w.net }}
+                                                </span>
+                                            </div>
+                                        </div>
                                     </td>
                                 </template>
                             </tr>
@@ -690,6 +803,8 @@ async function exportToWord() {
                                 </template>
                             </tr>
                         </tbody>
+
+
                     </table>
                 </div>
 

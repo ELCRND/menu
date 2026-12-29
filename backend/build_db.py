@@ -66,7 +66,7 @@ def load_json_files(paths_pattern: str) -> list:
             data = json.load(f)
             items = []
             if isinstance(data, dict):
-                items = data.get("ttk_list") or data.get("recipes") or []
+                items = data.get("ttk_list") or data.get("recipes") or data.get("nutrition") or []
             elif isinstance(data, list):
                 items = data
             for item in items:
@@ -102,6 +102,28 @@ def find_best_nutrition(ttk_title: str, candidates: list):
     return best_cand if best_score >= 0.25 else None
 
 
+def prepare_options(ing: dict, context: str = "") -> list[dict]:
+    """Извлекает и валидирует список альтернатив для слота строго из массива options."""
+    if "options" not in ing or not isinstance(ing["options"], list):
+        raise ValueError(f"Отсутствует или некорректен массив 'options' ({context})")
+
+    options = [opt for opt in ing["options"] if not opt.get("is_ignored")]
+    if not options:
+        return []
+
+    # Гарантируем, что ровно у одной опции стоит is_default = 1
+    has_default = any(bool(opt.get("is_default")) for opt in options)
+    default_set = False
+    for idx, opt in enumerate(options):
+        if (not has_default and idx == 0) or (opt.get("is_default") and not default_set):
+            opt["is_default"] = 1
+            default_set = True
+        else:
+            opt["is_default"] = 0
+
+    return options
+
+
 def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool = True):
     ttk_list = load_json_files(recipes_pattern)
     nutrition_list = load_json_files(nutrition_pattern)
@@ -110,19 +132,30 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
         print("Импорт прерван: список рецептов пуст.")
         return
 
-    nutrition_by_recipe = {}
+    # Группируем КБЖУ по ttk_code и дополнительно по базовому номеру рецепта
+    nutrition_by_ttk = {}
+    nutrition_by_base = {}
     for item in nutrition_list:
-        r_num = int(item["recipe_number"])
+        if item.get("is_ignored"):
+            continue
+        raw_code = item.get("ttk_code") or item.get("recipe_number") or item.get("base_recipe_number")
+        if raw_code is None:
+            print(f"Предупреждение: пропущена запись КБЖУ без кода в {item.get('_source_file')}")
+            continue
+
+        code = str(raw_code).strip()
         full_name = f"{item.get('dish_name', '')} {item.get('variant_note') or ''}".strip()
         item["_tokens"] = get_word_tokens(full_name)
-        item["_full_name"] = full_name
-        nutrition_by_recipe.setdefault(r_num, []).append(item)
+
+        nutrition_by_ttk.setdefault(code, []).append(item)
+        base_part = code.split(".")[0]
+        if base_part.isdigit():
+            nutrition_by_base.setdefault(int(base_part), []).append(item)
 
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
     cur.execute("PRAGMA foreign_keys = ON;")
 
-    # Создаем таблицы из schema.sql
     with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
         cur.executescript(f.read())
 
@@ -132,18 +165,25 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
 
     try:
         if reset_recipes:
-            # В SQLite нет TRUNCATE, удаляем данные и сбрасываем счетчики автоинкремента
             cur.execute("DELETE FROM recipes;")
-            cur.execute("DELETE FROM sqlite_sequence WHERE name IN ('recipes', 'recipe_variants', 'ingredients', 'nutrition');")
+            cur.execute(
+                """
+                DELETE FROM sqlite_sequence 
+                WHERE name IN ('recipes', 'recipe_variants', 'ingredient_slots', 'ingredient_options', 'nutrition');
+                """
+            )
 
         seed_dictionaries(cur)
 
         for ttk in ttk_list:
+            if ttk.get("is_ignored"):
+                continue
+
             base_num = ttk.get("base_recipe_number") or ttk.get("recipe_number")
             if base_num is None:
                 raise ValueError(f"Отсутствует номер рецепта в файле {ttk.get('_source_file')}")
             base_num = int(base_num)
-            ttk_code = str(ttk.get("ttk_code") or base_num)
+            ttk_code = str(ttk.get("ttk_code") or base_num).strip()
 
             cur.execute(
                 """
@@ -166,10 +206,11 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
             recipe_id = cur.lastrowid
             total_recipes += 1
 
-            variants_by_weight = {}
-            first_variant_id = None
+            variants_list = []
+            for var in ttk.get("variants", []):
+                if var.get("is_ignored"):
+                    continue
 
-            for idx, var in enumerate(ttk.get("variants", [])):
                 out_weight = float(var["output_weight"])
                 cur.execute(
                     """
@@ -179,90 +220,123 @@ def import_all(recipes_pattern: str, nutrition_pattern: str, reset_recipes: bool
                     (recipe_id, var["category"], out_weight),
                 )
                 variant_id = cur.lastrowid
+                variants_list.append((variant_id, out_weight))
 
-                if idx == 0:
-                    first_variant_id = variant_id
-                variants_by_weight[out_weight] = variant_id
+                for ing in var.get("ingredients", []):
+                    if ing.get("is_ignored"):
+                        continue
 
-                ingredients_rows = [
-                    (
-                        variant_id,
-                        int(ing["order"]),
-                        ing["name"],
-                        str(ing["gross_weight"]),
-                        float(ing["net_weight"]),
+                    options = prepare_options(ing)
+                    if not options:
+                        continue
+
+                    cur.execute(
+                        """
+                        INSERT INTO ingredient_slots (
+                            variant_id, item_order, slot_name,
+                            is_intermediate, is_accompaniment, exclude_from_requisition
+                        ) VALUES (?, ?, ?, ?, ?, ?);
+                        """,
+                        (
+                            variant_id,
+                            int(ing["order"]),
+                            ing.get("slot_name"),
+                            int(bool(ing.get("is_intermediate", False))),
+                            int(bool(ing.get("is_accompaniment", False))),
+                            int(bool(ing.get("exclude_from_requisition", False))),
+                        ),
                     )
-                    for ing in var.get("ingredients", [])
-                ]
-                if ingredients_rows:
+                    slot_id = cur.lastrowid
+
+                    options_rows = [
+                        (
+                            slot_id,
+                            int(opt.get("order", idx)),
+                            opt["name"],
+                            float(opt["gross_weight"]),
+                            float(opt["net_weight"]),
+                            opt["is_default"],
+                        )
+                        for idx, opt in enumerate(options, start=1)
+                    ]
                     cur.executemany(
                         """
-                        INSERT INTO ingredients (
-                            variant_id, item_order, name, gross_weight, net_weight
-                        ) VALUES (?, ?, ?, ?, ?);
+                        INSERT INTO ingredient_options (
+                            slot_id, option_order, name, gross_weight, net_weight, is_default
+                        ) VALUES (?, ?, ?, ?, ?, ?);
                         """,
-                        ingredients_rows,
+                        options_rows,
                     )
 
-            candidates = nutrition_by_recipe.get(base_num, [])
-            nut = find_best_nutrition(ttk["title"], candidates)
+            # Сначала ищем точное совпадение по ttk_code, иначе — по base_recipe_number через токены
+            candidates = nutrition_by_ttk.get(ttk_code) or nutrition_by_base.get(base_num, [])
+            recipe_has_nutrition = False
 
-            if nut:
-                target_weight = float(nut["output_weight"])
-                linked_variant_id = variants_by_weight.get(target_weight, first_variant_id)
+            for variant_id, out_weight in variants_list:
+                weight_candidates = [c for c in candidates if float(c["output_weight"]) == out_weight]
+                pool = weight_candidates or candidates
 
-                cur.execute(
-                    """
-                    INSERT INTO nutrition (
-                        recipe_id, variant_id, dish_name, variant_note, output_weight,
-                        proteins_total, proteins_animal, fats_total, fats_vegetable,
-                        saturated_fatty_acids, cholesterol, mono_disaccharides, starch,
-                        carbs_total, dietary_fiber, na, k, ca, mg, p, fe,
-                        vit_a, carotene, retinol_equiv, tocopherol_equiv,
-                        vit_b1, vit_b2, vit_pp, niacin_equiv, vit_c, calories
-                    ) VALUES (
-                        ?, ?, ?, ?, ?,
-                        ?, ?, ?, ?,
-                        ?, ?, ?, ?,
-                        ?, ?, ?, ?, ?, ?, ?, ?,
-                        ?, ?, ?, ?,
-                        ?, ?, ?, ?, ?, ?
-                    );
-                    """,
-                    (
-                        recipe_id,
-                        linked_variant_id,
-                        nut.get("dish_name"),
-                        nut.get("variant_note"),
-                        target_weight,
-                        nut.get("proteins_total"),
-                        nut.get("proteins_animal"),
-                        nut.get("fats_total"),
-                        nut.get("fats_vegetable"),
-                        nut.get("saturated_fatty_acids"),
-                        nut.get("cholesterol"),
-                        nut.get("mono_disaccharides"),
-                        nut.get("starch"),
-                        nut.get("carbs_total"),
-                        nut.get("dietary_fiber"),
-                        nut.get("na"),
-                        nut.get("k"),
-                        nut.get("ca"),
-                        nut.get("mg"),
-                        nut.get("p"),
-                        nut.get("fe"),
-                        nut.get("vit_a"),
-                        nut.get("carotene"),
-                        nut.get("retinol_equiv"),
-                        nut.get("tocopherol_equiv"),
-                        nut.get("vit_b1"),
-                        nut.get("vit_b2"),
-                        nut.get("vit_pp"),
-                        nut.get("niacin_equiv"),
-                        nut.get("vit_c"),
-                        nut.get("calories"),
-                    ),
-                )
+                if ttk_code in nutrition_by_ttk and len(pool) == 1:
+                    nut = pool[0]
+                else:
+                    nut = find_best_nutrition(ttk["title"], pool)
+
+                if nut:
+                    cur.execute(
+                        """
+                        INSERT INTO nutrition (
+                            recipe_id, variant_id, dish_name, variant_note, output_weight,
+                            proteins_total, proteins_animal, fats_total, fats_vegetable,
+                            saturated_fatty_acids, cholesterol, mono_disaccharides, starch,
+                            carbs_total, dietary_fiber, na, k, ca, mg, p, fe,
+                            vit_a, carotene, retinol_equiv, tocopherol_equiv,
+                            vit_b1, vit_b2, vit_pp, niacin_equiv, vit_c, calories
+                        ) VALUES (
+                            ?, ?, ?, ?, ?,
+                            ?, ?, ?, ?,
+                            ?, ?, ?, ?,
+                            ?, ?, ?, ?, ?, ?, ?, ?,
+                            ?, ?, ?, ?,
+                            ?, ?, ?, ?, ?, ?
+                        );
+                        """,
+                        (
+                            recipe_id,
+                            variant_id,
+                            nut.get("dish_name"),
+                            nut.get("variant_note"),
+                            float(nut["output_weight"]),
+                            nut.get("proteins_total"),
+                            nut.get("proteins_animal"),
+                            nut.get("fats_total"),
+                            nut.get("fats_vegetable"),
+                            nut.get("saturated_fatty_acids"),
+                            nut.get("cholesterol"),
+                            nut.get("mono_disaccharides"),
+                            nut.get("starch"),
+                            nut.get("carbs_total"),
+                            nut.get("dietary_fiber"),
+                            nut.get("na"),
+                            nut.get("k"),
+                            nut.get("ca"),
+                            nut.get("mg"),
+                            nut.get("p"),
+                            nut.get("fe"),
+                            nut.get("vit_a"),
+                            nut.get("carotene"),
+                            nut.get("retinol_equiv"),
+                            nut.get("tocopherol_equiv"),
+                            nut.get("vit_b1"),
+                            nut.get("vit_b2"),
+                            nut.get("vit_pp"),
+                            nut.get("niacin_equiv"),
+                            nut.get("vit_c"),
+                            nut.get("calories"),
+                        ),
+                    )
+                    recipe_has_nutrition = True
+
+            if recipe_has_nutrition:
                 matched_nutrition += 1
             else:
                 unmatched_recipes.append(f"{ttk_code} — {ttk['title']}")
